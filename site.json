@@ -1,7 +1,7 @@
 {
   "name": "Dramaupdates",
   "tagline": "Asian dramas & movies: ratings, cast, upcoming releases and news",
-  "url": "https://www.yourdomain.com",
+  "url": "https://dramaupdates.netlify.app",
   "contactEmail": "contact@yourdomain.com",
   "adsenseClient": "",
   "showAdPlaceholders": true,
