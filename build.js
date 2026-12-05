@@ -22,9 +22,14 @@ function write(rel, html) { const f = path.join(OUT, rel); fs.mkdirSync(path.dir
 /* ---------- shared pieces ---------- */
 function poster(t, r, size = '') {
   const inner = t.poster
-    ? `<img src="${esc(t.poster)}" alt="${esc(t.title)} poster" loading="lazy">`
+    ? `<img src="${esc(img(t.poster, r))}" alt="${esc(t.title)} poster" loading="lazy">`
     : `<span class="poster-mono">${esc(initials(t.title))}</span><span class="poster-name">${esc(t.title)}</span>`;
   return `<div class="poster ${size}" style="--h:${t.hue ?? 200}">${inner}</div>`;
+}
+// Image paths: full https links are used as-is; uploaded ones (images/...) are made relative to the page.
+function img(src, r) { return /^https?:\/\//.test(src) ? src : r + src.replace(/^\//, ''); }
+function avatar(p, r, cls = '') {
+  return p.photo ? `<img class="avatar ${cls}" src="${esc(img(p.photo, r))}" alt="${esc(p.name)}" loading="lazy">` : `<span class="avatar ${cls}">${esc(initials(p.name))}</span>`;
 }
 function rating(t) {
   return t.rating == null ? `<span class="score score-tba">TBA</span>` : `<span class="score" title="Rating out of 10">★ ${t.rating.toFixed(1)}</span>`;
@@ -79,7 +84,7 @@ const topRated = titles.filter(t => t.rating != null).sort((a, b) => b.rating - 
 const latestNews = [...news].sort(byDateDesc);
 const F = T[site.featured] || topRated[0];
 const row = (list, r) => `<div class="row">${list.map(t => card(t, r)).join('')}</div>`;
-const newsItem = (n, r) => `<a class="news-item" href="${r}news/${n.slug}.html"><span class="tag">${esc(n.category)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><time datetime="${n.date}">${fmtDate(n.date)}</time></a>`;
+const newsItem = (n, r) => `<a class="news-item${n.image ? ' has-img' : ''}" href="${r}news/${n.slug}.html">${n.image ? `<img src="${esc(img(n.image, r))}" alt="" loading="lazy">` : ''}<span class="tag">${esc(n.category)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><time datetime="${n.date}">${fmtDate(n.date)}</time></a>`;
 
 write('index.html', page({
   rel: 'index.html', desc: site.tagline,
@@ -154,7 +159,7 @@ for (const t of titles) {
     </dl>
   </div>
 </article>
-<section class="sec"><h2>Cast</h2><div class="cast">${t.cast.map(c => { const p = P[c.person]; if (!p) return ''; return `<a class="person" href="../people/${p.slug}.html"><span class="avatar">${esc(initials(p.name))}</span><span><b>${esc(p.name)}</b><small>${esc(c.role)} role</small></span></a>`; }).join('')}</div></section>
+<section class="sec"><h2>Cast</h2><div class="cast">${t.cast.map(c => { const p = P[c.person]; if (!p) return ''; return `<a class="person" href="../people/${p.slug}.html">${avatar(p, '../')}<span><b>${esc(p.name)}</b><small>${esc(c.role)} role</small></span></a>`; }).join('')}</div></section>
 ${ad()}
 ${tNews.length ? `<section class="sec"><h2>News</h2><div class="news-list">${tNews.map(n => newsItem(n, '../')).join('')}</div></section>` : ''}
 ${related.length ? `<section class="sec"><h2>You might also like</h2>${row(related, '../')}</section>` : ''}`
@@ -167,7 +172,7 @@ for (const p of people) {
   write(`people/${p.slug}.html`, page({
     rel: `people/${p.slug}.html`, title: p.name, desc: `${p.name}: profile and full filmography of dramas and movies.`,
     schema: { '@context': 'https://schema.org', '@type': 'Person', name: p.name, alternateName: p.native || undefined, birthDate: p.born, nationality: p.country, jobTitle: p.job },
-    body: `<article class="profile"><span class="avatar avatar-lg">${esc(initials(p.name))}</span><div>
+    body: `<article class="profile">${avatar(p, '../', 'avatar-lg')}<div>
 <p class="eyebrow">${esc(p.job)} · ${esc(p.country)}</p><h1>${esc(p.name)}</h1>${p.native ? `<p class="hero-native">${esc(p.native)}</p>` : ''}
 <p>Born ${fmtDate(p.born)}</p><p class="synopsis">${esc(p.bio)}</p></div></article>
 <section class="sec"><h2>Filmography</h2><table class="films"><thead><tr><th>Year</th><th>Title</th><th>Role</th><th>Rating</th></tr></thead><tbody>
@@ -185,7 +190,7 @@ for (const n of news) {
   write(`news/${n.slug}.html`, page({
     rel: `news/${n.slug}.html`, title: n.title, desc: n.summary,
     schema: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, datePublished: n.date, publisher: { '@type': 'Organization', name: site.name } },
-    body: `<article class="article"><p class="eyebrow">${esc(n.category)} · <time datetime="${n.date}">${fmtDate(n.date)}</time></p><h1>${esc(n.title)}</h1><p class="lede">${esc(n.summary)}</p>
+    body: `<article class="article"><p class="eyebrow">${esc(n.category)} · <time datetime="${n.date}">${fmtDate(n.date)}</time></p><h1>${esc(n.title)}</h1><p class="lede">${esc(n.summary)}</p>${n.image ? `<img class="article-img" src="${esc(img(n.image, '../'))}" alt="${esc(n.title)}">` : ''}
 ${n.body.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('\n')}
 ${ad()}
 ${n.related.length ? `<h2>Titles in this story</h2>${row(n.related.map(s => T[s]).filter(Boolean), '../')}` : ''}</article>`
@@ -216,6 +221,8 @@ fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of ['style.css', 'app.js']) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, 'assets', f));
 for (const f of ['site.json', 'titles.json', 'people.json', 'news.json']) fs.copyFileSync(path.join(DATA, f), path.join(OUT, 'data', f));
 fs.copyFileSync(path.join(ROOT, 'admin.html'), path.join(OUT, 'admin.html'));
+// Uploaded photos (from the admin panel) live in images/ and are published as-is
+if (fs.existsSync(path.join(ROOT, 'images'))) fs.cpSync(path.join(ROOT, 'images'), path.join(OUT, 'images'), { recursive: true });
 // Google Search Console / other verification files: any google*.html, BingSiteAuth.xml, ads.txt placed next to build.js
 for (const f of fs.readdirSync(ROOT)) if (/^google[0-9a-z]+\.html$/i.test(f) || f === 'BingSiteAuth.xml' || f === 'ads.txt') fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 console.log(`Built ${urls.length} pages into dist/`);

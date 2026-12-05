@@ -157,3 +157,10 @@ code{background:var(--surface);border:1px solid var(--line);padding:4px 8px;bord
   .search{max-width:none}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* uploaded photos */
+img.avatar{object-fit:cover;padding:0}
+.article-img{width:100%;border-radius:var(--radius);aspect-ratio:16/9;object-fit:cover}
+.news-item.has-img{display:grid;grid-template-columns:96px 1fr;column-gap:14px}
+.news-item.has-img img{grid-row:1/span 4;width:96px;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.news-item.has-img>*:not(img){grid-column:2}

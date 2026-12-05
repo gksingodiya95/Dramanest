@@ -4,88 +4,259 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>DramaNest Admin</title>
+<title>DramaUpdates Admin</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.adm{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
-.adm-list{display:flex;flex-direction:column;gap:4px;max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
-.adm-list button{text-align:left;font:inherit;color:var(--fg);background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
-.adm-list button[aria-current]{background:var(--bg);font-weight:600}
-.adm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
-.adm-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
-.adm-form .wide{grid-column:1/-1}
-textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:110px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wrap.adm-wrap{display:flex;flex-direction:column;gap:18px;padding-block:20px 60px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.box label,.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .wide{grid-column:1/-1}
+textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:120px;width:100%}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn-ghost{background:none;color:var(--fg);border:1px solid var(--line)}
-.tabs{display:flex;gap:6px}
-.note{color:var(--muted);font-size:14px;max-width:70ch}
-@media(max-width:820px){.adm{grid-template-columns:1fr}.adm-form{grid-template-columns:1fr}}
+.btn-danger{background:none;color:var(--live);border:1px solid var(--live)}
+.list{display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow:auto}
+.list button{text-align:left;font:inherit;color:var(--fg);background:none;border:0;padding:9px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.list button[aria-current]{background:var(--bg);font-weight:600}
+.list small{color:var(--muted)}
+.adm{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo img{width:90px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.photo .empty-ph{width:90px;height:120px;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;max-width:90vw;z-index:20}
+.note{color:var(--muted);font-size:14px;margin:0}
+.help ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px}
+.tabs .btn{padding:8px 14px}
+.dirty{color:var(--star);font-size:13px;font-weight:600}
+@media(max-width:820px){.adm{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<main class="wrap" style="display:flex;flex-direction:column;gap:20px;padding-block:24px 48px">
+<main class="wrap adm-wrap">
   <h1 class="page-title">Admin panel</h1>
-  <p class="note">Yahan titles aur news add/edit karo. Kaam ho jaane par <b>Download JSON</b> dabao aur us file ko apne GitHub repo ke <code>data/</code> folder mein replace kar do. Website 1–2 minute mein apne aap update ho jaayegi.</p>
-  <div class="bar">
-    <div class="tabs"><button class="btn" id="tab-titles" type="button">Titles</button><button class="btn btn-ghost" id="tab-news" type="button">News</button></div>
-    <button class="btn btn-ghost" id="addBtn" type="button">+ Add new</button>
-    <button class="btn" id="dlBtn" type="button">Download JSON</button>
-    <span id="msg" class="note"></span>
-  </div>
-  <div class="adm"><div class="adm-list" id="list"></div><form class="adm-form" id="form"></form></div>
+
+  <!-- Step 1: connect to GitHub (one time per phone) -->
+  <section class="box" id="setup">
+    <h2>GitHub se jodo (sirf ek baar)</h2>
+    <p class="note">Yahan likha hua aur upload kiya hua sab kuch seedha aapke GitHub repository mein save hoga, aur 1–2 minute mein website par dikh jaayega.</p>
+    <div class="fgrid">
+      <label>GitHub username<input id="gh-owner" placeholder="gksingodiya95" autocomplete="off"></label>
+      <label>Repository naam<input id="gh-repo" placeholder="Dramanest" autocomplete="off"></label>
+      <label class="wide">Access token<input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off"></label>
+    </div>
+    <div class="help"><ol>
+      <li>GitHub mein: profile photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+      <li>Naam kuch bhi rakho, Expiration 1 year. <b>Repository access</b> mein "Only select repositories" chunkar <b>Dramanest</b> chuno.</li>
+      <li><b>Permissions → Contents</b> ko <b>Read and write</b> karo, phir <b>Generate token</b>.</li>
+      <li>Token copy karke upar daalo. Ye sirf aapke phone mein rehta hai. Kisi ko mat dena.</li>
+    </ol></div>
+    <div class="bar"><button class="btn" id="connectBtn" type="button">Connect</button><span class="note" id="setupMsg"></span></div>
+  </section>
+
+  <!-- Step 2: edit content -->
+  <section id="editor" hidden>
+    <div class="bar" style="justify-content:space-between">
+      <div class="bar tabs">
+        <button class="btn" type="button" data-tab="titles">Dramas & Movies</button>
+        <button class="btn btn-ghost" type="button" data-tab="people">Actors</button>
+        <button class="btn btn-ghost" type="button" data-tab="news">News</button>
+      </div>
+      <button class="btn btn-ghost" id="logoutBtn" type="button">Disconnect</button>
+    </div>
+    <div class="adm" style="margin-top:14px">
+      <div class="box">
+        <button class="btn" id="addBtn" type="button">+ Naya jodo</button>
+        <div class="list" id="list"></div>
+      </div>
+      <div class="box" id="formBox"></div>
+    </div>
+  </section>
 </main>
+<div id="toast" hidden></div>
+
 <script>
-const SCHEMA={
-  titles:[['title','Title'],['native','Native title'],['slug','URL slug (auto)'],['type','Type: Drama / Movie'],['country','Country'],['year','Year','n'],['release','Release date (YYYY-MM-DD)'],['episodes','Episodes','n'],['network','Network / platform'],['status','Status: Airing / Completed / Upcoming'],['genres','Genres (comma separated)','list'],['rating','Rating out of 10 (blank = TBA)','n'],['hue','Poster colour 0–360','n'],['poster','Poster image URL (optional, must be your own or licensed)'],['watch','Where to watch'],['cast','Cast: person-slug:Role, one per line','cast'],['synopsis','Synopsis (write your own)','text']],
-  news:[['title','Headline'],['slug','URL slug (auto)'],['date','Date (YYYY-MM-DD)'],['category','Category'],['related','Related title slugs (comma separated)','list'],['summary','Summary'],['body','Article (blank line between paragraphs)','text']]
+/* ---------- field definitions ---------- */
+const TYPES = {
+  titles: { file: 'titles.json', label: 'title', photo: 'poster', fields: [
+    ['title','Naam (English)'],['native','Original naam (optional)'],['type','Type','sel',['Drama','Movie']],
+    ['country','Country'],['status','Status','sel',['Airing','Completed','Upcoming']],['release','Release date','date'],
+    ['year','Year','num'],['episodes','Episodes (movie ke liye 1)','num'],['network','Channel / OTT'],
+    ['rating','Rating 0–10 (khaali = TBA)','num'],['genres','Genres (comma se alag)','list'],['watch','Kahan dekhein'],
+    ['cast','Cast: har line mein actor-slug:Role','cast'],['synopsis','Kahani (apne shabdon mein)','text'],['slug','URL naam (apne aap banta hai)']]},
+  people: { file: 'people.json', label: 'name', photo: 'photo', fields: [
+    ['name','Naam'],['native','Original naam (optional)'],['job','Kaam (Actor / Actress / Director)'],['country','Country'],
+    ['born','Janm tithi','date'],['bio','Parichay (apne shabdon mein)','text'],['slug','URL naam (apne aap banta hai)']]},
+  news: { file: 'news.json', label: 'title', photo: 'image', fields: [
+    ['title','Headline'],['date','Date','date'],['category','Category (News / Casting / Review / Lists)'],
+    ['summary','Ek line ka summary'],['related','Related drama slugs (comma se alag)','list'],
+    ['body','Poori khabar (paragraph ke beech khaali line)','text'],['slug','URL naam (apne aap banta hai)']]}
 };
-let data={titles:[],news:[]},tab='titles',cur=-1;
-const $=id=>document.getElementById(id);
-const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-async function load(){
-  for(const k of['titles','news']){try{data[k]=await (await fetch('data/'+k+'.json')).json();}catch(e){$('msg').textContent='Could not load data/'+k+'.json. Open this page from your live site.';}}
-  render();
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
+let gh = null, base = '', data = {}, sha = {}, tab = 'titles', cur = -1, dirty = false;
+const $ = id => document.getElementById(id);
+const slugify = s => String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function toast(msg, ms=3500){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true, ms); }
+
+/* ---------- GitHub API ---------- */
+const b64enc = str => { const b = new TextEncoder().encode(str); let s=''; for (let i=0;i<b.length;i+=0x8000) s += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(s); };
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,'')), c => c.charCodeAt(0)));
+async function api(path, opts={}){
+  const r = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}`, { ...opts,
+    headers: { Authorization: 'Bearer ' + gh.token, Accept: 'application/vnd.github+json', ...(opts.body ? {'Content-Type':'application/json'} : {}) } });
+  if (!r.ok) { const e = new Error(r.status); e.status = r.status; throw e; }
+  return r.json();
 }
-function render(){
-  $('tab-titles').className='btn'+(tab==='titles'?'':' btn-ghost');$('tab-news').className='btn'+(tab==='news'?'':' btn-ghost');
-  $('list').innerHTML='';
-  data[tab].forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.textContent=it.title||'(untitled)';if(i===cur)b.setAttribute('aria-current','true');b.onclick=()=>{cur=i;render();};$('list').appendChild(b);});
-  const it=data[tab][cur],f=$('form');f.innerHTML='';
-  if(!it){f.innerHTML='<p class="note wide">Left list se koi item chuno, ya “+ Add new” dabao.</p>';return;}
-  for(const [k,label,kind] of SCHEMA[tab]){
-    const l=document.createElement('label');l.textContent=label;if(kind==='text'||kind==='cast')l.className='wide';
-    const el=document.createElement(kind==='text'||kind==='cast'?'textarea':'input');el.id='fld-'+k;
-    let v=it[k];if(kind==='list')v=(v||[]).join(', ');if(kind==='cast')v=(v||[]).map(c=>c.person+':'+c.role).join('\n');
-    el.value=v??'';el.oninput=()=>save(k,kind,el.value);l.appendChild(el);f.appendChild(l);
+async function readJson(name){ const j = await api(base + name); sha[name] = j.sha; return JSON.parse(b64dec(j.content)); }
+async function writeFile(path, b64content, message, fileSha){
+  const body = { message, content: b64content }; if (fileSha) body.sha = fileSha;
+  return api(path, { method: 'PUT', body: JSON.stringify(body) });
+}
+
+/* ---------- connect ---------- */
+async function connect(){
+  gh = { owner: $('gh-owner').value.trim(), repo: $('gh-repo').value.trim(), token: $('gh-token').value.trim() };
+  if (!gh.owner || !gh.repo || !gh.token) { $('setupMsg').textContent = 'Teeno box bharo.'; return; }
+  $('setupMsg').textContent = 'Jod rahe hain…';
+  try {
+    try { await api('titles.json'); base = ''; } catch (e) { if (e.status === 404) { await api('data/titles.json'); base = 'data/'; } else throw e; }
+    for (const k in TYPES) data[k] = await readJson(TYPES[k].file);
+    store.set('gh', JSON.stringify(gh));
+    $('setup').hidden = true; $('editor').hidden = false; render();
+  } catch (e) {
+    $('setupMsg').textContent = e.status === 401 ? 'Token galat hai ya expire ho gaya. Naya token banao.'
+      : e.status === 404 ? 'Repository nahi mili. Username, repository naam aur token ka repository access check karo.'
+      : 'Jud nahi paaye (' + (e.status || 'internet') + '). Dobara try karo.';
   }
-  const del=document.createElement('button');del.type='button';del.className='btn btn-ghost wide';del.textContent='Delete this item';
-  del.onclick=()=>{if(del.dataset.sure){data[tab].splice(cur,1);cur=-1;render();}else{del.dataset.sure=1;del.textContent='Click again to delete';}};
-  f.appendChild(del);
 }
-function save(k,kind,v){
-  const it=data[tab][cur];
-  if(kind==='n')it[k]=v===''?null:Number(v);
-  else if(kind==='list')it[k]=v.split(',').map(s=>s.trim()).filter(Boolean);
-  else if(kind==='cast')it[k]=v.split('\n').map(s=>s.split(':')).filter(a=>a[0].trim()).map(a=>({person:a[0].trim(),role:(a[1]||'Support').trim()}));
-  else it[k]=v;
-  if(k==='title'&&!it._slugLocked){it.slug=slugify(v);const s=$('fld-slug');if(s)s.value=it.slug;}
-  if(k==='slug')it._slugLocked=true;
-  const btn=$('list').children[cur];if(btn)btn.textContent=it.title||'(untitled)';
+$('connectBtn').onclick = connect;
+$('logoutBtn').onclick = () => { store.del('gh'); location.reload(); };
+(function init(){ try { const s = JSON.parse(store.get('gh') || 'null'); if (s) { $('gh-owner').value = s.owner; $('gh-repo').value = s.repo; $('gh-token').value = s.token; connect(); } } catch(e){} })();
+
+/* ---------- list + form ---------- */
+document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+  if (dirty && !confirmLeave()) return;
+  tab = b.dataset.tab; cur = -1; render();
+});
+function confirmLeave(){ toast('Pehle Save dabao, warna badlav kho jaayenge. Bina save chhodna ho to dobara tap karo.'); if (confirmLeave.armed) { confirmLeave.armed = false; dirty = false; return true; } confirmLeave.armed = true; setTimeout(()=>confirmLeave.armed=false, 4000); return false; }
+
+function render(){
+  document.querySelectorAll('[data-tab]').forEach(b => b.className = 'btn' + (b.dataset.tab === tab ? '' : ' btn-ghost'));
+  const T = TYPES[tab], list = $('list'); list.innerHTML = '';
+  data[tab].forEach((it, i) => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = `<span></span><small></small>`; b.firstChild.textContent = it[T.label] || '(naam nahi)';
+    b.lastChild.textContent = tab === 'titles' ? (it.status || '') : tab === 'news' ? (it.date || '') : (it.job || '');
+    if (i === cur) b.setAttribute('aria-current', 'true');
+    b.onclick = () => { if (dirty && !confirmLeave()) return; cur = i; render(); };
+    list.appendChild(b);
+  });
+  renderForm();
 }
-$('tab-titles').onclick=()=>{tab='titles';cur=-1;render();};
-$('tab-news').onclick=()=>{tab='news';cur=-1;render();};
-$('addBtn').onclick=()=>{
-  const blank=tab==='titles'?{title:'',native:'',slug:'',type:'Drama',country:'South Korea',year:new Date().getFullYear(),release:new Date().toISOString().slice(0,10),episodes:16,network:'',status:'Upcoming',genres:[],rating:null,hue:200,poster:'',watch:'',cast:[],synopsis:''}
-    :{title:'',slug:'',date:new Date().toISOString().slice(0,10),category:'News',related:[],summary:'',body:''};
-  data[tab].unshift(blank);cur=0;render();
+
+function renderForm(){
+  const box = $('formBox'), T = TYPES[tab], it = data[tab][cur]; box.innerHTML = '';
+  if (!it) { box.innerHTML = '<p class="note">Left list se koi item chuno, ya "+ Naya jodo" dabao.</p>'; return; }
+  // photo
+  const ph = document.createElement('div'); ph.className = 'photo';
+  const prev = it[T.photo] ? Object.assign(document.createElement('img'), { src: imgUrl(it[T.photo]), alt: '' }) : Object.assign(document.createElement('div'), { className: 'empty-ph', textContent: 'Photo nahi' });
+  const pick = document.createElement('label'); pick.className = 'btn btn-ghost'; pick.textContent = it[T.photo] ? 'Photo badlo' : 'Photo upload karo';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; pick.appendChild(inp);
+  inp.onchange = () => inp.files[0] && uploadPhoto(inp.files[0]);
+  ph.append(prev, pick);
+  if (it[T.photo]) { const rm = document.createElement('button'); rm.type='button'; rm.className='btn btn-ghost'; rm.textContent='Photo hatao'; rm.onclick=()=>{ it[T.photo]=''; markDirty(); renderForm(); }; ph.appendChild(rm); }
+  box.appendChild(ph);
+  const tip = document.createElement('p'); tip.className = 'note'; tip.textContent = 'Sirf apni khinchi hui, official press kit wali ya free-license photo lagao. Dusri websites ki photo copy karna copyright ke khilaf hai.'; box.appendChild(tip);
+  // fields
+  const g = document.createElement('div'); g.className = 'fgrid';
+  for (const [k, label, kind, opts] of T.fields) {
+    const l = document.createElement('label'); l.textContent = label; if (kind === 'text' || kind === 'cast') l.className = 'wide';
+    let el;
+    if (kind === 'sel') { el = document.createElement('select'); for (const o of opts) el.add(new Option(o, o)); }
+    else if (kind === 'text' || kind === 'cast') el = document.createElement('textarea');
+    else { el = document.createElement('input'); if (kind === 'num') { el.type = 'number'; el.step = 'any'; el.inputMode = 'decimal'; } if (kind === 'date') el.type = 'date'; }
+    el.id = 'f-' + k;
+    let v = it[k];
+    if (kind === 'list') v = (v || []).join(', ');
+    if (kind === 'cast') v = (v || []).map(c => c.person + ':' + c.role).join('\n');
+    el.value = v ?? '';
+    el.oninput = el.onchange = () => setField(k, kind, el.value);
+    l.appendChild(el); g.appendChild(l);
+  }
+  box.appendChild(g);
+  if (tab === 'titles') { const n = document.createElement('p'); n.className='note'; n.textContent = 'Actors ke slug "Actors" tab mein milte hain (jaise han-seo-yun). Pehle actor jodo, phir yahan uska slug likho.'; box.appendChild(n); }
+  // actions
+  const bar = document.createElement('div'); bar.className = 'bar';
+  const save = Object.assign(document.createElement('button'), { type:'button', className:'btn', textContent:'Save (website par daalo)' }); save.onclick = saveTab;
+  const del = Object.assign(document.createElement('button'), { type:'button', className:'btn btn-danger', textContent:'Delete' });
+  del.onclick = () => { if (del.dataset.sure) { data[tab].splice(cur,1); cur=-1; markDirty(); render(); toast('Hata diya. Ab Save dabao.'); } else { del.dataset.sure=1; del.textContent='Pakka? Dobara tap karo'; } };
+  const d = Object.assign(document.createElement('span'), { className:'dirty', id:'dirtyMsg', textContent: dirty ? 'Save nahi hua' : '' });
+  bar.append(save, del, d); box.appendChild(bar);
+}
+function imgUrl(p){ return /^https?:/.test(p) ? p : p.replace(/^\//,''); }
+function markDirty(){ dirty = true; const d = $('dirtyMsg'); if (d) d.textContent = 'Save nahi hua'; }
+function setField(k, kind, v){
+  const it = data[tab][cur], T = TYPES[tab];
+  if (kind === 'num') it[k] = v === '' ? null : Number(v);
+  else if (kind === 'list') it[k] = v.split(',').map(s => s.trim()).filter(Boolean);
+  else if (kind === 'cast') it[k] = v.split('\n').map(s => s.split(':')).filter(a => a[0].trim()).map(a => ({ person: slugify(a[0]), role: (a[1] || 'Support').trim() }));
+  else it[k] = v;
+  if (k === T.label && !it._lock) { it.slug = slugify(v); const s = $('f-slug'); if (s) s.value = it.slug; }
+  if (k === 'slug') it._lock = true;
+  if (k === 'release' && v) { it.year = Number(v.slice(0,4)); const y = $('f-year'); if (y) y.value = it.year; }
+  const btn = $('list').children[cur]; if (btn && k === T.label) btn.firstChild.textContent = v || '(naam nahi)';
+  markDirty();
+}
+
+/* ---------- add ---------- */
+$('addBtn').onclick = () => {
+  if (dirty && !confirmLeave()) return;
+  const today = new Date().toISOString().slice(0,10);
+  const blank = {
+    titles: { slug:'', title:'', native:'', type:'Drama', country:'South Korea', year:Number(today.slice(0,4)), release:today, episodes:16, network:'', status:'Upcoming', genres:[], rating:null, hue:Math.floor(Math.random()*360), poster:'', synopsis:'', watch:'', cast:[] },
+    people: { slug:'', name:'', native:'', born:'', country:'South Korea', job:'Actor', bio:'', photo:'' },
+    news:   { slug:'', title:'', date:today, category:'News', related:[], summary:'', body:'', image:'' }
+  }[tab];
+  data[tab].unshift(blank); cur = 0; markDirty(); render(); $('f-' + TYPES[tab].label).focus();
 };
-$('dlBtn').onclick=()=>{
-  const clean=data[tab].map(({_slugLocked,...r})=>r);
-  const blob=new Blob([JSON.stringify(clean,null,2)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=tab+'.json';a.click();
-  $('msg').textContent=tab+'.json download ho gayi. Ab ise GitHub ke data/ folder mein upload karo.';
-};
-load();
+
+/* ---------- save ---------- */
+async function saveTab(){
+  const T = TYPES[tab], list = data[tab];
+  for (const it of list) {
+    if (!it[T.label]) { toast('Har item ka naam/headline bharna zaroori hai.'); return; }
+    if (!it.slug) it.slug = slugify(it[T.label]);
+  }
+  const slugs = list.map(i => i.slug); const dup = slugs.find((s, i) => slugs.indexOf(s) !== i);
+  if (dup) { toast('Do items ka URL naam same hai: ' + dup + '. Ek ka slug badlo.'); return; }
+  const clean = list.map(({ _lock, ...r }) => r);
+  toast('Save ho raha hai…', 20000);
+  try {
+    const res = await writeFile(base + T.file, b64enc(JSON.stringify(clean, null, 2) + '\n'), 'Update ' + T.file + ' from admin', sha[T.file]);
+    sha[T.file] = res.content.sha; dirty = false; render();
+    toast('Save ho gaya ✓ 1–2 minute mein website par dikhega.');
+  } catch (e) {
+    toast(e.status === 409 ? 'File kahin aur badli gayi thi. Page refresh karke dobara try karo.' : e.status === 401 ? 'Token expire ho gaya. Disconnect karke naya token daalo.' : 'Save nahi hua (' + (e.status || 'internet') + '). Dobara try karo.', 6000);
+  }
+}
+
+/* ---------- photo upload (resized on the phone before upload) ---------- */
+async function uploadPhoto(file){
+  const T = TYPES[tab], it = data[tab][cur];
+  if (!it[T.label]) { toast('Pehle naam likho, phir photo lagao.'); return; }
+  toast('Photo upload ho rahi hai…', 30000);
+  try {
+    const bmp = await createImageBitmap(file);
+    const max = tab === 'news' ? 1200 : 800, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const b64 = c.toDataURL('image/jpeg', 0.85).split(',')[1];
+    const path = `images/${tab}-${it.slug || slugify(it[T.label])}-${Date.now().toString(36)}.jpg`;
+    await writeFile(path, b64, 'Upload ' + path);
+    it[T.photo] = path; markDirty(); renderForm();
+    toast('Photo upload ho gayi ✓ Ab Save dabao.');
+  } catch (e) { toast('Photo upload nahi hui (' + (e.status || 'error') + '). Chhoti JPG/PNG photo try karo.', 6000); }
+}
 </script>
 </body>
 </html>
