@@ -216,4 +216,6 @@ fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of ['style.css', 'app.js']) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, 'assets', f));
 for (const f of ['site.json', 'titles.json', 'people.json', 'news.json']) fs.copyFileSync(path.join(DATA, f), path.join(OUT, 'data', f));
 fs.copyFileSync(path.join(ROOT, 'admin.html'), path.join(OUT, 'admin.html'));
+// Google Search Console / other verification files: any google*.html, BingSiteAuth.xml, ads.txt placed next to build.js
+for (const f of fs.readdirSync(ROOT)) if (/^google[0-9a-z]+\.html$/i.test(f) || f === 'BingSiteAuth.xml' || f === 'ads.txt') fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 console.log(`Built ${urls.length} pages into dist/`);
