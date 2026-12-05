@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DramaNest Admin</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.adm{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start}
+.adm-list{display:flex;flex-direction:column;gap:4px;max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px}
+.adm-list button{text-align:left;font:inherit;color:var(--fg);background:none;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
+.adm-list button[aria-current]{background:var(--bg);font-weight:600}
+.adm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.adm-form label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.adm-form .wide{grid-column:1/-1}
+textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:110px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn-ghost{background:none;color:var(--fg);border:1px solid var(--line)}
+.tabs{display:flex;gap:6px}
+.note{color:var(--muted);font-size:14px;max-width:70ch}
+@media(max-width:820px){.adm{grid-template-columns:1fr}.adm-form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap" style="display:flex;flex-direction:column;gap:20px;padding-block:24px 48px">
+  <h1 class="page-title">Admin panel</h1>
+  <p class="note">Yahan titles aur news add/edit karo. Kaam ho jaane par <b>Download JSON</b> dabao aur us file ko apne GitHub repo ke <code>data/</code> folder mein replace kar do. Website 1–2 minute mein apne aap update ho jaayegi.</p>
+  <div class="bar">
+    <div class="tabs"><button class="btn" id="tab-titles" type="button">Titles</button><button class="btn btn-ghost" id="tab-news" type="button">News</button></div>
+    <button class="btn btn-ghost" id="addBtn" type="button">+ Add new</button>
+    <button class="btn" id="dlBtn" type="button">Download JSON</button>
+    <span id="msg" class="note"></span>
+  </div>
+  <div class="adm"><div class="adm-list" id="list"></div><form class="adm-form" id="form"></form></div>
+</main>
+<script>
+const SCHEMA={
+  titles:[['title','Title'],['native','Native title'],['slug','URL slug (auto)'],['type','Type: Drama / Movie'],['country','Country'],['year','Year','n'],['release','Release date (YYYY-MM-DD)'],['episodes','Episodes','n'],['network','Network / platform'],['status','Status: Airing / Completed / Upcoming'],['genres','Genres (comma separated)','list'],['rating','Rating out of 10 (blank = TBA)','n'],['hue','Poster colour 0–360','n'],['poster','Poster image URL (optional, must be your own or licensed)'],['watch','Where to watch'],['cast','Cast: person-slug:Role, one per line','cast'],['synopsis','Synopsis (write your own)','text']],
+  news:[['title','Headline'],['slug','URL slug (auto)'],['date','Date (YYYY-MM-DD)'],['category','Category'],['related','Related title slugs (comma separated)','list'],['summary','Summary'],['body','Article (blank line between paragraphs)','text']]
+};
+let data={titles:[],news:[]},tab='titles',cur=-1;
+const $=id=>document.getElementById(id);
+const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function load(){
+  for(const k of['titles','news']){try{data[k]=await (await fetch('data/'+k+'.json')).json();}catch(e){$('msg').textContent='Could not load data/'+k+'.json. Open this page from your live site.';}}
+  render();
+}
+function render(){
+  $('tab-titles').className='btn'+(tab==='titles'?'':' btn-ghost');$('tab-news').className='btn'+(tab==='news'?'':' btn-ghost');
+  $('list').innerHTML='';
+  data[tab].forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.textContent=it.title||'(untitled)';if(i===cur)b.setAttribute('aria-current','true');b.onclick=()=>{cur=i;render();};$('list').appendChild(b);});
+  const it=data[tab][cur],f=$('form');f.innerHTML='';
+  if(!it){f.innerHTML='<p class="note wide">Left list se koi item chuno, ya “+ Add new” dabao.</p>';return;}
+  for(const [k,label,kind] of SCHEMA[tab]){
+    const l=document.createElement('label');l.textContent=label;if(kind==='text'||kind==='cast')l.className='wide';
+    const el=document.createElement(kind==='text'||kind==='cast'?'textarea':'input');el.id='fld-'+k;
+    let v=it[k];if(kind==='list')v=(v||[]).join(', ');if(kind==='cast')v=(v||[]).map(c=>c.person+':'+c.role).join('\n');
+    el.value=v??'';el.oninput=()=>save(k,kind,el.value);l.appendChild(el);f.appendChild(l);
+  }
+  const del=document.createElement('button');del.type='button';del.className='btn btn-ghost wide';del.textContent='Delete this item';
+  del.onclick=()=>{if(del.dataset.sure){data[tab].splice(cur,1);cur=-1;render();}else{del.dataset.sure=1;del.textContent='Click again to delete';}};
+  f.appendChild(del);
+}
+function save(k,kind,v){
+  const it=data[tab][cur];
+  if(kind==='n')it[k]=v===''?null:Number(v);
+  else if(kind==='list')it[k]=v.split(',').map(s=>s.trim()).filter(Boolean);
+  else if(kind==='cast')it[k]=v.split('\n').map(s=>s.split(':')).filter(a=>a[0].trim()).map(a=>({person:a[0].trim(),role:(a[1]||'Support').trim()}));
+  else it[k]=v;
+  if(k==='title'&&!it._slugLocked){it.slug=slugify(v);const s=$('fld-slug');if(s)s.value=it.slug;}
+  if(k==='slug')it._slugLocked=true;
+  const btn=$('list').children[cur];if(btn)btn.textContent=it.title||'(untitled)';
+}
+$('tab-titles').onclick=()=>{tab='titles';cur=-1;render();};
+$('tab-news').onclick=()=>{tab='news';cur=-1;render();};
+$('addBtn').onclick=()=>{
+  const blank=tab==='titles'?{title:'',native:'',slug:'',type:'Drama',country:'South Korea',year:new Date().getFullYear(),release:new Date().toISOString().slice(0,10),episodes:16,network:'',status:'Upcoming',genres:[],rating:null,hue:200,poster:'',watch:'',cast:[],synopsis:''}
+    :{title:'',slug:'',date:new Date().toISOString().slice(0,10),category:'News',related:[],summary:'',body:''};
+  data[tab].unshift(blank);cur=0;render();
+};
+$('dlBtn').onclick=()=>{
+  const clean=data[tab].map(({_slugLocked,...r})=>r);
+  const blob=new Blob([JSON.stringify(clean,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=tab+'.json';a.click();
+  $('msg').textContent=tab+'.json download ho gayi. Ab ise GitHub ke data/ folder mein upload karo.';
+};
+load();
+</script>
+</body>
+</html>
