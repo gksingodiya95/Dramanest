@@ -1,7 +1,69 @@
 [
-  {"slug":"kingdom-of-glass-first-teaser","title":"Kingdom of Glass drops its first teaser","date":"2026-12-03","category":"Upcoming","related":["kingdom-of-glass"],"summary":"Sample article: the fantasy romance confirms a February premiere.","body":"This is a sample article. Write your own original news here in your own words, and link to the official source you used.\n\nOriginal reporting and your own opinions help your site get approved for ads and rank on Google."},
-  {"slug":"moonlight-over-hanok-street-ratings","title":"Moonlight Over Hanok Street hits a new viewer high","date":"2026-12-01","category":"Ratings","related":["moonlight-over-hanok-street"],"summary":"Sample article: the weekend romance keeps climbing.","body":"This is a sample article. Replace it with real news written by you, with the source named."},
-  {"slug":"best-dramas-of-2026-so-far","title":"10 best dramas of 2026 so far","date":"2026-11-25","category":"Lists","related":["the-ninth-lantern","monsoon-letters","quiet-rain-in-osaka"],"summary":"Sample article: our editors' picks for the year.","body":"This is a sample list article. Lists, reviews and recap posts bring steady search traffic. Write your own picks and reasons."},
-  {"slug":"park-ji-hoon-new-project","title":"Park Ji-hoon confirmed for Seoul Code Zero","date":"2026-11-18","category":"Casting","related":["seoul-code-zero"],"summary":"Sample article: the actor returns to action.","body":"This is a sample article about a fictional actor. Replace it with real casting news from official announcements."},
-  {"slug":"red-thread-promise-release-date","title":"Red Thread Promise sets January release","date":"2026-11-10","category":"Movies","related":["red-thread-promise"],"summary":"Sample article: the romance film gets a date.","body":"This is a sample article. Replace it with your own reporting."}
+  {
+    "slug": "five-actresses-compete-for-apan-top-excellence-award",
+    "title": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! 😍🔥",
+    "date": "2026-12-09",
+    "category": "News",
+    "related": [],
+    "summary": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+    "body": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! 😍🔥\n\nThe 2026 Danal APAN Star Awards have revealed five outstanding nominees for Top Excellence Actress (Mid-Length Drama)!\n\n⭐ Shin Hye-sun – The Art of Sarah and Filing for Love\n\n⭐ Kim Yoo-jung – Dear X and 100 Days of Deception\n\n⭐ Go Youn-jung – Can This Love Be Translated? and We Are All Trying Here\n\n⭐ Jin Ki-joo – Teach You a Lesson\n\n⭐ Lim Ji-yeon – My Royal Nemesis\n\nEach actress impressed audiences with distinctive characters and memorable performances across different genres. Now, all eyes are on the awards ceremony!\n\nThe event will take place on December 23, 2026, at Sangmyung Art Center’s Gyedang Hall in Seoul, with a live broadcast on tvN.\n\nCongratulations to all five nominees! ❤️👏\n\n#APANStarAwards #KimYooJung #GoYounJung #KoreanActresses #KDrama #AwardsSeason",
+    "image": "images/news-five-actresses-compete-for-apan-top-excellence-award-mxggyf0x.jpg"
+  },
+  {
+    "slug": "kingdom-of-glass-first-teaser",
+    "title": "Kingdom of Glass drops its first teaser",
+    "date": "2026-12-03",
+    "category": "Upcoming",
+    "related": [
+      "kingdom-of-glass"
+    ],
+    "summary": "Sample article: the fantasy romance confirms a February premiere.",
+    "body": "This is a sample article. Write your own original news here in your own words, and link to the official source you used.\n\nOriginal reporting and your own opinions help your site get approved for ads and rank on Google."
+  },
+  {
+    "slug": "moonlight-over-hanok-street-ratings",
+    "title": "Moonlight Over Hanok Street hits a new viewer high",
+    "date": "2026-12-01",
+    "category": "Ratings",
+    "related": [
+      "moonlight-over-hanok-street"
+    ],
+    "summary": "Sample article: the weekend romance keeps climbing.",
+    "body": "This is a sample article. Replace it with real news written by you, with the source named."
+  },
+  {
+    "slug": "best-dramas-of-2026-so-far",
+    "title": "10 best dramas of 2026 so far",
+    "date": "2026-11-25",
+    "category": "Lists",
+    "related": [
+      "the-ninth-lantern",
+      "monsoon-letters",
+      "quiet-rain-in-osaka"
+    ],
+    "summary": "Sample article: our editors' picks for the year.",
+    "body": "This is a sample list article. Lists, reviews and recap posts bring steady search traffic. Write your own picks and reasons."
+  },
+  {
+    "slug": "park-ji-hoon-new-project",
+    "title": "Park Ji-hoon confirmed for Seoul Code Zero",
+    "date": "2026-11-18",
+    "category": "Casting",
+    "related": [
+      "seoul-code-zero"
+    ],
+    "summary": "Sample article: the actor returns to action.",
+    "body": "This is a sample article about a fictional actor. Replace it with real casting news from official announcements."
+  },
+  {
+    "slug": "red-thread-promise-release-date",
+    "title": "Red Thread Promise sets January release",
+    "date": "2026-11-10",
+    "category": "Movies",
+    "related": [
+      "red-thread-promise"
+    ],
+    "summary": "Sample article: the romance film gets a date.",
+    "body": "This is a sample article. Replace it with your own reporting."
+  }
 ]
