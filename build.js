@@ -12,8 +12,8 @@ const PREVIEW = process.argv.includes('--preview');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const P = Object.fromEntries(people.map(p => [p.slug, p]));
 const T = Object.fromEntries(titles.map(t => [t.slug, t]));
-const byDateDesc = (a, b) => (b.release || b.date).localeCompare(a.release || a.date);
-const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const byDateDesc = (a, b) => (b.release || b.date || '').localeCompare(a.release || a.date || '');
+const fmtDate = d => !d ? 'TBA' : new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const initials = s => s.split(/\s+/).filter(w => /^[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -82,21 +82,21 @@ const airing = titles.filter(t => t.status === 'Airing');
 const upcoming = titles.filter(t => t.status === 'Upcoming').sort((a, b) => a.release.localeCompare(b.release));
 const topRated = titles.filter(t => t.rating != null).sort((a, b) => b.rating - a.rating);
 const latestNews = [...news].sort(byDateDesc);
-const F = T[site.featured] || topRated[0];
+const F = T[site.featured] || topRated[0] || titles[0];
 const row = (list, r) => `<div class="row">${list.map(t => card(t, r)).join('')}</div>`;
 const newsItem = (n, r) => `<a class="news-item${n.image ? ' has-img' : ''}" href="${r}news/${n.slug}.html">${n.image ? `<img src="${esc(img(n.image, r))}" alt="" loading="lazy">` : ''}<span class="tag">${esc(n.category)}</span><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p><time datetime="${n.date}">${fmtDate(n.date)}</time></a>`;
 
 write('index.html', page({
   rel: 'index.html', desc: site.tagline,
   schema: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, potentialAction: { '@type': 'SearchAction', target: site.url + '/browse.html?q={q}', 'query-input': 'required name=q' } },
-  body: `<section class="hero" style="--h:${F.hue}">
+  body: `${F ? `<section class="hero" style="--h:${F.hue}">
   <div class="hero-text"><p class="eyebrow">${F.status === 'Airing' ? 'Now airing' : 'Featured'} · ${esc(F.country)}</p>
   <h1>${esc(F.title)}</h1><p class="hero-native">${esc(F.native)}</p>
   <p>${esc(F.synopsis)}</p>
   <div class="hero-meta">${rating(F)}<span>${F.episodes} ${F.episodes === 1 ? 'film' : 'episodes'}</span><span>${F.genres.map(esc).join(', ')}</span></div>
   <a class="btn" href="titles/${F.slug}.html">Cast, rating & details</a></div>
   ${poster(F, '', 'poster-lg')}
-</section>
+</section>` : ''}
 <section class="sec"><div class="sec-head"><h2>Airing now</h2><a href="browse.html?status=Airing">See all</a></div>${row(airing, '')}</section>
 ${ad()}
 <section class="sec"><div class="sec-head"><h2>Top rated</h2><a href="browse.html?sort=rating">See all</a></div>${row(topRated.slice(0, 8), '')}</section>
@@ -171,10 +171,10 @@ for (const p of people) {
   const works = titles.filter(t => t.cast.some(c => c.person === p.slug)).sort(byDateDesc);
   write(`people/${p.slug}.html`, page({
     rel: `people/${p.slug}.html`, title: p.name, desc: `${p.name}: profile and full filmography of dramas and movies.`,
-    schema: { '@context': 'https://schema.org', '@type': 'Person', name: p.name, alternateName: p.native || undefined, birthDate: p.born, nationality: p.country, jobTitle: p.job },
+    schema: { '@context': 'https://schema.org', '@type': 'Person', name: p.name, alternateName: p.native || undefined, birthDate: p.born || undefined, nationality: p.country, jobTitle: p.job },
     body: `<article class="profile">${avatar(p, '../', 'avatar-lg')}<div>
 <p class="eyebrow">${esc(p.job)} · ${esc(p.country)}</p><h1>${esc(p.name)}</h1>${p.native ? `<p class="hero-native">${esc(p.native)}</p>` : ''}
-<p>Born ${fmtDate(p.born)}</p><p class="synopsis">${esc(p.bio)}</p></div></article>
+${p.born ? `<p>Born ${fmtDate(p.born)}</p>` : ''}<p class="synopsis">${esc(p.bio)}</p></div></article>
 <section class="sec"><h2>Filmography</h2><table class="films"><thead><tr><th>Year</th><th>Title</th><th>Role</th><th>Rating</th></tr></thead><tbody>
 ${works.map(t => `<tr><td>${t.year}</td><td><a href="../titles/${t.slug}.html">${esc(t.title)}</a> <small>${t.type}</small></td><td>${esc(t.cast.find(c => c.person === p.slug).role)}</td><td>${t.rating ?? 'TBA'}</td></tr>`).join('')}
 </tbody></table></section>${ad()}`
