@@ -1,66 +1,401 @@
-const DATA=['titles.json','people.json','news.json','drafts.json'];
-const enc=new TextEncoder();
-const json=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store',...h}});
-async function sign(env,v){const k=await crypto.subtle.importKey('raw',enc.encode(env.ADMIN_PASSWORD),{name:'HMAC',hash:'SHA-256'},false,['sign']);return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign('HMAC',k,enc.encode(v)))))}
-async function gh(env,path,body,method,raw){
- const r=await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/${path}`,{method:method||(body?'POST':'GET'),body:body&&JSON.stringify(body),headers:{authorization:'Bearer '+env.GITHUB_TOKEN,'user-agent':'dramaupdates-admin',accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});
- if(!r.ok)throw Object.assign(new Error(r.status===403||r.status===429?'GitHub rate limit or permission error. Try later.':'GitHub error '+r.status),{status:r.status});
- return raw?r.text():r.json()}
-async function commit(env,head,files){
- const branch=env.GITHUB_BRANCH||'main',tree=[];
- for(const f of files){const e={path:f.path,mode:'100644',type:'blob'};
-  if(f.delete)e.sha=null;else if(f.path.startsWith('images/'))e.sha=(await gh(env,'git/blobs',{content:f.content,encoding:'base64'})).sha;else e.content=f.content;
-  tree.push(e)}
- const base=(await gh(env,'git/commits/'+head)).tree.sha;
- const t=await gh(env,'git/trees',{base_tree:base,tree});
- const c=await gh(env,'git/commits',{message:'Admin panel update',tree:t.sha,parents:[head]});
- await gh(env,'git/refs/heads/'+branch,{sha:c.sha},'PATCH');
- return c.sha}
-async function publishDue(env){
- const head=(await gh(env,'git/ref/heads/'+(env.GITHUB_BRANCH||'main'))).object.sha;
- const read=async f=>JSON.parse(await gh(env,`contents/${f}?ref=${head}`,null,null,true));
- const drafts=await read('drafts.json'),files=[];
- for(const k of ['titles','people','news']){
-  const due=drafts[k].filter(x=>x.publishAt&&Date.parse(x.publishAt)<=Date.now());if(!due.length)continue;
-  const live=await read(k+'.json'),moved=new Set();
-  for(const d of due){const{publishAt,...item}=d;
-   if(!live.some(x=>x.slug===item.slug)&&check({path:k+'.json',content:JSON.stringify([item])})){live.unshift(item);moved.add(d)}}
-  if(!moved.size)continue;
-  drafts[k]=drafts[k].filter(x=>!moved.has(x));
-  files.push({path:k+'.json',content:JSON.stringify(live,null,2)+'\n'})}
- if(files.length)await commit(env,head,[...files,{path:'drafts.json',content:JSON.stringify(drafts,null,2)+'\n'}])}
-function check(f){
- if(f.delete)return /^images\/[a-z0-9-]+\.jpg$/.test(f.path);
- if(/^images\/[a-z0-9-]+\.jpg$/.test(f.path))return f.content.length<2e6;
- if(!DATA.includes(f.path))return false;
- const d=JSON.parse(f.content);
- if(f.path==='drafts.json')return ['titles','people','news'].every(k=>Array.isArray(d[k]));
- return Array.isArray(d)&&new Set(d.map(x=>x.slug)).size===d.length&&d.every(x=>/^[a-z0-9-]+$/.test(x.slug)&&(f.path!=='titles.json'||(x.title&&x.status&&typeof x.release==='string'&&Array.isArray(x.genres)&&Array.isArray(x.cast)))&&(f.path!=='news.json'||(x.title&&typeof x.body==='string'&&Array.isArray(x.related)))&&(f.path!=='people.json'||x.name))}
-export default{async scheduled(e,env){await publishDue(env)},async fetch(req,env){
- const url=new URL(req.url);
- if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
- try{
-  if(!env.ADMIN_PASSWORD||!env.GITHUB_TOKEN)return json({error:'Worker secrets are not set'},500);
-  if(req.method==='POST'&&req.headers.get('origin')!==url.origin)return json({error:'Forbidden'},403);
-  if(url.pathname==='/api/login'){
-   const {password}=await req.json();
-   if(await sign(env,String(password))!==await sign(env,env.ADMIN_PASSWORD)){await new Promise(r=>setTimeout(r,1500));return json({error:'Wrong password'},401)}
-   const exp=String(Date.now()+288e5);
-   return json({ok:1},200,{'set-cookie':`s=${exp}.${await sign(env,exp)}; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=28800`})}
-  const [,exp,sig]=(req.headers.get('cookie')||'').match(/(?:^|; )s=(\d+)\.([^;]+)/)||[];
-  if(!exp||+exp<Date.now()||sig!==await sign(env,exp))return json({error:'Please log in'},401);
-  const branch=env.GITHUB_BRANCH||'main';
-  const head=(await gh(env,'git/ref/heads/'+branch)).object.sha;
-  if(url.pathname==='/api/data'){
-   const out={head};
-   for(const f of DATA){try{out[f]=JSON.parse(await gh(env,`contents/${f}?ref=${head}`,null,null,true))}catch(e){if(f==='drafts.json'&&e.status===404)out[f]={titles:[],people:[],news:[]};else throw e}}
-   return json(out)}
-  if(url.pathname==='/api/images')return json((await gh(env,'contents/images?ref='+head).catch(e=>{if(e.status===404)return[];throw e})).map(x=>x.path));
-  if(url.pathname==='/api/commit'&&req.method==='POST'){
-   const b=await req.json();
-   if(b.head!==head)return json({error:'Repository changed elsewhere. Reload the page, then redo your edit.'},409);
-   if(!b.files.every(check)||b.files.length>30)return json({error:'Invalid data, or more than 30 files'},400);
-   return json({head:await commit(env,head,b.files)})}
-  return json({error:'Not found'},404)
- }catch(e){return json({error:e.message},502)}
-}};
+// DramaUpdates admin API — runs on Cloudflare Workers.
+// The public site is served from ./dist as static assets; only /api/* reaches this code.
+// All GitHub access happens here, server-side: the browser never sees a token.
+import { makeRenderer } from './lib/render.mjs';
+
+const DATA = ['site.json', 'titles.json', 'people.json', 'news.json', 'drafts.json'];
+const TYPES = { titles: 'titles.json', people: 'people.json', news: 'news.json' };
+const STATUSES = ['Airing', 'Completed', 'Upcoming'];
+const KINDS = ['Drama', 'Movie'];
+const MAX_FILES = 40;
+const MAX_BODY = 32 * 1024 * 1024;
+const SESSION_TTL = 28800; // 8 hours, seconds
+const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
+const IMAGE_PATH = /^images\/[a-z0-9][a-z0-9-]{0,110}\.(?:jpg|jpeg|png|webp)$/;
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+const enc = new TextEncoder();
+const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
+
+/* ---------------- auth ---------------- */
+const secretOf = env => env.SESSION_SECRET || env.ADMIN_PASSWORD || '';
+async function sign(env, value) {
+  const k = await crypto.subtle.importKey('raw', enc.encode(secretOf(env)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const raw = new Uint8Array(await crypto.subtle.sign('HMAC', k, enc.encode(value)));
+  return btoa(String.fromCharCode(...raw)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
+}
+function same(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let out = 0;
+  for (let i = 0; i < a.length; i++) out |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return out === 0;
+}
+const cookie = (req, name) => {
+  const m = (req.headers.get('cookie') || '').match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+  return m ? m[1] : '';
+};
+async function authed(req, env) {
+  const [exp, sig] = cookie(req, 's').split('.');
+  if (!exp || !sig || +exp < Date.now()) return false;
+  return same(sig, await sign(env, 'session:' + exp));
+}
+const attempts = new Map();
+function rateLimited(ip) {
+  const now = Date.now(), row = attempts.get(ip);
+  if (!row || row.reset < now) return false;
+  return row.n >= 8;
+}
+function noteFailure(ip) {
+  const now = Date.now(), row = attempts.get(ip);
+  if (!row || row.reset < now) attempts.set(ip, { n: 1, reset: now + 15 * 60e3 });
+  else row.n++;
+  if (attempts.size > 5000) attempts.clear();
+}
+
+/* ---------------- github ---------------- */
+async function gh(env, path, body, method, raw) {
+  const base = (env.GITHUB_API_BASE || 'https://api.github.com').replace(/\/$/, '');
+  const r = await fetch(`${base}/repos/${env.GITHUB_REPO}/${path}`, {
+    method: method || (body ? 'POST' : 'GET'),
+    body: body === undefined ? undefined : JSON.stringify(body),
+    headers: {
+      authorization: 'Bearer ' + env.GITHUB_TOKEN,
+      'user-agent': 'dramaupdates-admin',
+      accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+      'content-type': 'application/json',
+    },
+  });
+  if (!r.ok) {
+    const detail = await r.text().catch(() => '');
+    const e = new Error(r.status === 401 || r.status === 403 || r.status === 404
+      ? `GitHub refused the request (${r.status}). Check the token's Contents: Read and write permission for ${env.GITHUB_REPO}.`
+      : `GitHub error ${r.status}`);
+    e.status = r.status; e.detail = detail.slice(0, 300);
+    throw e;
+  }
+  return raw ? r.text() : r.json();
+}
+const branchOf = env => env.GITHUB_BRANCH || 'main';
+const headOf = async env => (await gh(env, 'git/ref/heads/' + branchOf(env))).object.sha;
+async function readFile(env, name, head) {
+  return JSON.parse(await gh(env, `contents/${name}?ref=${head || branchOf(env)}`, undefined, undefined, true));
+}
+async function blob(env, content, encoding) {
+  return (await gh(env, 'git/blobs', { content, encoding })).sha;
+}
+function bytesOf(b64) {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+/* ---------------- data rules ---------------- */
+const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
+const optStr = (v, max) => v === undefined || v === null || v === '' || (typeof v === 'string' && v.length <= max);
+const slugList = v => Array.isArray(v) && v.length <= 40 && v.every(x => typeof x === 'string' && SLUG.test(x));
+const strList = (v, max = 40) => Array.isArray(v) && v.length <= max && v.every(x => typeof x === 'string' && x.trim().length > 0 && x.length <= 60);
+const imageRef = v => v === '' || v === undefined || v === null || (typeof v === 'string' && (/^https?:\/\//.test(v) || IMAGE_PATH.test(v)));
+
+function validateItem(type, x, draft = false) {
+  const errs = [];
+  if (!x || typeof x !== 'object') return ['not an object'];
+  if (!SLUG.test(x.slug || '')) errs.push('slug must be lowercase letters, numbers and dashes');
+  if (!optStr(x.seoTitle, 200)) errs.push('seoTitle too long');
+  if (!optStr(x.seoDesc, 320)) errs.push('seoDesc too long');
+  if (x.publishAt) {
+    if (isNaN(Date.parse(x.publishAt))) errs.push('publishAt must be a date-time');
+    if (!draft) errs.push('publishAt is only allowed on drafts');
+  }
+  if (type === 'titles') {
+    if (!str(x.title, 200)) errs.push('title is required');
+    if (!KINDS.includes(x.type)) errs.push('type must be Drama or Movie');
+    if (!STATUSES.includes(x.status)) errs.push('status must be Airing, Completed or Upcoming');
+    if (typeof x.release !== 'string' || !DATE.test(x.release)) errs.push('release must be YYYY-MM-DD');
+    if (x.rating !== null && x.rating !== undefined && (typeof x.rating !== 'number' || x.rating < 0 || x.rating > 10)) errs.push('rating must be 0-10 or empty');
+    if (!strList(x.genres, 20)) errs.push('genres must be a list of names');
+    if (!Array.isArray(x.cast) || x.cast.length > 60 || !x.cast.every(c => c && typeof c.person === 'string' && SLUG.test(c.person) && typeof c.role === 'string' && c.role.length <= 120)) errs.push('cast must be a list of person slug + role');
+    if (!imageRef(x.poster)) errs.push('poster path is not allowed');
+    if (!imageRef(x.thumb)) errs.push('thumb path is not allowed');
+    if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
+    if (!optStr(x.synopsis, 4000)) errs.push('synopsis too long');
+    if (!optStr(x.director, 200)) errs.push('director too long');
+  }
+  if (type === 'people') {
+    if (!str(x.name, 120)) errs.push('name is required');
+    if (!imageRef(x.photo)) errs.push('photo path is not allowed');
+    if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
+    if (!optStr(x.bio, 4000)) errs.push('bio too long');
+  }
+  if (type === 'news') {
+    if (!str(x.title, 200)) errs.push('headline is required');
+    if (typeof x.body !== 'string' || x.body.length > 60000) errs.push('body must be text');
+    if (!DATE.test(x.date || '')) errs.push('date must be YYYY-MM-DD');
+    if (!imageRef(x.image)) errs.push('image path is not allowed');
+    if (!slugList(x.related)) errs.push('related must be a list of slugs');
+    if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
+    if (!optStr(x.summary, 400)) errs.push('summary too long');
+  }
+  if (!optStr(x.category, 60)) errs.push('category too long');
+  return errs;
+}
+function validateList(type, list, draft = false) {
+  if (!Array.isArray(list) || list.length > 5000) return ['expected a list of records'];
+  const seen = new Set(), out = [];
+  for (const item of list) {
+    const errs = validateItem(type, item, draft);
+    if (seen.has(item?.slug)) errs.push('duplicate slug ' + item.slug);
+    else seen.add(item?.slug);
+    if (errs.length) out.push(`${item?.slug || item?.title || 'record'}: ${errs.join(', ')}`);
+  }
+  return out.slice(0, 20);
+}
+function validateDrafts(d) {
+  if (!d || typeof d !== 'object') return ['drafts.json must be an object'];
+  const errs = [];
+  for (const k of Object.keys(TYPES)) {
+    if (!Array.isArray(d[k])) errs.push(`drafts.${k} must be a list`);
+    else errs.push(...validateList(k, d[k], true).map(e => 'draft ' + e));
+  }
+  return errs;
+}
+function validateSite(s) {
+  if (!s || typeof s !== 'object') return ['site.json must be an object'];
+  const errs = [];
+  if (!str(s.name, 60)) errs.push('site name is required');
+  if (!optStr(s.tagline, 200)) errs.push('tagline too long');
+  if (typeof s.url !== 'string' || !/^https?:\/\/[^\s]+$/.test(s.url)) errs.push('url must start with https://');
+  if (!optStr(s.contactEmail, 120)) errs.push('contact email too long');
+  if (s.adsenseClient && !/^ca-pub-\d{10,20}$/.test(s.adsenseClient)) errs.push('adsenseClient must look like ca-pub-0000000000000000');
+  if (s.featured && !SLUG.test(s.featured)) errs.push('featured must be a title slug');
+  if (typeof s.showAdPlaceholders !== 'boolean') errs.push('showAdPlaceholders must be true or false');
+  return errs;
+}
+function validateFile(path, content) {
+  if (IMAGE_PATH.test(path)) {
+    return typeof content === 'string' && content.length > 100 && content.length < 4e6 ? [] : ['image data missing or too large (max ~3 MB)'];
+  }
+  if (!DATA.includes(path)) return ['file not allowed'];
+  let d;
+  try { d = JSON.parse(content); } catch { return ['invalid JSON']; }
+  if (path === 'drafts.json') return validateDrafts(d);
+  if (path === 'site.json') return validateSite(d);
+  return validateList(path.replace('.json', ''), d);
+}
+
+/* ---------------- backup + commit ---------------- */
+const backupName = () => 'backups/' + new Date().toISOString().replace(/[:.]/g, '-') + '.json';
+async function snapshot(env, head) {
+  const files = {};
+  for (const f of DATA) {
+    try { files[f] = await readFile(env, f, head); } catch (e) { if (e.status !== 404) throw e; files[f] = null; }
+  }
+  return JSON.stringify({ createdAt: new Date().toISOString(), head, note: 'Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.', files }, null, 2) + '\n';
+}
+async function pruneBackups(env, head, treeEntries) {
+  const keep = +(env.BACKUP_KEEP || 20);
+  let list = [];
+  try { list = await gh(env, 'contents/backups?ref=' + head); } catch { return; }
+  if (!Array.isArray(list)) return;
+  const old = list.filter(f => f.type === 'file').sort((a, b) => b.name.localeCompare(a.name)).slice(keep);
+  for (const f of old) treeEntries.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
+}
+
+async function commit(env, head, entries, message) {
+  const base = (await gh(env, 'git/commits/' + head)).tree.sha;
+  const tree = await gh(env, 'git/trees', { base_tree: base, tree: entries });
+  const c = await gh(env, 'git/commits', { message: message || 'Admin panel update', tree: tree.sha, parents: [head] });
+  try {
+    await gh(env, 'git/refs/heads/' + branchOf(env), { sha: c.sha }, 'PATCH');
+  } catch (e) {
+    if (e.status === 422) throw Object.assign(new Error('Repository changed elsewhere. Reload the page, then redo your edit.'), { status: 409 });
+    throw e;
+  }
+  return c.sha;
+}
+
+/* ---------------- scheduled publishing ---------------- */
+export async function publishDue(env) {
+  if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { ok: false, reason: 'GitHub is not configured' };
+  const head = await headOf(env);
+  let drafts;
+  try { drafts = await readFile(env, 'drafts.json', head); }
+  catch (e) { if (e.status === 404) return { ok: true, published: 0, reason: 'no drafts file yet' }; throw e; }
+  const now = Date.now(), entries = [], published = [];
+  let changed = false;
+  for (const [type, file] of Object.entries(TYPES)) {
+    const list = Array.isArray(drafts[type]) ? drafts[type] : [];
+    const due = list.filter(d => d.publishAt && Date.parse(d.publishAt) <= now);
+    if (!due.length) continue;
+    const live = await readFile(env, file, head).catch(e => { if (e.status === 404) return []; throw e; });
+    const have = new Set(live.map(x => x.slug));
+    for (const d of due) {
+      const { publishAt, ...item } = d;
+      drafts[type] = drafts[type].filter(x => x !== d);
+      changed = true;
+      if (have.has(item.slug)) continue; // already live: drop the duplicate, keep the live record untouched
+      const errs = validateItem(type, item);
+      if (errs.length) { published.push({ type, slug: item.slug, error: errs.join(', ') }); continue; }
+      live.unshift(item); have.add(item.slug);
+      published.push({ type, slug: item.slug });
+    }
+    entries.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(live, null, 2) + '\n' });
+  }
+  if (!changed) return { ok: true, published: 0 };
+  entries.push({ path: 'drafts.json', mode: '100644', type: 'blob', content: JSON.stringify(drafts, null, 2) + '\n' });
+  const sha = await commit(env, head, entries, `Scheduled publish (${published.filter(p => !p.error).length} item(s))`);
+  return { ok: true, published: published.length, items: published, head: sha };
+}
+
+/* ---------------- preview ---------------- */
+let cache = { at: 0, data: null };
+async function siteData(env) {
+  if (cache.data && Date.now() - cache.at < 30000) return cache.data;
+  const head = await headOf(env);
+  const data = { site: await readFile(env, 'site.json', head) };
+  for (const f of ['titles', 'people', 'news']) data[f] = await readFile(env, f + '.json', head).catch(e => { if (e.status === 404) return []; throw e; });
+  cache = { at: Date.now(), data };
+  return data;
+}
+
+/* ---------------- router ---------------- */
+const allowedOrigin = req => {
+  const origin = req.headers.get('origin');
+  return !origin || origin === new URL(req.url).origin;
+};
+
+export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(publishDue(env).then(r => console.log('cron publish', JSON.stringify(r))).catch(e => console.error('cron publish failed', e.message)));
+  },
+
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req);
+    const route = url.pathname.replace(/^\/api\//, '');
+
+    try {
+      if (route === 'health') return json({ ok: true, configured: { password: !!env.ADMIN_PASSWORD, githubToken: !!env.GITHUB_TOKEN, repo: env.GITHUB_REPO || null, branch: branchOf(env) }, now: new Date().toISOString() });
+      if (!env.ADMIN_PASSWORD || !env.GITHUB_TOKEN) return json({ error: 'Worker secrets are not set (ADMIN_PASSWORD, GITHUB_TOKEN).' }, 500);
+
+      if (route === 'login' && req.method === 'POST') {
+        if (!allowedOrigin(req)) return json({ error: 'Forbidden' }, 403);
+        if (rateLimited(req.headers.get('cf-connecting-ip') || 'local')) return json({ error: 'Too many attempts. Wait 15 minutes.' }, 429);
+        let body = {};
+        try { body = await req.json(); } catch { /* handled below */ }
+        const given = await sign(env, String(body.password ?? ''));
+        const expected = await sign(env, String(env.ADMIN_PASSWORD));
+        if (!same(given, expected)) { noteFailure(req.headers.get('cf-connecting-ip') || 'local'); await new Promise(r => setTimeout(r, 1200)); return json({ error: 'Wrong password' }, 401); }
+        const exp = String(Date.now() + SESSION_TTL * 1000);
+        const secure = url.protocol === 'https:' ? ' Secure;' : '';
+        return json({ ok: true, expiresAt: +exp }, 200, { 'set-cookie': `s=${exp}.${await sign(env, 'session:' + exp)}; HttpOnly;${secure} SameSite=Strict; Path=/api; Max-Age=${SESSION_TTL}` });
+      }
+      if (route === 'logout' && req.method === 'POST') return json({ ok: true }, 200, { 'set-cookie': 's=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0' });
+
+      if (!(await authed(req, env))) return json({ error: 'Please log in' }, 401);
+      if (req.method === 'POST' && !allowedOrigin(req)) return json({ error: 'Forbidden' }, 403);
+
+      const head = await headOf(env);
+
+      if (route === 'data') {
+        const out = { head, branch: branchOf(env) };
+        for (const f of DATA) {
+          try { out[f] = await readFile(env, f, head); }
+          catch (e) { if (f === 'drafts.json' && e.status === 404) out[f] = { titles: [], people: [], news: [] }; else throw e; }
+        }
+        return json(out);
+      }
+
+      if (route === 'images') {
+        const list = await gh(env, 'contents/images?ref=' + head).catch(e => { if (e.status === 404) return []; throw e; });
+        return json(Array.isArray(list) ? list.filter(f => f.type === 'file').map(f => ({ path: f.path, size: f.size })) : []);
+      }
+
+      if (route === 'export') {
+        const files = {};
+        for (const f of DATA) files[f] = await readFile(env, f, head).catch(e => { if (e.status === 404) return null; throw e; });
+        return new Response(JSON.stringify({ tool: 'dramanest-admin', exportedAt: new Date().toISOString(), head, branch: branchOf(env), files }, null, 2), {
+          headers: { 'content-type': 'application/json', 'content-disposition': `attachment; filename="dramanest-backup-${new Date().toISOString().slice(0, 10)}.json"`, 'cache-control': 'no-store' },
+        });
+      }
+
+      if (route === 'backups') {
+        const list = await gh(env, 'contents/backups?ref=' + head).catch(e => { if (e.status === 404) return []; throw e; });
+        return json(Array.isArray(list) ? list.filter(f => f.type === 'file').map(f => ({ name: f.name, path: f.path, size: f.size })).sort((a, b) => b.name.localeCompare(a.name)) : []);
+      }
+
+      if (route === 'preview' && req.method === 'POST') {
+        const { type, item } = await req.json();
+        if (!TYPES[type] || !item) return json({ error: 'Preview needs a type and an item' }, 400);
+        const data = await siteData(env);
+        const safe = { ...item, slug: item.slug || 'preview' };
+        for (const k of ['titles', 'people', 'news']) data[k] = data[k].filter(x => x.slug !== safe.slug);
+        data[type] = [safe, ...data[type]];
+        const R = makeRenderer(data);
+        const html = type === 'titles' ? R.titlePage(safe) : type === 'people' ? R.personPage(safe) : R.newsPage(safe);
+        return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+      }
+
+      if (route === 'commit' && req.method === 'POST') {
+        const len = +(req.headers.get('content-length') || 0);
+        if (len > MAX_BODY) return json({ error: 'Upload too large' }, 413);
+        let b;
+        try { b = await req.json(); } catch { return json({ error: 'Invalid JSON body' }, 400); }
+        if (b.head !== head) return json({ error: 'Repository changed elsewhere. Reload the page, then redo your edit.' }, 409);
+        const files = Array.isArray(b.files) ? b.files : [];
+        const deletes = Array.isArray(b.deletes) ? b.deletes : [];
+        if (!files.length && !deletes.length) return json({ error: 'Nothing to save' }, 400);
+        if (files.length + deletes.length > MAX_FILES) return json({ error: `Too many files in one save (max ${MAX_FILES})` }, 400);
+        const problems = [];
+        for (const f of files) {
+          if (!f || typeof f.path !== 'string') { problems.push('a file has no path'); continue; }
+          if (f.delete) { if (!IMAGE_PATH.test(f.path)) problems.push('only images can be deleted, got ' + f.path); continue; }
+          problems.push(...validateFile(f.path, f.content).map(e => `${f.path}: ${e}`));
+        }
+        for (const p of deletes) if (!IMAGE_PATH.test(p)) problems.push('only images can be deleted, got ' + p);
+        if (problems.length) return json({ error: 'Not saved: ' + [...new Set(problems)].slice(0, 6).join(' | ') }, 400);
+
+        const entries = [...deletes.map(path => ({ path, mode: '100644', type: 'blob', sha: null }))];
+        for (const f of files) {
+          if (f.delete) { entries.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
+          if (IMAGE_PATH.test(f.path)) entries.push({ path: f.path, mode: '100644', type: 'blob', sha: await blob(env, f.content, 'base64') });
+          else entries.push({ path: f.path, mode: '100644', type: 'blob', content: f.content });
+        }
+        let backupPath = null;
+        if (env.BACKUP_MODE !== 'off') {
+          backupPath = backupName();
+          entries.push({ path: backupPath, mode: '100644', type: 'blob', content: await snapshot(env, head) });
+          await pruneBackups(env, head, entries);
+        }
+        const sha = await commit(env, head, entries, b.message || 'Admin panel update');
+        cache = { at: 0, data: null };
+        return json({ ok: true, head: sha, backup: backupPath });
+      }
+
+      if (route === 'restore' && req.method === 'POST') {
+        const { path: which } = await req.json();
+        if (!/^backups\/[0-9TZ.\-]+\.json$/.test(which || '')) return json({ error: 'Unknown backup' }, 400);
+        const raw = await gh(env, `contents/${which}?ref=${head}`, undefined, undefined, true);
+        const snap = JSON.parse(raw);
+        const entries = [];
+        for (const f of ['site.json', 'titles.json', 'people.json', 'news.json']) {
+          const content = JSON.stringify(snap.files?.[f], null, 2) + '\n';
+          const errs = validateFile(f, content);
+          if (errs.length) return json({ error: `Backup is not valid (${f}): ${errs.join(', ')}` }, 400);
+          entries.push({ path: f, mode: '100644', type: 'blob', content });
+        }
+        const drafts = snap.files?.['drafts.json'] || { titles: [], people: [], news: [] };
+        entries.push({ path: 'drafts.json', mode: '100644', type: 'blob', content: JSON.stringify(drafts, null, 2) + '\n' });
+        if (env.BACKUP_MODE !== 'off') entries.push({ path: backupName(), mode: '100644', type: 'blob', content: await snapshot(env, head) });
+        const sha = await commit(env, head, entries, 'Restore from backup ' + which);
+        cache = { at: 0, data: null };
+        return json({ ok: true, head: sha, restored: which });
+      }
+
+      return json({ error: 'Not found' }, 404);
+    } catch (e) {
+      const status = e.status && e.status >= 400 && e.status < 500 ? 409 : 502;
+      return json({ error: e.message || 'Something went wrong' }, status);
+    }
+  },
+};

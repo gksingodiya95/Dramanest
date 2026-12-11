@@ -1,8 +1,38 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dramanest",
   "compatibility_date": "2026-12-10",
   "main": "worker.js",
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+
+  // The public site: static files from ./dist. Only /api/* runs worker.js.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "auto-trailing-slash"
+  },
+
+  // Publishes scheduled drafts every 15 minutes.
   "triggers": { "crons": ["*/15 * * * *"] },
-  "vars": { "GITHUB_REPO": "gksingodiya95/Dramanest", "GITHUB_BRANCH": "main" }
+
+  "vars": {
+    "GITHUB_REPO": "gksingodiya95/Dramanest",
+    "GITHUB_BRANCH": "main"
+  },
+
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // Safe test target: deploy with `npm run deploy:staging`, no cron, its own secrets.
+  "env": {
+    "staging": {
+      "name": "dramanest-staging",
+      "vars": {
+        "GITHUB_REPO": "gksingodiya95/Dramanest",
+        "GITHUB_BRANCH": "admin-panel-v2"
+      },
+      "triggers": { "crons": [] }
+    }
+  }
 }

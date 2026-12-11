@@ -1,0 +1,19 @@
+{
+  "name": "dramanest",
+  "private": true,
+  "type": "module",
+  "description": "Dramaupdates: static drama site plus a Cloudflare Worker admin panel",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "wrangler dev",
+    "start": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:staging": "npm run build && wrangler deploy --env staging",
+    "tail": "wrangler tail",
+    "test": "node --test --test-concurrency=1 tests/import.test.mjs tests/admin.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "xlsx": "^0.18.5"
+  }
+}
