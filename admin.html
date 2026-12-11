@@ -556,6 +556,8 @@ async function shrink(file, maxEdge) {
 }
 async function addImageFile(file, type, slug, maxEdge = 1400) {
   if (Object.keys(S.pending).length >= 30) throw new Error('30 photos per save — save, then add more');
+  const pendingBytes = Object.values(S.pending).reduce((n, v) => n + v.length, 0);
+  if (pendingBytes > 18e6) throw new Error('too many photos waiting to upload — press Save first');
   const b64 = await shrink(file, maxEdge);
   const base = slugify(slug) || 'new';
   const path = `images/${type}-${base}-${Date.now().toString(36)}${Object.keys(S.pending).length}`.slice(0, 100) + '.jpg';
