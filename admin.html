@@ -36,22 +36,9 @@ textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(
 <main class="wrap adm-wrap">
   <h1 class="page-title">Admin panel</h1>
 
-  <!-- Step 1: connect to GitHub (one time per phone) -->
-  <section class="box" id="setup">
-    <h2>GitHub se jodo (sirf ek baar)</h2>
-    <p class="note">Yahan likha hua aur upload kiya hua sab kuch seedha aapke GitHub repository mein save hoga, aur 1–2 minute mein website par dikh jaayega.</p>
-    <div class="fgrid">
-      <label>GitHub username<input id="gh-owner" placeholder="gksingodiya95" autocomplete="off"></label>
-      <label>Repository naam<input id="gh-repo" placeholder="Dramanest" autocomplete="off"></label>
-      <label class="wide">Access token<input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off"></label>
-    </div>
-    <div class="help"><ol>
-      <li>GitHub mein: profile photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
-      <li>Naam kuch bhi rakho, Expiration 1 year. <b>Repository access</b> mein "Only select repositories" chunkar <b>Dramanest</b> chuno.</li>
-      <li><b>Permissions → Contents</b> ko <b>Read and write</b> karo, phir <b>Generate token</b>.</li>
-      <li>Token copy karke upar daalo. Ye sirf aapke phone mein rehta hai. Kisi ko mat dena.</li>
-    </ol></div>
-    <div class="bar"><button class="btn" id="connectBtn" type="button">Connect</button><span class="note" id="setupMsg"></span></div>
+  <section class="box" id="setup"><h2>Admin login</h2>
+    <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+    <div class="bar"><button class="btn" id="connectBtn" type="button">Login</button><span class="note" id="setupMsg"></span></div>
   </section>
 
   <!-- Step 2: edit content -->
@@ -62,8 +49,14 @@ textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(
         <button class="btn btn-ghost" type="button" data-tab="people">Actors</button>
         <button class="btn btn-ghost" type="button" data-tab="news">News</button>
       </div>
-      <button class="btn btn-ghost" id="logoutBtn" type="button">Disconnect</button>
+      <button class="btn btn-ghost" id="logoutBtn" type="button">Reload</button>
     </div>
+    <details class="box" style="margin-top:14px"><summary>Bulk Upload (current tab)</summary>
+      <label>JSON, CSV or XLSX<input id="imp" type="file" accept=".json,.csv,.xlsx"></label>
+      <label>Photos, named like the URL name (my-drama.jpg)<input id="pics" type="file" accept="image/*" multiple></label>
+      <p class="note" id="report" style="white-space:pre-line"></p>
+      <div class="bar"><button class="btn btn-ghost" id="pubAll" type="button">Publish all drafts in tab</button><button class="btn" id="bulkSave" type="button">Save changes</button></div>
+    </details>
     <div class="adm" style="margin-top:14px">
       <div class="box">
         <button class="btn" id="addBtn" type="button">+ Naya jodo</button>
@@ -75,6 +68,7 @@ textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(
 </main>
 <div id="toast" hidden></div>
 
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
 /* ---------- field definitions ---------- */
 const TYPES = {
@@ -92,46 +86,23 @@ const TYPES = {
     ['summary','Ek line ka summary'],['related','Related drama slugs (comma se alag)','list'],
     ['body','Poori khabar (paragraph ke beech khaali line)','text'],['slug','URL naam (apne aap banta hai)']]}
 };
-const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
-let gh = null, base = '', data = {}, sha = {}, tab = 'titles', cur = -1, dirty = false;
-const $ = id => document.getElementById(id);
-const slugify = s => String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function toast(msg, ms=3500){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true, ms); }
-
-/* ---------- GitHub API ---------- */
-const b64enc = str => { const b = new TextEncoder().encode(str); let s=''; for (let i=0;i<b.length;i+=0x8000) s += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(s); };
-const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,'')), c => c.charCodeAt(0)));
-async function api(path, opts={}){
-  const r = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}`, { ...opts,
-    headers: { Authorization: 'Bearer ' + gh.token, Accept: 'application/vnd.github+json', ...(opts.body ? {'Content-Type':'application/json'} : {}) } });
-  if (!r.ok) { const e = new Error(r.status); e.status = r.status; throw e; }
-  return r.json();
-}
-async function readJson(name){ const j = await api(base + name); sha[name] = j.sha; return JSON.parse(b64dec(j.content)); }
-async function writeFile(path, b64content, message, fileSha){
-  const body = { message, content: b64content }; if (fileSha) body.sha = fileSha;
-  return api(path, { method: 'PUT', body: JSON.stringify(body) });
-}
-
-/* ---------- connect ---------- */
-async function connect(){
-  gh = { owner: $('gh-owner').value.trim(), repo: $('gh-repo').value.trim(), token: $('gh-token').value.trim() };
-  if (!gh.owner || !gh.repo || !gh.token) { $('setupMsg').textContent = 'Teeno box bharo.'; return; }
-  $('setupMsg').textContent = 'Jod rahe hain…';
-  try {
-    try { await api('titles.json'); base = ''; } catch (e) { if (e.status === 404) { await api('data/titles.json'); base = 'data/'; } else throw e; }
-    for (const k in TYPES) data[k] = await readJson(TYPES[k].file);
-    store.set('gh', JSON.stringify(gh));
-    $('setup').hidden = true; $('editor').hidden = false; render();
-  } catch (e) {
-    $('setupMsg').textContent = e.status === 401 ? 'Token galat hai ya expire ho gaya. Naya token banao.'
-      : e.status === 404 ? 'Repository nahi mili. Username, repository naam aur token ka repository access check karo.'
-      : 'Jud nahi paaye (' + (e.status || 'internet') + '). Dobara try karo.';
-  }
-}
-$('connectBtn').onclick = connect;
-$('logoutBtn').onclick = () => { store.del('gh'); location.reload(); };
-(function init(){ try { const s = JSON.parse(store.get('gh') || 'null'); if (s) { $('gh-owner').value = s.owner; $('gh-repo').value = s.repo; $('gh-token').value = s.token; connect(); } } catch(e){} })();
+let data={},head='',tab='titles',cur=-1,dirty=false,pending={},busy=false;
+const $=id=>document.getElementById(id);
+const slugify=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function toast(m,ms=3500){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,ms)}
+try{localStorage.removeItem('gh')}catch(e){}
+async function api(p,body){
+  const r=await fetch('/api/'+p,body?{method:'POST',body:JSON.stringify(body)}:{});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||'Error '+r.status);return j}
+async function load(){
+  const d=await api('data');head=d.head;
+  for(const k in TYPES)data[k]=[...d['drafts.json'][k].map(x=>({...x,_draft:true,_lock:true})),...d[TYPES[k].file].map(x=>({...x,_lock:true}))];
+  $('setup').hidden=true;$('editor').hidden=false;render()}
+$('connectBtn').onclick=async()=>{try{await api('login',{password:$('pw').value});$('pw').value='';await load()}catch(e){$('setupMsg').textContent=e.message}};
+$('logoutBtn').onclick=()=>location.reload();
+load().catch(()=>{});
+onbeforeunload=e=>{if(dirty)e.preventDefault()};
 
 /* ---------- list + form ---------- */
 document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
@@ -145,7 +116,7 @@ function render(){
   const T = TYPES[tab], list = $('list'); list.innerHTML = '';
   data[tab].forEach((it, i) => {
     const b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = `<span></span><small></small>`; b.firstChild.textContent = it[T.label] || '(naam nahi)';
+    b.innerHTML = `<span></span><small></small>`; b.firstChild.textContent = (it._draft ? '[Draft] ' : '') + (it[T.label] || '(naam nahi)');
     b.lastChild.textContent = tab === 'titles' ? (it.status || '') : tab === 'news' ? (it.date || '') : (it.job || '');
     if (i === cur) b.setAttribute('aria-current', 'true');
     b.onclick = () => { if (dirty && !confirmLeave()) return; cur = i; render(); };
@@ -187,11 +158,12 @@ function renderForm(){
   if (tab === 'titles') { const n = document.createElement('p'); n.className='note'; n.textContent = 'Actors ke slug "Actors" tab mein milte hain (jaise han-seo-yun). Pehle actor jodo, phir yahan uska slug likho.'; box.appendChild(n); }
   // actions
   const bar = document.createElement('div'); bar.className = 'bar';
-  const save = Object.assign(document.createElement('button'), { type:'button', className:'btn', textContent:'Save (website par daalo)' }); save.onclick = saveTab;
+  const save = Object.assign(document.createElement('button'), { type:'button', className:'btn', textContent: it._draft ? 'Save Draft' : 'Save & Publish' }); save.onclick = saveAll;
+  const tog = Object.assign(document.createElement('button'), { type:'button', className:'btn btn-ghost', textContent: it._draft ? 'Publish' : 'Move to Draft', onclick(){ it._draft=!it._draft; markDirty(); saveAll(); } });
   const del = Object.assign(document.createElement('button'), { type:'button', className:'btn btn-danger', textContent:'Delete' });
   del.onclick = () => { if (del.dataset.sure) { data[tab].splice(cur,1); cur=-1; markDirty(); render(); toast('Hata diya. Ab Save dabao.'); } else { del.dataset.sure=1; del.textContent='Pakka? Dobara tap karo'; } };
   const d = Object.assign(document.createElement('span'), { className:'dirty', id:'dirtyMsg', textContent: dirty ? 'Save nahi hua' : '' });
-  bar.append(save, del, d); box.appendChild(bar);
+  bar.append(save, tog, del, d); box.appendChild(bar);
 }
 function imgUrl(p){ return /^https?:/.test(p) ? p : p.replace(/^\//,''); }
 function markDirty(){ dirty = true; const d = $('dirtyMsg'); if (d) d.textContent = 'Save nahi hua'; }
@@ -211,52 +183,167 @@ function setField(k, kind, v){
 /* ---------- add ---------- */
 $('addBtn').onclick = () => {
   if (dirty && !confirmLeave()) return;
-  const today = new Date().toISOString().slice(0,10);
-  const blank = {
-    titles: { slug:'', title:'', native:'', type:'Drama', country:'South Korea', year:Number(today.slice(0,4)), release:today, episodes:16, network:'', status:'Upcoming', genres:[], rating:null, hue:Math.floor(Math.random()*360), poster:'', synopsis:'', watch:'', cast:[] },
-    people: { slug:'', name:'', native:'', born:'', country:'South Korea', job:'Actor', bio:'', photo:'' },
-    news:   { slug:'', title:'', date:today, category:'News', related:[], summary:'', body:'', image:'' }
-  }[tab];
-  data[tab].unshift(blank); cur = 0; markDirty(); render(); $('f-' + TYPES[tab].label).focus();
+  const item = {...blank(tab), _draft:true};
+  data[tab].unshift(item); cur = 0; markDirty(); render(); $('f-' + TYPES[tab].label).focus();
 };
 
-/* ---------- save ---------- */
-async function saveTab(){
-  const T = TYPES[tab], list = data[tab];
-  for (const it of list) {
-    if (!it[T.label]) { toast('Har item ka naam/headline bharna zaroori hai.'); return; }
-    if (!it.slug) it.slug = slugify(it[T.label]);
-  }
-  const slugs = list.map(i => i.slug); const dup = slugs.find((s, i) => slugs.indexOf(s) !== i);
-  if (dup) { toast('Do items ka URL naam same hai: ' + dup + '. Ek ka slug badlo.'); return; }
-  const clean = list.map(({ _lock, ...r }) => r);
-  toast('Save ho raha hai…', 20000);
-  try {
-    const res = await writeFile(base + T.file, b64enc(JSON.stringify(clean, null, 2) + '\n'), 'Update ' + T.file + ' from admin', sha[T.file]);
-    sha[T.file] = res.content.sha; dirty = false; render();
-    toast('Save ho gaya ✓ 1–2 minute mein website par dikhega.');
-  } catch (e) {
-    toast(e.status === 409 ? 'File kahin aur badli gayi thi. Page refresh karke dobara try karo.' : e.status === 401 ? 'Token expire ho gaya. Disconnect karke naya token daalo.' : 'Save nahi hua (' + (e.status || 'internet') + '). Dobara try karo.', 6000);
-  }
-}
-
-/* ---------- photo upload (resized on the phone before upload) ---------- */
+/* ---------- save: one commit for data + photos ---------- */
+async function saveAll(){
+  if(busy)return;
+  const drafts={},files=[];
+  for(const k in TYPES){
+    const T=TYPES[k],seen=new Set();
+    for(const it of data[k]){
+      it.slug=slugify(it.slug||it[T.label]);
+      if(!it[T.label]||!it.slug||seen.has(it.slug))return toast('Missing name, missing URL name, or duplicate: '+(it.slug||it[T.label]),6000);
+      seen.add(it.slug)}
+    const clean=a=>a.map(({_lock,_draft,...r})=>r);
+    drafts[k]=clean(data[k].filter(x=>x._draft));
+    files.push({path:T.file,content:JSON.stringify(clean(data[k].filter(x=>!x._draft)),null,2)+'\n'})}
+  files.push({path:'drafts.json',content:JSON.stringify(drafts,null,2)+'\n'});
+  for(const [path,content] of Object.entries(pending))files.push({path,content});
+  busy=true;toast('Saving…',60000);
+  try{head=(await api('commit',{head,files})).head;pending={};dirty=false;render();toast('Saved ✓ Website updates in 1–2 minutes.')}
+  catch(e){toast('Not saved: '+e.message+' Your changes are still here.',8000)}
+  busy=false}
+async function addPhoto(file,it){
+  if(!file.type.startsWith('image/')||file.size>15e6)throw new Error('bad image');
+  if(Object.keys(pending).length>=25)throw new Error('25 photos max per save');
+  const bmp=await createImageBitmap(file),max=tab==='news'?1200:800,k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const path=`images/${tab}-${slugify(it.slug||it[TYPES[tab].label])}-${Date.now().toString(36)}.jpg`;
+  pending[path]=c.toDataURL('image/jpeg',.85).split(',')[1];it[TYPES[tab].photo]=path;markDirty()}
 async function uploadPhoto(file){
-  const T = TYPES[tab], it = data[tab][cur];
-  if (!it[T.label]) { toast('Pehle naam likho, phir photo lagao.'); return; }
-  toast('Photo upload ho rahi hai…', 30000);
-  try {
-    const bmp = await createImageBitmap(file);
-    const max = tab === 'news' ? 1200 : 800, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
-    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    const b64 = c.toDataURL('image/jpeg', 0.85).split(',')[1];
-    const path = `images/${tab}-${it.slug || slugify(it[T.label])}-${Date.now().toString(36)}.jpg`;
-    await writeFile(path, b64, 'Upload ' + path);
-    it[T.photo] = path; markDirty(); renderForm();
-    toast('Photo upload ho gayi ✓ Ab Save dabao.');
-  } catch (e) { toast('Photo upload nahi hui (' + (e.status || 'error') + '). Chhoti JPG/PNG photo try karo.', 6000); }
-}
+  const it=data[tab][cur];
+  if(!it[TYPES[tab].label])return toast('Pehle naam likho.');
+  try{await addPhoto(file,it);renderForm();toast('Photo ready. Ab Save dabao.')}catch(e){toast(e.message)}}
+function blank(k){const today=new Date().toISOString().slice(0,10);return{
+  titles:{slug:'',title:'',native:'',type:'Drama',country:'South Korea',year:+today.slice(0,4),release:today,episodes:16,network:'',status:'Upcoming',genres:[],rating:null,hue:Math.floor(Math.random()*360),poster:'',synopsis:'',watch:'',cast:[]},
+  people:{slug:'',name:'',native:'',born:'',country:'South Korea',job:'Actor',bio:'',photo:''},
+  news:{slug:'',title:'',date:today,category:'News',related:[],summary:'',body:'',image:''}}[k]}
+$('imp').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    let rows;
+    if(/json$/i.test(f.name))rows=JSON.parse(await f.text());
+    else{const wb=/csv$/i.test(f.name)?XLSX.read(await f.text(),{type:'string',raw:true}):XLSX.read(await f.arrayBuffer(),{cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+    if(!Array.isArray(rows))throw new Error('File must contain a list');
+    const T=TYPES[tab],seen=new Set(data[tab].map(x=>x.slug)),good=[],bad=[];
+    rows.forEach((row,n)=>{
+      const r=Object.fromEntries(Object.entries(row||{}).map(([k,v])=>[k.trim().toLowerCase(),v instanceof Date?new Date(+v+432e5).toISOString().slice(0,10):v]));
+      const it=blank(tab),errs=[];
+      for(const [key,,kind,opts] of T.fields){
+        let v=r[key.toLowerCase()];if(v===undefined||v==='')continue;
+        if(kind==='list')v=Array.isArray(v)?v:String(v).split(',').map(x=>x.trim()).filter(Boolean);
+        else if(kind==='cast')v=Array.isArray(v)?v:String(v).split(/[;\n]/).filter(Boolean).map(x=>{const[p,role]=x.split(':');return{person:slugify(p),role:(role||'Support').trim()}});
+        else if(kind==='num'){v=Number(v);if(isNaN(v))errs.push(key+' not a number')}
+        else v=String(v);
+        if(kind==='sel'&&!opts.includes(v))errs.push(key+' must be '+opts.join('/'));
+        if(kind==='date'&&!/^\d{4}-\d\d-\d\d$/.test(v))errs.push(key+' must be YYYY-MM-DD');
+        it[key]=v}
+      if(r.release)it.year=+String(it.release).slice(0,4);
+      it.slug=slugify(it.slug||it[T.label]);
+      if(!it[T.label]||!it.slug)errs.push('name or slug missing');else if(seen.has(it.slug))errs.push('duplicate, skipped');
+      if(errs.length)bad.push(`Row ${n+2}: ${errs.join(', ')}`);else{seen.add(it.slug);good.push({...it,_draft:true,_lock:true})}});
+    $('report').textContent=[`${good.length} ready, ${bad.length} rejected`,...good.map(x=>'+ '+x[T.label]),...bad].join('\n');
+    if(good.length&&confirm(`Add ${good.length} as drafts?`)){data[tab].unshift(...good);cur=-1;markDirty();render()}
+  }catch(err){$('report').textContent='Could not read file: '+err.message}
+  e.target.value=''};
+$('pics').onchange=async e=>{
+  const log=[];
+  for(const f of e.target.files){
+    const key=slugify(f.name.replace(/\.\w+$/,'')),it=data[tab].find(x=>x.slug===key);
+    try{if(!it)throw new Error('no matching post');await addPhoto(f,it);log.push('✓ '+f.name)}catch(err){log.push('✗ '+f.name+': '+err.message)}
+    $('report').textContent=log.join('\n')}
+  render();e.target.value=''};
+$('pubAll').onclick=()=>{const d=data[tab].filter(x=>x._draft);if(d.length&&confirm(`Publish ${d.length} drafts?`)){d.forEach(x=>x._draft=false);markDirty();saveAll()}};
+$('bulkSave').onclick=saveAll;
+</script>
+<script>
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const btn=(text,onclick,cls='btn btn-ghost')=>el('button',{type:'button',className:cls,textContent:text,onclick});
+for(const k in TYPES)TYPES[k].fields.push(...(k==='titles'?[['director','Director']]:[]),['seoTitle','SEO title'],['seoDesc','SEO description'],['publishAt','Schedule (draft publish hoga)','dt']);
+const removed=new Set();
+imgUrl=p=>pending[p]?'data:image/jpeg;base64,'+pending[p]:p.replace(/^\//,'');
+/* photos: thumbnail + gallery */
+async function shrink(file,it,key){const f=TYPES[tab].photo,keep=it[f];await addPhoto(file,it);const path=it[f];if(key!==f)it[f]=keep;return path}
+const picker=(text,multiple,fn)=>el('label',{className:'btn btn-ghost',textContent:text},el('input',{type:'file',accept:'image/*',multiple,hidden:true,onchange:e=>fn([...e.target.files])}));
+const formBase=renderForm;
+renderForm=()=>{
+  formBase();const it=data[tab][cur];if(!it)return;
+  const s=$('f-publishAt');
+  if(!it._draft)s.parentNode.remove();else{s.type='datetime-local';const d=new Date(it.publishAt||'');if(!isNaN(d))s.value=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,16);s.oninput=s.onchange=()=>{it.publishAt=s.value?new Date(s.value).toISOString():'';markDirty()}}
+  const g=el('div',{className:'photo'});
+  (it.gallery||[]).forEach((p,i)=>g.append(el('div',{},el('img',{src:imgUrl(p)}),btn('✕',()=>{it.gallery.splice(i,1);markDirty();renderForm()}))));
+  const add=async(files,thumb)=>{let n=0;for(const f of files){try{const p=await shrink(f,it,thumb?'thumb':'gallery');if(thumb)it.thumb=p;else(it.gallery??=[]).push(p);toast(`Photo ${++n}/${files.length} ready`)}catch(e){toast(f.name+': '+e.message)}}renderForm()};
+  g.append(picker('+ Gallery photos',true,f=>add(f)));
+  if(tab==='titles'){if(it.thumb)g.append(el('img',{src:imgUrl(it.thumb)}),btn('Thumbnail hatao',()=>{it.thumb='';markDirty();renderForm()}));g.append(picker(it.thumb?'Thumbnail badlo':'+ Thumbnail',false,f=>add(f,true)))}
+  $('formBox').prepend(btn('👁 Preview',()=>preview(it)),g)};
+/* preview */
+function preview(it){
+  const d=el('dialog',{style:'width:min(640px,94vw);background:var(--bg);color:var(--fg)'});
+  const pic=p=>el('img',{src:imgUrl(p),style:'max-width:180px;margin:4px'});
+  d.append(btn('Close',()=>d.remove()),el('h2',{textContent:it.title||it.name||''}));
+  const main=it[TYPES[tab].photo];if(main)d.append(pic(main));
+  for(const[k,label,kind]of TYPES[tab].fields){let v=it[k];if(!v||!v.length&&v!==0&&typeof v!=='number'||['slug','publishAt'].includes(k))continue;
+    if(kind==='cast')v=v.map(c=>c.person+' ('+c.role+')');
+    d.append(el('p',{style:'white-space:pre-line',textContent:label+': '+(Array.isArray(v)?v.join(', '):v)}))}
+  (it.gallery||[]).forEach(p=>d.append(pic(p)));
+  document.body.append(d);d.showModal()}
+/* bulk edit / delete / publish */
+const box=(title,...c)=>el('details',{className:'box'},el('summary',{textContent:title}),...c);
+const list=el('div',{className:'list'}),field=el('select'),val=el('input',{placeholder:'Nayi value'});
+const picked=()=>[...list.querySelectorAll('input:checked')].map(c=>c.item);
+function act(fn){const p=picked();if(!p.length)return toast('Pehle posts select karo');fn(p)}
+function fill(){
+  list.replaceChildren(...data[tab].map(it=>el('label',{style:'flex-direction:row'},el('input',{type:'checkbox',item:it,style:'width:auto'}),(it._draft?'[Draft] ':'')+(it.title||it.name))));
+  field.replaceChildren(...TYPES[tab].fields.filter(f=>!['title','name','slug','cast','publishAt'].includes(f[0])).map(f=>new Option(f[1],f[0])))}
+const renderBase=render;render=()=>{renderBase();fill()};
+const bulk=box('Bulk Edit / Delete (save hone par live)',btn('Select all',()=>list.querySelectorAll('input').forEach(c=>c.checked=true)),list,field,val,
+ btn('Apply value',()=>act(p=>{const[k,,kind,opts]=TYPES[tab].fields.find(f=>f[0]===field.value);let v=val.value.trim();
+   if(kind==='sel'&&!opts.includes(v))return toast('Value: '+opts.join(' / '));
+   if(kind==='date'&&!/^\d{4}-\d\d-\d\d$/.test(v))return toast('YYYY-MM-DD likho');
+   if(kind==='num'){if(isNaN(+v))return toast('Number likho');v=v===''?null:+v}
+   if(kind==='list')v=v.split(',').map(x=>x.trim()).filter(Boolean);
+   if(confirm(`${p.length} posts badlen?`)){p.forEach(it=>{it[k]=v;if(k==='release')it.year=+v.slice(0,4)});markDirty();render()}})),
+ btn('Publish selected',()=>act(p=>{if(confirm(`${p.length} publish karen?`)){p.forEach(it=>it._draft=false);markDirty();render()}})),
+ btn('Delete selected',()=>act(p=>{if(confirm(`${p.length} posts DELETE karen?`)){data[tab]=data[tab].filter(it=>!p.includes(it));cur=-1;markDirty();render()}}),'btn btn-danger'),
+ btn('Save changes',()=>saveAll(),'btn'));
+/* image manager */
+const grid=el('div',{className:'photo'});
+async function images(){
+  const all=new Set([...await api('images'),...Object.keys(pending)]),used=JSON.stringify(data);
+  grid.replaceChildren(...[...all].filter(p=>!removed.has(p)).map(p=>el('div',{},el('img',{src:imgUrl(p),loading:'lazy'}),el('small',{textContent:used.includes(p)?'In use':'Unused'}),
+    picker('Replace',false,async f=>{try{const it={slug:'x'};await addPhoto(f[0],it);const n=it[TYPES[tab].photo];pending[p]=pending[n];delete pending[n];images()}catch(e){toast(e.message)}}),
+    ...(used.includes(p)?[]:[btn('Delete',()=>{if(confirm('Photo delete karen?')){delete pending[p];removed.add(p);markDirty();images()}},'btn btn-danger')]))))}
+const manager=box('Image Manager',btn('Load / Refresh',()=>images().catch(e=>toast(e.message))),grid,btn('Save changes',()=>saveAll(),'btn'));
+$('editor').append(bulk,manager);
+/* upload progress + deletions + schedule cleanup */
+const apiBase=api;
+api=(p,body)=>p!=='commit'?apiBase(p,body):new Promise((ok,no)=>{
+  const x=new XMLHttpRequest();x.open('POST','/api/commit');
+  x.upload.onprogress=e=>toast(`Upload ${Math.round(e.loaded/e.total*100)}%`,60000);
+  x.upload.onload=()=>toast('GitHub par save ho raha hai…',60000);
+  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}if(x.status===200){removed.clear();ok(j)}else no(new Error(j.error||'Error '+x.status))};
+  x.onerror=()=>no(new Error('Network error'));
+  x.send(JSON.stringify({...body,files:[...body.files,...[...removed].map(path=>({path,delete:true}))]}))});
+const saveBase=saveAll;
+saveAll=()=>{for(const k in data)for(const it of data[k]){const d=new Date(it.publishAt||'');if(it._draft&&!isNaN(d))it.publishAt=d.toISOString();else delete it.publishAt}return saveBase()};
+/* column mapping for imports */
+const impBase=$('imp').onchange,map=el('div');$('imp').parentNode.after(map);
+$('imp').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;e.target.value='';
+  try{
+    let rows;
+    if(/json$/i.test(f.name))rows=JSON.parse(await f.text());
+    else{const wb=/csv$/i.test(f.name)?XLSX.read(await f.text(),{type:'string',raw:true}):XLSX.read(await f.arrayBuffer(),{cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''})}
+    const cols=[...new Set(rows.flatMap(Object.keys))];
+    const sels=TYPES[tab].fields.map(([k,label])=>{const s=el('select',{},new Option('— skip —',''),...cols.map(c=>new Option(c,c)));s.value=cols.find(c=>c.trim().toLowerCase()===k.toLowerCase())||'';s.key=k.toLowerCase();return el('label',{textContent:label},s)});
+    map.replaceChildren(...sels,btn('Preview import',()=>{
+      const out=rows.map(r=>Object.fromEntries(sels.map(l=>l.querySelector('select')).filter(s=>s.value).map(s=>{const v=r[s.value];return[s.key,v instanceof Date?new Date(+v+432e5).toISOString().slice(0,10):v]})));
+      map.replaceChildren();impBase({target:{files:[{name:'m.json',text:async()=>JSON.stringify(out)}]}})},'btn'))
+  }catch(err){toast('File nahi padh paaye: '+err.message)}};
 </script>
 </body>
 </html>

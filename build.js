@@ -34,8 +34,9 @@ function avatar(p, r, cls = '') {
 function rating(t) {
   return t.rating == null ? `<span class="score score-tba">TBA</span>` : `<span class="score" title="Rating out of 10">★ ${t.rating.toFixed(1)}</span>`;
 }
+const gal = (x, r) => x.gallery?.length ? `<section class="sec"><h2>Gallery</h2><div class="row">${x.gallery.map(g => `<img src="${esc(img(g, r))}" alt="" loading="lazy">`).join('')}</div></section>` : '';
 function card(t, r) {
-  return `<a class="card" href="${r}titles/${t.slug}.html">${poster(t, r)}
+  return `<a class="card" href="${r}titles/${t.slug}.html">${poster(t.thumb ? { ...t, poster: t.thumb } : t, r)}
   <div class="card-body"><h3>${esc(t.title)}</h3>
   <p class="meta">${esc(t.country)} · ${t.type} · ${t.year}</p>${rating(t)}</div></a>`;
 }
@@ -140,8 +141,8 @@ for (const t of titles) {
   const related = titles.filter(x => x.slug !== t.slug && x.genres.some(g => t.genres.includes(g))).slice(0, 6);
   const tNews = news.filter(n => n.related.includes(t.slug));
   write(`titles/${t.slug}.html`, page({
-    rel: `titles/${t.slug}.html`, title: `${t.title} (${t.year})`,
-    desc: `${t.title} (${t.year}) ${t.country} ${t.type.toLowerCase()}: cast, episodes, rating, where to watch and news.`,
+    rel: `titles/${t.slug}.html`, title: t.seoTitle || `${t.title} (${t.year})`,
+    desc: t.seoDesc || `${t.title} (${t.year}) ${t.country} ${t.type.toLowerCase()}: cast, episodes, rating, where to watch and news.`,
     schema: { '@context': 'https://schema.org', '@type': t.type === 'Movie' ? 'Movie' : 'TVSeries', name: t.title, alternateName: t.native || undefined, genre: t.genres, datePublished: t.release, countryOfOrigin: t.country, description: t.synopsis, actor: t.cast.map(c => ({ '@type': 'Person', name: P[c.person]?.name })) },
     body: `<article class="detail" style="--h:${t.hue}">
   ${poster(t, '../', 'poster-lg')}
@@ -153,12 +154,14 @@ for (const t of titles) {
     <dl class="facts">
       <div><dt>Released</dt><dd>${fmtDate(t.release)}${t.status === 'Upcoming' ? ` <span class="countdown" data-date="${t.release}"></span>` : ''}</dd></div>
       <div><dt>${t.type === 'Movie' ? 'Format' : 'Episodes'}</dt><dd>${t.type === 'Movie' ? 'Feature film' : t.episodes}</dd></div>
+      ${t.director ? `<div><dt>Director</dt><dd>${esc(t.director)}</dd></div>` : ''}
       <div><dt>Network</dt><dd>${esc(t.network)}</dd></div>
       <div><dt>Genres</dt><dd>${t.genres.map(g => `<a href="../browse.html?genre=${encodeURIComponent(g)}">${esc(g)}</a>`).join(', ')}</dd></div>
       <div><dt>Where to watch</dt><dd>${esc(t.watch)}</dd></div>
     </dl>
   </div>
 </article>
+${gal(t, '../')}
 <section class="sec"><h2>Cast</h2><div class="cast">${t.cast.map(c => { const p = P[c.person]; if (!p) return ''; return `<a class="person" href="../people/${p.slug}.html">${avatar(p, '../')}<span><b>${esc(p.name)}</b><small>${esc(c.role)} role</small></span></a>`; }).join('')}</div></section>
 ${ad()}
 ${tNews.length ? `<section class="sec"><h2>News</h2><div class="news-list">${tNews.map(n => newsItem(n, '../')).join('')}</div></section>` : ''}
@@ -170,12 +173,12 @@ ${related.length ? `<section class="sec"><h2>You might also like</h2>${row(relat
 for (const p of people) {
   const works = titles.filter(t => t.cast.some(c => c.person === p.slug)).sort(byDateDesc);
   write(`people/${p.slug}.html`, page({
-    rel: `people/${p.slug}.html`, title: p.name, desc: `${p.name}: profile and full filmography of dramas and movies.`,
+    rel: `people/${p.slug}.html`, title: p.seoTitle || p.name, desc: p.seoDesc || `${p.name}: profile and full filmography of dramas and movies.`,
     schema: { '@context': 'https://schema.org', '@type': 'Person', name: p.name, alternateName: p.native || undefined, birthDate: p.born || undefined, nationality: p.country, jobTitle: p.job },
     body: `<article class="profile">${avatar(p, '../', 'avatar-lg')}<div>
 <p class="eyebrow">${esc(p.job)} · ${esc(p.country)}</p><h1>${esc(p.name)}</h1>${p.native ? `<p class="hero-native">${esc(p.native)}</p>` : ''}
 ${p.born ? `<p>Born ${fmtDate(p.born)}</p>` : ''}<p class="synopsis">${esc(p.bio)}</p></div></article>
-<section class="sec"><h2>Filmography</h2><table class="films"><thead><tr><th>Year</th><th>Title</th><th>Role</th><th>Rating</th></tr></thead><tbody>
+${gal(p, '../')}<section class="sec"><h2>Filmography</h2><table class="films"><thead><tr><th>Year</th><th>Title</th><th>Role</th><th>Rating</th></tr></thead><tbody>
 ${works.map(t => `<tr><td>${t.year}</td><td><a href="../titles/${t.slug}.html">${esc(t.title)}</a> <small>${t.type}</small></td><td>${esc(t.cast.find(c => c.person === p.slug).role)}</td><td>${t.rating ?? 'TBA'}</td></tr>`).join('')}
 </tbody></table></section>${ad()}`
   }));
@@ -188,10 +191,11 @@ write('news.html', page({
 }));
 for (const n of news) {
   write(`news/${n.slug}.html`, page({
-    rel: `news/${n.slug}.html`, title: n.title, desc: n.summary,
+    rel: `news/${n.slug}.html`, title: n.seoTitle || n.title, desc: n.seoDesc || n.summary,
     schema: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: n.title, datePublished: n.date, publisher: { '@type': 'Organization', name: site.name } },
     body: `<article class="article"><p class="eyebrow">${esc(n.category)} · <time datetime="${n.date}">${fmtDate(n.date)}</time></p><h1>${esc(n.title)}</h1><p class="lede">${esc(n.summary)}</p>${n.image ? `<img class="article-img" src="${esc(img(n.image, '../'))}" alt="${esc(n.title)}">` : ''}
 ${n.body.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('\n')}
+${gal(n, '../')}
 ${ad()}
 ${n.related.length ? `<h2>Titles in this story</h2>${row(n.related.map(s => T[s]).filter(Boolean), '../')}` : ''}</article>`
   }));
