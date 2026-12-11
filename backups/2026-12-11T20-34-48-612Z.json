@@ -1,0 +1,524 @@
+{
+  "createdAt": "2026-12-11T20:34:49.285Z",
+  "head": "0391ac0bbc4bb2269c06fb9bebb071fb8aa482e0",
+  "note": "Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.",
+  "files": {
+    "site.json": {
+      "name": "Dramaupdates",
+      "tagline": "Asian dramas & movies: ratings, cast, upcoming releases and news",
+      "url": "https://dramaupdates.com",
+      "contactEmail": "contact@yourdomain.com",
+      "adsenseClient": "",
+      "showAdPlaceholders": true,
+      "featured": "moonlight-over-hanok-street"
+    },
+    "titles.json": [
+      {
+        "slug": "moonlight-over-hanok-street",
+        "title": "Moonlight Over Hanok Street",
+        "native": "한옥길 위의 달빛",
+        "type": "Drama",
+        "country": "South Korea",
+        "year": 2026,
+        "release": "2026-10-17",
+        "episodes": 16,
+        "network": "Sample Network",
+        "status": "Airing",
+        "genres": [
+          "Romance",
+          "Comedy"
+        ],
+        "rating": 8.7,
+        "hue": 340,
+        "poster": "",
+        "synopsis": "Sample synopsis. A tea-house owner and a stubborn architect clash over a street of old hanok houses. Replace this with your own original write-up.",
+        "watch": "Sample Network, Fri & Sat",
+        "cast": [
+          {
+            "person": "han-seo-yun",
+            "role": "Lead"
+          },
+          {
+            "person": "park-ji-hoon",
+            "role": "Lead"
+          },
+          {
+            "person": "yoon-ha-rin",
+            "role": "Support"
+          }
+        ]
+      },
+      {
+        "slug": "the-ninth-lantern",
+        "title": "The Ninth Lantern",
+        "native": "第九盏灯",
+        "type": "Drama",
+        "country": "China",
+        "year": 2026,
+        "release": "2026-03-02",
+        "episodes": 36,
+        "network": "Sample Stream",
+        "status": "Completed",
+        "genres": [
+          "Historical",
+          "Fantasy"
+        ],
+        "rating": 8.4,
+        "hue": 28,
+        "poster": "",
+        "synopsis": "Sample synopsis. A palace lamp-keeper discovers that each lantern holds a memory. Replace with your own write-up.",
+        "watch": "Sample Stream",
+        "cast": [
+          {
+            "person": "lin-wei",
+            "role": "Lead"
+          },
+          {
+            "person": "zhao-mei",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "quiet-rain-in-osaka",
+        "title": "Quiet Rain in Osaka",
+        "native": "大阪の静かな雨",
+        "type": "Drama",
+        "country": "Japan",
+        "year": 2025,
+        "release": "2025-07-05",
+        "episodes": 10,
+        "network": "Sample TV",
+        "status": "Completed",
+        "genres": [
+          "Slice of Life",
+          "Romance"
+        ],
+        "rating": 8.1,
+        "hue": 205,
+        "poster": "",
+        "synopsis": "Sample synopsis. Two strangers share an umbrella every rainy Thursday. Replace with your own write-up.",
+        "watch": "Sample TV",
+        "cast": [
+          {
+            "person": "aoi-tanaka",
+            "role": "Lead"
+          },
+          {
+            "person": "ren-morita",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "signal-lost",
+        "title": "Signal Lost",
+        "native": "신호 끊김",
+        "type": "Movie",
+        "country": "South Korea",
+        "year": 2025,
+        "release": "2025-11-20",
+        "episodes": 1,
+        "network": "Cinemas",
+        "status": "Completed",
+        "genres": [
+          "Thriller",
+          "Mystery"
+        ],
+        "rating": 7.9,
+        "hue": 190,
+        "poster": "",
+        "synopsis": "Sample synopsis. A radio host receives calls from a listener who knows tomorrow's news. Replace with your own write-up.",
+        "watch": "Cinemas, later on streaming",
+        "cast": [
+          {
+            "person": "park-ji-hoon",
+            "role": "Lead"
+          },
+          {
+            "person": "yoon-ha-rin",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "bangkok-midnight-cafe",
+        "title": "Bangkok Midnight Café",
+        "native": "คาเฟ่เที่ยงคืน",
+        "type": "Drama",
+        "country": "Thailand",
+        "year": 2026,
+        "release": "2026-11-08",
+        "episodes": 12,
+        "network": "Sample Channel",
+        "status": "Airing",
+        "genres": [
+          "Romance",
+          "Comedy"
+        ],
+        "rating": 7.6,
+        "hue": 45,
+        "poster": "",
+        "synopsis": "Sample synopsis. A café that opens only after midnight brings two rival bakers together. Replace with your own write-up.",
+        "watch": "Sample Channel, Sundays",
+        "cast": [
+          {
+            "person": "nattapong-srisuk",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "monsoon-letters",
+        "title": "Monsoon Letters",
+        "native": "",
+        "type": "Drama",
+        "country": "India",
+        "year": 2026,
+        "release": "2026-06-21",
+        "episodes": 8,
+        "network": "Sample OTT",
+        "status": "Completed",
+        "genres": [
+          "Romance",
+          "Family"
+        ],
+        "rating": 8.2,
+        "hue": 150,
+        "poster": "",
+        "synopsis": "Sample synopsis. Letters found in an old Kerala post office reconnect two families. Replace with your own write-up.",
+        "watch": "Sample OTT",
+        "cast": [
+          {
+            "person": "priya-menon",
+            "role": "Lead"
+          },
+          {
+            "person": "arjun-rao",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "paper-cranes",
+        "title": "Paper Cranes",
+        "native": "折り鶴",
+        "type": "Movie",
+        "country": "Japan",
+        "year": 2026,
+        "release": "2026-04-10",
+        "episodes": 1,
+        "network": "Cinemas",
+        "status": "Completed",
+        "genres": [
+          "Drama",
+          "Family"
+        ],
+        "rating": 8.5,
+        "hue": 0,
+        "poster": "",
+        "synopsis": "Sample synopsis. A grandmother folds one thousand cranes for her grandson's exam. Replace with your own write-up.",
+        "watch": "Cinemas",
+        "cast": [
+          {
+            "person": "aoi-tanaka",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "kingdom-of-glass",
+        "title": "Kingdom of Glass",
+        "native": "유리의 왕국",
+        "type": "Drama",
+        "country": "South Korea",
+        "year": 2027,
+        "release": "2027-02-14",
+        "episodes": 12,
+        "network": "Sample Network",
+        "status": "Upcoming",
+        "genres": [
+          "Fantasy",
+          "Romance"
+        ],
+        "rating": null,
+        "hue": 265,
+        "poster": "",
+        "synopsis": "Sample synopsis. A glassblower's apprentice is mistaken for a lost princess. Replace with your own write-up.",
+        "watch": "Sample Network",
+        "cast": [
+          {
+            "person": "han-seo-yun",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "red-thread-promise",
+        "title": "Red Thread Promise",
+        "native": "红线之约",
+        "type": "Movie",
+        "country": "China",
+        "year": 2027,
+        "release": "2027-01-20",
+        "episodes": 1,
+        "network": "Cinemas",
+        "status": "Upcoming",
+        "genres": [
+          "Romance"
+        ],
+        "rating": null,
+        "hue": 355,
+        "poster": "",
+        "synopsis": "Sample synopsis. Two pen-pals agree to meet after ten years. Replace with your own write-up.",
+        "watch": "Cinemas",
+        "cast": [
+          {
+            "person": "zhao-mei",
+            "role": "Lead"
+          },
+          {
+            "person": "lin-wei",
+            "role": "Lead"
+          }
+        ]
+      },
+      {
+        "slug": "seoul-code-zero",
+        "title": "Seoul Code Zero",
+        "native": "서울 코드 제로",
+        "type": "Drama",
+        "country": "South Korea",
+        "year": 2027,
+        "release": "2027-03-06",
+        "episodes": 16,
+        "network": "Sample Stream",
+        "status": "Upcoming",
+        "genres": [
+          "Action",
+          "Thriller"
+        ],
+        "rating": null,
+        "hue": 220,
+        "poster": "",
+        "synopsis": "Sample synopsis. A hacker team races to stop a city-wide blackout. Replace with your own write-up.",
+        "watch": "Sample Stream",
+        "cast": [
+          {
+            "person": "park-ji-hoon",
+            "role": "Lead"
+          },
+          {
+            "person": "yoon-ha-rin",
+            "role": "Support"
+          }
+        ]
+      }
+    ],
+    "people.json": [
+      {
+        "slug": "han-seo-yun",
+        "name": "Han Seo-yun",
+        "native": "한서윤",
+        "born": "1995-04-12",
+        "country": "South Korea",
+        "job": "Actress",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "park-ji-hoon",
+        "name": "Park Ji-hoon",
+        "native": "박지훈",
+        "born": "1992-09-03",
+        "country": "South Korea",
+        "job": "Actor",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "yoon-ha-rin",
+        "name": "Yoon Ha-rin",
+        "native": "윤하린",
+        "born": "1998-01-22",
+        "country": "South Korea",
+        "job": "Actress",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "lin-wei",
+        "name": "Lin Wei",
+        "native": "林炜",
+        "born": "1990-11-30",
+        "country": "China",
+        "job": "Actor",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "zhao-mei",
+        "name": "Zhao Mei",
+        "native": "赵美",
+        "born": "1996-06-18",
+        "country": "China",
+        "job": "Actress",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "aoi-tanaka",
+        "name": "Aoi Tanaka",
+        "native": "田中葵",
+        "born": "1997-03-08",
+        "country": "Japan",
+        "job": "Actress",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "ren-morita",
+        "name": "Ren Morita",
+        "native": "森田蓮",
+        "born": "1993-12-01",
+        "country": "Japan",
+        "job": "Actor",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "nattapong-srisuk",
+        "name": "Nattapong Srisuk",
+        "native": "ณัฐพงศ์ ศรีสุข",
+        "born": "1999-07-14",
+        "country": "Thailand",
+        "job": "Actor",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "priya-menon",
+        "name": "Priya Menon",
+        "native": "",
+        "born": "1994-02-25",
+        "country": "India",
+        "job": "Actress",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "arjun-rao",
+        "name": "Arjun Rao",
+        "native": "",
+        "born": "1991-10-09",
+        "country": "India",
+        "job": "Actor",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      }
+    ],
+    "news.json": [
+      {
+        "slug": "k-drama-ratings-update-december-9-2026",
+        "title": "📊 K-DRAMA RATINGS UPDATE | DECEMBER 9, 2026 🇰🇷",
+        "date": "2026-12-10",
+        "category": "News",
+        "related": [],
+        "summary": "📊 K-DRAMA RATINGS UPDATE | DECEMBER 9, 2026 🇰🇷",
+        "body": "🔥📊 K-DRAMA RATINGS UPDATE | DECEMBER 9, 2026 🇰🇷✨\n\n📉 #WhatABossWants Episode 9 Holds Steady at 0.9% Nationwide!\n\nMBN’s Wednesday-Thursday drama What a Boss Wants recorded a nationwide household rating of 0.9% on December 9, according to Nielsen Korea.\n\n📊 Nationwide : 0.9% (No Change)\n📺 Seoul Metropolitan Area : Not Reported\n\nThe series maintained the same viewership figure as Episode 8, extending its challenging ratings run. Notably, Episode 9 marks its seventh consecutive episode below the 1% threshold. Can the upcoming episodes finally push the drama beyond this milestone? 👀\n\n\n✨📊 #HappyAnding Episode 9 Sees a Slight Nationwide Ratings Decline!\n\ntvN’s ongoing drama Happy Anding posted a nationwide rating of 1.2% and a Seoul metropolitan area rating of 1.3% on December 9, according to Nielsen Korea.\n\n📊 Nationwide : 1.2% (-0.1 percentage point)\n📺 Seoul Metropolitan Area : 1.3%\n\nAlthough the drama experienced a marginal 0.1 percentage-point decline compared with Episode 8, it continues to maintain its presence in the 1% ratings range for the fifth consecutive week. Despite the slight dip, its nationwide performance remains relatively stable. 📈💫\n\n\n\n🚀🔥 #NineToSix Episode 5 Matches Its Personal Best with 3.6% Nationwide!\n\nSBS’s Wednesday-Thursday office romance drama Nine to Six continues its impressive ratings performance. Its December 9 broadcast recorded a nationwide household rating of 3.6%, while the Seoul metropolitan area rating reached 3.7%, according to Nielsen Korea.\n\n📊 Nationwide : 3.6% (Personal Best)\n📺 Seoul Metropolitan Area : 3.7%\n\nMatching its premiere episode's nationwide viewership record, the drama has once again demonstrated its strong audience appeal. With its latest ratings holding at a personal best, Nine to Six continues to deliver a noteworthy performance in the Wednesday-Thursday drama lineup! 📈\n\n📌 Source : Nielsen Korea\n\n\n",
+        "image": "images/news-k-drama-ratings-update-december-9-2026-mxh21fsy.jpg"
+      },
+      {
+        "slug": "his-acting-was-so-convincing-even-his-own-kids-called-him-out",
+        "title": "HIS ACTING WAS SO CONVINCING, EVEN HIS OWN KIDS CALLED HIM OUT!",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "😂 HIS ACTING WAS SO CONVINCING, EVEN HIS OWN KIDS CALLED HIM OUT!\n\nThe actor recently shared a hilarious story about his family’s reaction to his role in 100 Days of Deception ! ❤️ While his wife praised his performance, his children had a completely different response.\n\nHis eldest revealed that classmates were discussing his character at school, while his younger child jokingly warned him after watching the drama with their grandmother. Their reactions prove just how believable his acting was! 👏\n\n#100DaysOfDeception #KDrama #KDramaUpdates #KoreanActor #BehindTheScenes #DramaMoments",
+        "image": "images/news-his-acting-was-so-convincing-even-his-own-kids-called-him-out-mxgi6ox2.jpg"
+      },
+      {
+        "slug": "top-10-tv-ott-dramas-generating-the-most-buzz",
+        "title": "🔥 TOP 10 TV & OTT DRAMAS GENERATING THE MOST BUZZ! 🏆",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": " FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "🔥 TOP 10 TV & OTT DRAMAS GENERATING THE MOST BUZZ! 🏆\n\nWhich dramas captured everyone's attention last week? Here are the Top 10 titles creating the biggest buzz across television and streaming platforms! 😍\n\n⭐ Weekly Buzz Rankings :\n\n1. Good Partner 2 (Ongoing)\n2. Sword & Silence (Ongoing)\n3. Gift (Ongoing)\n4. The Perfect Lie (Completed)\n5. Sacred Jewel (Ongoing)\n6. The Remarried Empress (Completed)\n7. The Blue Road (Completed)\n8. The Second Signal (Ongoing)\n9. Tantara (Upcoming)\n10. Love On The Menu (Ongoing)\n\nWhich drama deserves the No. 1 spot? ❤️\n\n#KDrama #DramaRankings #GoodPartner2 #Gift #KDramaBuzz #KoreanDramas",
+        "image": "images/news-top-10-tv-ott-dramas-generating-the-most-buzz-mxgi3w1v.jpg"
+      },
+      {
+        "slug": "five-stars-compete-for-apan-best-actor-award",
+        "title": "FIVE STARS COMPETE FOR APAN BEST ACTOR AWARD! ",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "🏆 FIVE STARS COMPETE FOR APAN BEST ACTOR AWARD! 😍🔥\n\nThe 2026 Danal APAN Star Awards have revealed five nominees for Top Excellence Actor (Mid-Length Drama), celebrating outstanding performances across Korean television!\n\n⭐ So Ji-sub – Agent Kim Reactivated, playing a former secret agent whose past resurfaces.\n\n⭐ Park Jin-young – 100 Days of Deception, portraying undercover agent Kim Tae-woong.\n\n⭐ Kim Mu-yeol – Teach You a Lesson, playing educational rights inspector Na Hwa-jin.\n\n⭐ Ji Sung – The Judge Returns and The Apartment Job, showcasing two very different characters.\n\n⭐ Heo Nam-jun – The Dream Life of Mr. Kim and My Royal Nemesis.\n\nThe ceremony will take place on December 23, 2026, at Sangmyung Art Center’s Gyedang Hall in Seoul.\n\nCongratulations to all five nominees! Who deserves the trophy? ❤️👏\n\n#APANStarAwards #SoJiSub #ParkJinYoung #KoreanActors #KDrama #AwardsSeason",
+        "image": "images/news-five-stars-compete-for-apan-best-actor-award-mxgh3g97.jpg"
+      },
+      {
+        "slug": "five-actresses-compete-for-apan-top-excellence-award",
+        "title": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! 😍🔥",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! 😍🔥\n\nThe 2026 Danal APAN Star Awards have revealed five outstanding nominees for Top Excellence Actress (Mid-Length Drama)!\n\n⭐ Shin Hye-sun – The Art of Sarah and Filing for Love\n\n⭐ Kim Yoo-jung – Dear X and 100 Days of Deception\n\n⭐ Go Youn-jung – Can This Love Be Translated? and We Are All Trying Here\n\n⭐ Jin Ki-joo – Teach You a Lesson\n\n⭐ Lim Ji-yeon – My Royal Nemesis\n\nEach actress impressed audiences with distinctive characters and memorable performances across different genres. Now, all eyes are on the awards ceremony!\n\nThe event will take place on December 23, 2026, at Sangmyung Art Center’s Gyedang Hall in Seoul, with a live broadcast on tvN.\n\nCongratulations to all five nominees! ❤️👏\n\n#APANStarAwards #KimYooJung #GoYounJung #KoreanActresses #KDrama #AwardsSeason",
+        "image": "images/news-five-actresses-compete-for-apan-top-excellence-award-mxggyf0x.jpg"
+      },
+      {
+        "slug": "lee-chae-min-in-talks-for-new-rom-com-drama-drama-change",
+        "title": "LEE CHAE MIN IN TALKS FOR NEW ROM-COM DRAMA “DRAMA CHANGE”!",
+        "date": "2026-12-10",
+        "category": "News",
+        "related": [],
+        "summary": "LEE CHAE MIN IN TALKS FOR NEW ROM-COM DRAMA “DRAMA CHANGE”!",
+        "body": "😍🔥 LEE CHAE MIN IN TALKS FOR NEW ROM-COM DRAMA “DRAMA CHANGE”!\n\nAccording to MyDaily’s December 9 report, Lee Chae Min has received an offer to lead the upcoming romantic comedy, and his agency, VARO Entertainment, confirmed he is positively reviewing it.\n\nHe has been offered the role of Seo Hae Kang, a successful actor whose life takes an unexpected turn when a rookie screenwriter suddenly inhabits his body! 👀\n\nDirected by Jung Ji In (The Red Sleeve) and written by Yoo Ri Young, the series promises a fun mix of romance, comedy, and body-swapping chaos.\n\nFurther casting and broadcast details are yet to be announced! ❤️\n\n#LeeChaeMin #DramaChange #KDrama #KoreanActor #RomanticComedy #KDramaNews\n",
+        "image": "images/news-lee-chae-min-in-talks-for-new-rom-com-drama-drama-change-mxgiqko7.jpg"
+      },
+      {
+        "slug": "moonlight-over-hanok-street-ratings",
+        "title": "Moonlight Over Hanok Street hits a new viewer high",
+        "date": "2026-12-01",
+        "category": "Ratings",
+        "related": [
+          "moonlight-over-hanok-street"
+        ],
+        "summary": "Sample article: the weekend romance keeps climbing.",
+        "body": "This is a sample article. Replace it with real news written by you, with the source named."
+      },
+      {
+        "slug": "best-dramas-of-2026-so-far",
+        "title": "10 best dramas of 2026 so far",
+        "date": "2026-11-25",
+        "category": "Lists",
+        "related": [
+          "the-ninth-lantern",
+          "monsoon-letters",
+          "quiet-rain-in-osaka"
+        ],
+        "summary": "Sample article: our editors' picks for the year.",
+        "body": "This is a sample list article. Lists, reviews and recap posts bring steady search traffic. Write your own picks and reasons."
+      },
+      {
+        "slug": "park-ji-hoon-new-project",
+        "title": "Park Ji-hoon confirmed for Seoul Code Zero",
+        "date": "2026-11-18",
+        "category": "Casting",
+        "related": [
+          "seoul-code-zero"
+        ],
+        "summary": "Sample article: the actor returns to action.",
+        "body": "This is a sample article about a fictional actor. Replace it with real casting news from official announcements."
+      },
+      {
+        "slug": "red-thread-promise-release-date",
+        "title": "Red Thread Promise sets January release",
+        "date": "2026-11-10",
+        "category": "Movies",
+        "related": [
+          "red-thread-promise"
+        ],
+        "summary": "Sample article: the romance film gets a date.",
+        "body": "This is a sample article. Replace it with your own reporting."
+      }
+    ],
+    "drafts.json": {
+      "titles": [],
+      "people": [],
+      "news": []
+    }
+  }
+}
