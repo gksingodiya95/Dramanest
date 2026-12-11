@@ -20,6 +20,15 @@
     "GITHUB_BRANCH": "main"
   },
 
+  // Preview deployments (Cloudflare Workers Builds, non-production branches).
+  // Preview-safe values only: repo/branch names, no tokens or production secrets.
+  "previews": {
+    "vars": {
+      "GITHUB_REPO": "gksingodiya95/Dramanest",
+      "GITHUB_BRANCH": "admin-panel-v2"
+    }
+  },
+
   "observability": { "enabled": true },
   "workers_dev": true,
   "preview_urls": true,
