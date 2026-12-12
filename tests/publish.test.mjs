@@ -129,8 +129,10 @@ test('publish requires at least one selected record and caps the selection size'
 
 test('explicit production delete removes only selected records, snapshots main and leaves staging unchanged', async t => {
   const seedTitles = JSON.parse((await import('node:fs')).readFileSync(new URL('../titles.json', import.meta.url), 'utf8'));
+  seedTitles.forEach(title => { title.cast = []; });
+  const seedPeople = JSON.parse((await import('node:fs')).readFileSync(new URL('../people.json', import.meta.url), 'utf8'));
   const S = await startStack({
-    files: { 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-production-title', title: 'QA Second Production Title' }]) },
+    files: { 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-production-title', title: 'QA Second Production Title' }]), 'people.json': JSON.stringify(seedPeople) },
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });
@@ -171,9 +173,9 @@ test('production delete requires credentials, existing records and protects acto
   const people = JSON.parse((await import('node:fs')).readFileSync(new URL('../people.json', import.meta.url), 'utf8'));
   const titles = JSON.parse((await import('node:fs')).readFileSync(new URL('../titles.json', import.meta.url), 'utf8'));
   const actorSlug = people[0].slug;
-  titles[0].cast = [...(titles[0].cast || []), { person: actorSlug, role: 'QA reference' }];
+  titles.forEach(title => { title.cast = [{ person: actorSlug, role: 'QA reference' }]; });
   const S = await startStack({
-    files: { 'titles.json': JSON.stringify(titles) },
+    files: { 'titles.json': JSON.stringify(titles), 'people.json': JSON.stringify(people) },
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });
@@ -190,8 +192,10 @@ test('production delete requires credentials, existing records and protects acto
 
 test('production backups can be listed and restored with a fresh safety snapshot', async t => {
   const seedTitles = JSON.parse((await import('node:fs')).readFileSync(new URL('../titles.json', import.meta.url), 'utf8'));
+  seedTitles.forEach(title => { title.cast = []; });
+  const seedPeople = JSON.parse((await import('node:fs')).readFileSync(new URL('../people.json', import.meta.url), 'utf8'));
   const S = await startStack({
-    files: { 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-backup-title', title: 'QA Second Backup Title' }]) },
+    files: { 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-backup-title', title: 'QA Second Backup Title' }]), 'people.json': JSON.stringify(seedPeople) },
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });
