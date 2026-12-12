@@ -2,7 +2,9 @@
 name: test
 on:
   push:
-    branches: [admin-panel-v2]
+    branches: [admin-release-safe-2026-12-12, admin-panel-v2]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
