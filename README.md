@@ -80,6 +80,11 @@ Nothing else. Do not commit it.
 
 ## Deploy to Cloudflare Workers
 
+- Staging deploys automatically from `admin-release-safe-2026-12-12` after the workflow build.
+- Production deploy is manual only: GitHub Actions → `deploy-production` → Run workflow on `main`. It runs the build and full test suite first.
+- Before enabling production deployment, create a GitHub Environment named `production`, add required reviewers/approval protection, and configure environment secrets: `CLOUDFLARE_API_TOKEN`, `PRODUCTION_ADMIN_PASSWORD`, and `PRODUCTION_GITHUB_TOKEN`. The token must be fine-grained and scoped only to this repository with Contents: Read and write. The workflow checks all secrets before it deploys.
+- This workflow is not run automatically and does not merge branches. Review the content/data diff separately before any merge.
+
 ```bash
 npm run build
 npx wrangler secret put ADMIN_PASSWORD    # long password, not your GitHub one

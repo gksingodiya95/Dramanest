@@ -1,6 +1,6 @@
 # DramaUpdates technical audit and repair report
 
-**Audit date:** 12 December 2026  
+**Audit date:** 12 December 2026 (updated after restore/deployment hardening)  
 **Repository:** `gksingodiya95/Dramanest`  
 **Working branch:** `admin-release-safe-2026-12-12`  
 **Production branch:** `main`  
@@ -14,17 +14,17 @@ The current safe branch is **not approved for a wholesale merge to `main`**. It 
 
 ## Verified test results
 
-GitHub Actions run: [`48981136972`](https://github.com/gksingodiya95/Dramanest/actions/runs/48981136972)
+GitHub Actions run: [`48990476974`](https://github.com/gksingodiya95/Dramanest/actions/runs/48990476974)
 
 - `npm ci`: passed
-- `npm run build`: passed; generated 37 pages
-- `npm test`: **52 passed, 0 failed**
+- `npm run build`: passed; generated 35 pages
+- `npm test`: **56 passed, 0 failed**
 - SheetJS external script integrity hash check: passed
 - SheetJS CDN CORS header check: passed (`access-control-allow-origin: *`)
 - Mobile UI test at phone widths: passed
 - GitHub Actions overall job: success
 
-The first repair attempt exposed one test-only variable-scope error in the responsive UI test. That scope issue was corrected, and the final run above passed all 52 tests.
+The initial restore feature test run caught a test-file syntax error from an over-escaped regular expression; it was corrected. The final run above passed all 56 tests.
 
 ## What was fixed
 
@@ -44,7 +44,7 @@ No application content file was changed to make the tests pass. No failing test 
 |---|---|
 | `admin.html` | Phone-friendly admin interface, login, editing forms, imports, image manager, preview, backup tools and publish controls |
 | `admin-core.js` | Shared field definitions, validation helpers, slug rules, CSV/XLSX/JSON row normalization and commit-payload construction |
-| `worker.js` | Cloudflare Worker backend: authentication, session checks, GitHub API access, data reads, preview, commits, backups, restore, scheduled publishing and selected production publishing |
+| `worker.js` | Cloudflare Worker backend: authentication, session checks, GitHub API access, data reads, preview, commits, staging backups/restore, production backup listing/restore, scheduled publishing and selected production publishing/deletion |
 | `build.js` | Generates static HTML, sitemap and robots output in `dist/` |
 | `lib/render.mjs` | Shared pure HTML renderers used by the static build and admin preview |
 | `app.js` | Public browse filters, countdowns and copy controls |
@@ -60,7 +60,7 @@ No application content file was changed to make the tests pass. No failing test 
 | `scripts/export-backup.mjs` | Downloads a full backup through the authenticated Worker API |
 | `scripts/restore-local.mjs` | Explicit offline restore utility; writes local JSON and a pre-restore backup |
 | `tests/` | Import, Worker API, mock GitHub, QA, security, publishing and browser UI tests |
-| `.github/workflows/test.yml` | CI build and test workflow; also verifies the pinned spreadsheet CDN integrity/CORS |
+| `.github/workflows/test.yml` | CI build and test workflow; also verifies the pinned spreadsheet CDN integrity/CORS |\n| `.github/workflows/deploy-staging.yml` | Builds and deploys only the staging Worker from the approved staging branch |\n| `.github/workflows/deploy-production.yml` | Manual-only production deploy from `main`, after tests and required secret preflight; protected by the GitHub `production` Environment when required reviewers are configured |
 | `wrangler.jsonc` | Cloudflare Worker, assets, variables, preview and staging configuration |
 | `netlify.toml` | Legacy Netlify build and publish configuration |
 
@@ -94,6 +94,25 @@ No application content file was changed to make the tests pass. No failing test 
 5. The `www` DNS record was previously observed pointing to a placeholder address and no matching Worker route was found. Verify separately before changing it.
 6. Netlify is retained as a legacy/backup hosting project; do not delete it until the Cloudflare production path and rollback plan are formally approved.
 
+## Production restore and deployment hardening (12 December 2026)
+
+- Added authenticated `GET /api/production-backups`, which lists JSON backups from the configured production branch using `PROD_GITHUB_TOKEN`.
+- Added authenticated `POST /api/restore-production`. It requires the exact confirmation `RESTORE MAIN`, validates the selected snapshot, requires an additional typed `DELETE` confirmation if a collection would be emptied, snapshots the current production state first, then restores the selected backup to production `main`.
+- Added a separate Main Website backup section in Admin → Settings & backup. It does not mix staging backups with production backups.
+- Added `.github/workflows/deploy-production.yml`: manual dispatch only, only when the selected ref is `main`, full build/test before deploy, and a preflight check for all required environment secrets.
+- The Staging Worker was redeployed successfully with the new restore API. Cloudflare confirms its `ADMIN_PASSWORD`, `GITHUB_TOKEN`, and `PROD_GITHUB_TOKEN` secret bindings remain present.
+- New isolated mock-GitHub tests verify production backup listing, typed confirmation, restore of the exact prior data, creation of a fresh safety snapshot, and staging isolation.
+- Latest CI run `48990476974`: build passed (35 generated pages), **56 tests passed, 0 failed**, mobile UI test passed, and SheetJS integrity/CORS checks passed.
+- Latest Staging deployment run `48990476941`: success.
+- Production `main` remains unchanged at `a50f96f1202ddcb92bf6c1342ab9236b2f9fc66c`; no production Worker deploy, DNS edit, live Drama deletion, or restore was performed.
+
+### Still required before any production release
+
+1. Configure GitHub Environment `production` with required reviewers/approval protection. Merely naming an Environment in YAML does not itself guarantee approvals.
+2. Add its secrets: `CLOUDFLARE_API_TOKEN`, `PRODUCTION_ADMIN_PASSWORD`, and a repository-scoped fine-grained `PRODUCTION_GITHUB_TOKEN` with Contents: Read and write.
+3. The existence of Cloudflare's `PROD_GITHUB_TOKEN` binding on staging is confirmed, but its secret value and effective GitHub write permission are not visible to this audit. The automated tests use a mock token, not the real production credential.
+4. Review the full staging-vs-main content diff before merging. The PR remains open and unmerged.
+
 ## Change log for this repair
 
 - Updated test fixture expectations in `tests/admin.test.mjs`, `tests/qa.test.mjs`, and `tests/ui.test.mjs`.
@@ -101,4 +120,4 @@ No application content file was changed to make the tests pass. No failing test 
 - Updated README's generated-page description to avoid a stale fixed count and linked this report.
 - No production code, live data, images, secrets, DNS, hosting settings, or deployments were changed.
 
-**Final status:** Safe-branch automated verification is green: build passed and all 52 tests passed. Production remains untouched.
+**Final status:** Safe-branch build, tests, and Staging deployment are green. Production restore/deploy code is prepared but production release remains gated on GitHub Environment protection, production secrets, real-token permission verification, and content-diff review. Production remains untouched.
