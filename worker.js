@@ -355,6 +355,23 @@ export default {
         for (const p of deletes) if (!IMAGE_PATH.test(p)) problems.push('only images can be deleted, got ' + p);
         if (problems.length) return json({ error: 'Not saved: ' + [...new Set(problems)].slice(0, 6).join(' | ') }, 400);
 
+        // A save may never quietly wipe a collection: emptying one has to be asked for.
+        const confirmEmpty = Array.isArray(b.confirmEmpty) ? b.confirmEmpty : [];
+        for (const f of files) {
+          if (!f || f.delete || !DATA.includes(f.path)) continue;
+          let next; try { next = JSON.parse(f.content); } catch { continue; }
+          if (!Array.isArray(next) || next.length || confirmEmpty.includes(f.path)) continue;
+          let current = [];
+          try { current = await readFile(env, f.path, head); }
+          catch (e) { if (e.status !== 404) throw e; }
+          if (Array.isArray(current) && current.length) {
+            return json({
+              error: `${f.path} would go from ${current.length} item(s) to none.`,
+              code: 'EMPTY_COLLECTION', file: f.path, count: current.length,
+            }, 409);
+          }
+        }
+
         const entries = [...deletes.map(path => ({ path, mode: '100644', type: 'blob', sha: null }))];
         for (const f of files) {
           if (f.delete) { entries.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }

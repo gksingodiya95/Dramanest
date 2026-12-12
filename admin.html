@@ -210,7 +210,7 @@ const TABS = [
 ];
 
 const S = {
-  head: '', branch: 'main', site: {}, data: { titles: [], people: [], news: [] },
+  head: '', branch: 'main', site: {}, data: { titles: [], people: [], news: [] }, loaded: {},
   tab: 'titles', sel: -1, dirty: false, checked: new Set(),
   pending: {}, removed: new Set(), q: '', status: '', busy: false, previewItem: null,
 };
@@ -239,9 +239,11 @@ async function api(path, body) {
   }
   const type = r.headers.get('content-type') || '';
   if (!r.ok) {
-    let msg = 'Error ' + r.status;
-    try { msg = (await r.json()).error || msg; } catch { /* keep */ }
-    throw new Error(msg);
+    let msg = 'Error ' + r.status, extra = {};
+    try { const b = await r.json(); msg = b.error || msg; extra = b; } catch { /* keep */ }
+    const err = new Error(msg);
+    err.status = r.status; err.code = extra.code; err.file = extra.file; err.count = extra.count;
+    throw err;
   }
   return type.includes('json') ? r.json() : r.text();
 }
@@ -263,9 +265,13 @@ async function load() {
   const d = await api('data');
   S.head = d.head; S.branch = d.branch || 'main';
   S.site = d['site.json'] || {};
+  S.loaded = {};
   for (const type of Object.keys(TYPES)) {
-    const drafts = (d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true, _lock: true }));
-    const live = (d[TYPES[type].file] || []).map(x => ({ ...x, _lock: true }));
+    const file = TYPES[type].file;
+    S.loaded[type] = Array.isArray(d[file]);
+    if (!S.loaded[type]) { S.data[type] = []; continue; }
+    const drafts = (Array.isArray(d['drafts.json']?.[type]) ? d['drafts.json'][type] : []).map(x => ({ ...x, _draft: true, _lock: true }));
+    const live = d[file].map(x => ({ ...x, _lock: true }));
     S.data[type] = [...drafts, ...live];
   }
   S.dirty = false;
@@ -893,6 +899,11 @@ function ask(title, text, kind = 'confirm') {
 /* ---------------- save ---------------- */
 async function save() {
   if (S.busy) return;
+  const missing = Object.keys(TYPES).filter(t => !S.loaded[t]);
+  if (missing.length) {
+    toast('Not saved: ' + missing.join(', ') + ' did not load from the site. Reload the page, then try again.', 9000);
+    return;
+  }
   const problems = [];
   for (const type of Object.keys(TYPES)) {
     const seen = new Map();
@@ -918,7 +929,17 @@ async function save() {
   const deletes = [...S.removed];
   S.busy = true; setState('Saving…');
   try {
-    const r = await api('commit', { head: S.head, files, deletes, message: 'Admin panel: update content' });
+    const payload = { head: S.head, files, deletes, message: 'Admin panel: update content' };
+    let r;
+    for (let attempt = 0; ; attempt++) {
+      try { r = await api('commit', payload); break; }
+      catch (e) {
+        if (e.code !== 'EMPTY_COLLECTION' || attempt > 3) throw e;
+        const ok = await ask('Delete every post?', e.message + ' This removes all of them from the live site.', 'confirm');
+        if (ok === null) throw new Error('Nothing was deleted.');
+        payload.confirmEmpty = [...(payload.confirmEmpty || []), e.file];
+      }
+    }
     S.head = r.head; S.pending = {}; S.removed.clear(); S.dirty = false;
     await load();
     toast('Saved. The site updates in 1–2 minutes.' + (r.backup ? ' Backup: ' + r.backup.replace('backups/', '') : ''), 6000);

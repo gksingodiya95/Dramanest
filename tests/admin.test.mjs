@@ -202,6 +202,31 @@ test('a save that duplicates a URL name is rejected', async () => {
   assert.match(r.body.error, /duplicate slug/i);
 });
 
+test('a save that would empty a collection is refused until it is confirmed', async () => {
+  await loggedIn();
+  const state = await snapshotState();
+  assert.ok(state.data.titles.length > 0, 'fixture needs at least one post');
+  const files = commitFiles(state).map(f => (f.path === 'titles.json' ? { ...f, content: '[]\n' } : f));
+
+  const refused = await S.api('commit', { head: state.head, files });
+  assert.equal(refused.status, 409);
+  assert.equal(refused.body.code, 'EMPTY_COLLECTION');
+  assert.equal(refused.body.file, 'titles.json');
+  assert.equal(refused.body.count, state.data.titles.length);
+
+  const untouched = await snapshotState();
+  assert.equal(untouched.head, state.head, 'a refused save must write nothing');
+  assert.equal(untouched.data.titles.length, state.data.titles.length);
+
+  const confirmed = await S.api('commit', { head: state.head, files, confirmEmpty: ['titles.json'] });
+  assert.equal(confirmed.status, 200);
+  assert.equal((await snapshotState()).data.titles.length, 0);
+
+  const putBack = await S.api('commit', { head: confirmed.body.head, files: commitFiles(state), confirmEmpty: ['titles.json'] });
+  assert.equal(putBack.status, 200);
+  assert.equal((await snapshotState()).data.titles.length, state.data.titles.length);
+});
+
 test('the admin page never stores a GitHub token', async () => {
   const html = fs.readFileSync(path.join(ROOT, 'admin.html'), 'utf8');
   assert.doesNotMatch(html, /github_pat_/);
