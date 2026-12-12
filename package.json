@@ -10,7 +10,7 @@
     "deploy": "npm run build && wrangler deploy",
     "deploy:staging": "npm run build && wrangler deploy --env staging",
     "tail": "wrangler tail",
-    "test": "node --test --test-concurrency=1 tests/import.test.mjs tests/admin.test.mjs tests/qa.test.mjs tests/qa-env.test.mjs tests/ui.test.mjs"
+    "test": "node --test --test-concurrency=1 tests/import.test.mjs tests/admin.test.mjs tests/qa.test.mjs tests/qa-env.test.mjs tests/ui.test.mjs tests/security.test.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0",

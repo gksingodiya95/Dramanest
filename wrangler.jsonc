@@ -12,8 +12,9 @@
     "html_handling": "auto-trailing-slash"
   },
 
-  // Publishes scheduled drafts every 15 minutes.
-  "triggers": { "crons": ["*/15 * * * *"] },
+  // Scheduled publishing is OFF for the first production release. Keep the empty list:
+  // removing the key would not clear a cron that is already set on the Worker.
+  "triggers": { "crons": [] },
 
   "vars": {
     "GITHUB_REPO": "gksingodiya95/Dramanest",
