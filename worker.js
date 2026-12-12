@@ -572,7 +572,7 @@ export default {
         if (!env.PROD_GITHUB_TOKEN) return json({ error: 'Production backup access is not configured (PROD_GITHUB_TOKEN).' }, 503);
         const productionBranch = env.PROD_GITHUB_BRANCH || 'main';
         const list = await ghAs(env, env.PROD_GITHUB_TOKEN, 'contents/backups?ref=' + productionBranch).catch(e => { if (e.status === 404) return []; throw e; });
-        return json(Array.isArray(list) ? list.filter(f => f.type === 'file' && /^\\d{4}-/.test(f.name) && f.name.endsWith('.json')).map(f => ({ name: f.name, path: f.path, size: f.size })).sort((a, b) => b.name.localeCompare(a.name)) : []);
+        return json(Array.isArray(list) ? list.filter(f => f.type === 'file' && f.name.endsWith('.json')).map(f => ({ name: f.name, path: f.path, size: f.size })).sort((a, b) => b.name.localeCompare(a.name)) : []);
       }
 
       if (route === 'backups') {
