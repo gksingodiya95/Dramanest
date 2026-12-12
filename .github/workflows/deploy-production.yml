@@ -1,7 +1,10 @@
 name: deploy-production
 
-# Manual only: production is never deployed by a push or pull request.
+# Deploy only after a push to main has passed this workflow's own build, tests and secret checks.
+# Manual dispatch remains available for an intentional production redeploy.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
