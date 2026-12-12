@@ -1,36 +1,5 @@
 [
   {
-    "slug": "the-ninth-lantern",
-    "title": "The Ninth Lantern",
-    "native": "第九盏灯",
-    "type": "Drama",
-    "country": "China",
-    "year": 2026,
-    "release": "2026-03-02",
-    "episodes": 36,
-    "network": "Sample Stream",
-    "status": "Completed",
-    "genres": [
-      "Historical",
-      "Fantasy"
-    ],
-    "rating": 8.4,
-    "hue": 28,
-    "poster": "",
-    "synopsis": "Sample synopsis. A palace lamp-keeper discovers that each lantern holds a memory. Replace with your own write-up.",
-    "watch": "Sample Stream",
-    "cast": [
-      {
-        "person": "lin-wei",
-        "role": "Lead"
-      },
-      {
-        "person": "zhao-mei",
-        "role": "Lead"
-      }
-    ]
-  },
-  {
     "slug": "quiet-rain-in-osaka",
     "title": "Quiet Rain in Osaka",
     "native": "大阪の静かな雨",
