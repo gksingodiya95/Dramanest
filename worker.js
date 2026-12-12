@@ -59,13 +59,13 @@ function noteFailure(ip) {
 }
 
 /* ---------------- github ---------------- */
-async function gh(env, path, body, method, raw) {
+async function ghAs(env, token, path, body, method, raw) {
   const base = (env.GITHUB_API_BASE || 'https://api.github.com').replace(/\/$/, '');
   const r = await fetch(`${base}/repos/${env.GITHUB_REPO}/${path}`, {
     method: method || (body ? 'POST' : 'GET'),
     body: body === undefined ? undefined : JSON.stringify(body),
     headers: {
-      authorization: 'Bearer ' + env.GITHUB_TOKEN,
+      authorization: 'Bearer ' + token,
       'user-agent': 'dramaupdates-admin',
       accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
       'content-type': 'application/json',
@@ -80,6 +80,32 @@ async function gh(env, path, body, method, raw) {
     throw e;
   }
   return raw ? r.text() : r.json();
+}
+const gh = (env, path, body, method, raw) => ghAs(env, env.GITHUB_TOKEN, path, body, method, raw);
+async function headAs(env, token, branch) {
+  return (await ghAs(env, token, 'git/ref/heads/' + branch)).object.sha;
+}
+async function readFileAs(env, token, name, branch, head) {
+  return JSON.parse(await ghAs(env, token, `contents/${name}?ref=${head || branch}`, undefined, undefined, true));
+}
+async function snapshotAs(env, token, branch, head) {
+  const files = {};
+  for (const f of DATA) {
+    try { files[f] = await readFileAs(env, token, f, branch, head); }
+    catch (e) { if (e.status !== 404) throw e; files[f] = null; }
+  }
+  return JSON.stringify({ createdAt: new Date().toISOString(), head, note: 'Automatic production backup before publishing selected content.', files }, null, 2) + '\\n';
+}
+async function commitAs(env, token, branch, head, entries, message) {
+  const base = (await ghAs(env, token, 'git/commits/' + head)).tree.sha;
+  const tree = await ghAs(env, token, 'git/trees', { base_tree: base, tree: entries });
+  const c = await ghAs(env, token, 'git/commits', { message, tree: tree.sha, parents: [head] });
+  try { await ghAs(env, token, 'git/refs/heads/' + branch, { sha: c.sha }, 'PATCH'); }
+  catch (e) {
+    if (e.status === 422) throw Object.assign(new Error('Production main changed during publish. Nothing was deployed; reload and retry.'), { status: 409 });
+    throw e;
+  }
+  return c.sha;
 }
 const branchOf = env => env.GITHUB_BRANCH || '';
 const headOf = async env => (await gh(env, 'git/ref/heads/' + branchOf(env))).object.sha;
