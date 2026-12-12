@@ -36,9 +36,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
-        run: npm test
-
+      # The separate test workflow validates this exact branch commit.
+      # Keep deployment focused on build + staging upload to avoid rerunning the browser suite here.
       - name: Build and deploy ONLY the staging Worker
         run: npm run deploy:staging
         env:
