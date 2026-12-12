@@ -650,7 +650,7 @@ export default {
 
       return json({ error: 'Not found' }, 404);
     } catch (e) {
-      const status = e.status && e.status >= 400 && e.status < 500 ? 409 : 502;
+      const status = e.status && e.status >= 400 && e.status < 600 ? e.status : 502;
       return json({ error: e.message || 'Something went wrong' }, status);
     }
   },
