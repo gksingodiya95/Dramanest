@@ -27,6 +27,7 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
   {
     const d = (await S.api('data')).body;
     const data = {};
+    const expectedTitleCount = d['titles.json'].length;
     for (const type of ['titles', 'people', 'news']) data[type] = [...(d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true })), ...d[`${type}.json`]];
     assert.equal((await S.api('commit', { head: d.head, files: commitFiles({ head: d.head, site: d['site.json'], data }) })).status, 200, 'a backup exists so the tools tab has a table');
   }
@@ -85,7 +86,7 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
       })()`);
       assert.equal(app.over, 0, 'no sideways scroll at ' + w + 'px');
       assert.equal(app.tabs, 6, 'all six tabs are present');
-      assert.equal(app.rows, 10, 'the ten titles are listed at ' + w + 'px');
+      assert.equal(app.rows, expectedTitleCount, 'all titles are listed at ' + w + 'px');
       assert.notEqual(app.primaryBg, app.ghostBg, 'secondary buttons must look different from the primary one');
       assert.equal(app.hiddenImages, 0, 'the Images panel stays hidden on another tab');
       assert.equal(app.hiddenImport, 0, 'the Import panel stays hidden on another tab');
