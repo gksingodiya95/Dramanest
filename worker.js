@@ -309,6 +309,85 @@ export async function publishDue(env) {
   return { ok: true, published: published.length, items: published, invalid, head: sha };
 }
 
+/* ---------------- selected staging -> production publish ---------------- */
+async function publishSelected(env, selections) {
+  const token = env.PROD_GITHUB_TOKEN;
+  const productionBranch = env.PROD_GITHUB_BRANCH || 'main';
+  if (!token) throw Object.assign(new Error('Production publishing is not configured: PROD_GITHUB_TOKEN is missing.'), { status: 503 });
+  if (!Array.isArray(selections) || !selections.length || selections.length > 100) {
+    throw Object.assign(new Error('Select between 1 and 100 posts to publish.'), { status: 400 });
+  }
+  const allowed = new Set(Object.keys(TYPES));
+  const wanted = new Map();
+  for (const row of selections) {
+    if (!row || !allowed.has(row.type) || !SLUG.test(row.slug || '')) {
+      throw Object.assign(new Error('Invalid post selection.'), { status: 400 });
+    }
+    if (!wanted.has(row.type)) wanted.set(row.type, new Set());
+    wanted.get(row.type).add(row.slug);
+  }
+
+  const sourceHead = await headOf(env);
+  const productionHead = await headAs(env, token, productionBranch);
+  const entries = [];
+  const productionLists = {};
+  const selectedRecords = {};
+  for (const [type, slugs] of wanted) {
+    const file = TYPES[type];
+    const source = await readFile(env, file, sourceHead);
+    const target = await readFileAs(env, token, file, productionBranch, productionHead).catch(e => {
+      if (e.status === 404) return [];
+      throw e;
+    });
+    if (!Array.isArray(source) || !Array.isArray(target)) throw Object.assign(new Error('A content file is not a valid list: ' + file), { status: 400 });
+    const chosen = source.filter(item => slugs.has(item.slug));
+    if (chosen.length !== slugs.size) throw Object.assign(new Error('One or more selected posts are missing from the staging live list. Save drafts as Published first.'), { status: 400 });
+    const merged = [...target];
+    for (const item of chosen) {
+      const errs = validateItem(type, item);
+      if (errs.length) throw Object.assign(new Error('Cannot publish ' + item.slug + ': ' + errs.join(', ')), { status: 400 });
+      const i = merged.findIndex(x => x.slug === item.slug);
+      if (i >= 0) merged[i] = item;
+      else merged.unshift(item);
+    }
+    productionLists[type] = merged;
+    selectedRecords[type] = chosen;
+    entries.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(merged, null, 2) + '\\n' });
+  }
+
+  const people = productionLists.people || await readFileAs(env, token, 'people.json', productionBranch, productionHead).catch(e => { if (e.status === 404) return []; throw e; });
+  const titles = productionLists.titles || await readFileAs(env, token, 'titles.json', productionBranch, productionHead).catch(e => { if (e.status === 404) return []; throw e; });
+  const peopleSlugs = new Set(people.map(p => p.slug));
+  for (const t of titles) for (const cast of (Array.isArray(t.cast) ? t.cast : [])) {
+    if (cast?.person && !peopleSlugs.has(cast.person)) throw Object.assign(new Error('Production is missing actor ' + cast.person + '. Publish that actor first.'), { status: 400 });
+  }
+
+  // Copy referenced local images from staging only when production does not already have them.
+  const imagePaths = new Set();
+  for (const [type, records] of Object.entries(selectedRecords)) for (const item of records) {
+    for (const key of IMG_KEYS[type] || []) {
+      const v = item[key];
+      for (const p of (Array.isArray(v) ? v : v ? [v] : [])) if (typeof p === 'string' && IMAGE_PATH.test(p)) imagePaths.add(p);
+    }
+  }
+  for (const path of imagePaths) {
+    try { await ghAs(env, token, 'contents/' + path + '?ref=' + productionHead); continue; }
+    catch (e) { if (e.status !== 404) throw e; }
+    const src = await gh(env, 'contents/' + path + '?ref=' + sourceHead);
+    if (!src.content) throw Object.assign(new Error('Image data is missing in staging: ' + path), { status: 400 });
+    entries.push({ path, mode: '100644', type: 'blob', sha: await (async () => {
+      const b = await ghAs(env, token, 'git/blobs', { content: src.content.replace(/\\s/g, ''), encoding: 'base64' });
+      return b.sha;
+    })() });
+  }
+
+  // Snapshot the live main branch and commit it with the selected updates.
+  const backupPath = backupName();
+  entries.push({ path: backupPath, mode: '100644', type: 'blob', content: await snapshotAs(env, token, productionBranch, productionHead) });
+  const sha = await commitAs(env, token, productionBranch, productionHead, entries, 'Publish selected DramaUpdates posts from staging');
+  return { ok: true, branch: productionBranch, head: sha, backup: backupPath, published: Object.entries(selectedRecords).flatMap(([type, list]) => list.map(x => ({ type, slug: x.slug }))) };
+}
+
 /* ---------------- preview ---------------- */
 let cache = { at: 0, data: null };
 async function siteData(env) {
@@ -513,6 +592,13 @@ export default {
         const sha = await commit(env, head, entries, b.message || 'Admin panel update');
         cache = { at: 0, data: null };
         return json({ ok: true, head: sha, backup: backupPath });
+      }
+
+      if (route === 'publish' && req.method === 'POST') {
+        const body = await req.json().catch(() => ({}));
+        if (body.confirm !== 'PUBLISH') return json({ error: 'Type PUBLISH to confirm production publishing.' }, 400);
+        const result = await publishSelected(env, body.items);
+        return json(result);
       }
 
       if (route === 'restore' && req.method === 'POST') {
