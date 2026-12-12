@@ -2,29 +2,32 @@
 
 **Audit date:** 12 December 2026 (updated after restore/deployment hardening)  
 **Repository:** `gksingodiya95/Dramanest`  
-**Working branch:** `admin-release-safe-2026-12-12`  
+**Release branch:** `production-admin-release-review` (merged via PR #3)  
 **Production branch:** `main`  
 **Production domain:** `https://dramaupdates.com`
 
 ## Safety boundary and outcome
 
-This work was limited to the safe development branch. No changes were made to the production `main` branch, production Worker, Cloudflare DNS/routes, Netlify hosting configuration, secrets, or live deployment. No live content or image records were edited during these repairs.
+A clean release branch was created from the then-current `main`, and PR #3 was merged after CI passed. The release added the admin panel, Worker API, build/render support, tests and protected deployment workflow. It did **not** change `titles.json`, `people.json`, `news.json`, `site.json`, existing image files or existing backup snapshots.
 
-The current safe branch is **not approved for a wholesale merge to `main`**. It already contains earlier content/configuration differences from production, including changes to `titles.json` and `people.json`, plus backup snapshots. Keep the PR open and review the complete branch diff separately before any release.
+Production Worker `dramanest` is deployed and remains attached to `dramaupdates.com`. The production deployment workflow verified all required GitHub Environment secrets, verified the fine-grained GitHub token could create and delete a temporary branch, deployed the Worker, and successfully set `ADMIN_PASSWORD`, `GITHUB_TOKEN` and `PROD_GITHUB_TOKEN`. Netlify and DNS records were not changed. Scheduled publishing remains disabled because `triggers.crons` is an empty list.
 
-## Verified test results
+## Verified test and deployment results
 
-GitHub Actions run: [`48990476974`](https://github.com/gksingodiya95/Dramanest/actions/runs/48990476974)
+Latest successful production deployment workflow: [`48996315318`](https://github.com/gksingodiya95/Dramanest/actions/runs/48996315318)
 
 - `npm ci`: passed
-- `npm run build`: passed; generated 35 pages
-- `npm test`: **56 passed, 0 failed**
+- `npm run build`: passed; generated 38 pages
+- `npm test`: **57 passed, 0 failed**
 - SheetJS external script integrity hash check: passed
-- SheetJS CDN CORS header check: passed (`access-control-allow-origin: *`)
+- SheetJS CDN CORS header check: passed
 - Mobile UI test at phone widths: passed
-- GitHub Actions overall job: success
+- Production secrets preflight: passed
+- GitHub token Contents: Write verification: passed
+- Production Worker deployment: passed
+- Production Worker secrets configuration: passed
 
-The initial restore feature test run caught a test-file syntax error from an over-escaped regular expression; it was corrected. The final run above passed all 56 tests.
+The latest deployment workflow also adds a live homepage, admin page and API health smoke test. See the current `deploy-production` Actions run for its final result.
 
 ## What was fixed
 
@@ -60,7 +63,7 @@ No application content file was changed to make the tests pass. No failing test 
 | `scripts/export-backup.mjs` | Downloads a full backup through the authenticated Worker API |
 | `scripts/restore-local.mjs` | Explicit offline restore utility; writes local JSON and a pre-restore backup |
 | `tests/` | Import, Worker API, mock GitHub, QA, security, publishing and browser UI tests |
-| `.github/workflows/test.yml` | CI build and test workflow; also verifies the pinned spreadsheet CDN integrity/CORS |\n| `.github/workflows/deploy-staging.yml` | Builds and deploys only the staging Worker from the approved staging branch |\n| `.github/workflows/deploy-production.yml` | Manual-only production deploy from `main`, after tests and required secret preflight; protected by the GitHub `production` Environment when required reviewers are configured |
+| `.github/workflows/test.yml` | CI build and test workflow; also verifies the pinned spreadsheet CDN integrity/CORS |\n| `.github/workflows/deploy-staging.yml` | Builds and deploys only the staging Worker from the approved staging branch |\n| `.github/workflows/deploy-production.yml` | Main-branch production deploy after tests, secret and token checks; configures Worker secrets and smoke-tests live pages/API |
 | `wrangler.jsonc` | Cloudflare Worker, assets, variables, preview and staging configuration |
 | `netlify.toml` | Legacy Netlify build and publish configuration |
 
