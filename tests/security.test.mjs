@@ -33,7 +33,8 @@ test('the external spreadsheet script is pinned with an integrity hash', () => {
 test('production deploy workflow is manual, main-only, and guards required secrets', () => {
   const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/deploy-production.yml'), 'utf8');
   assert.match(workflow, /workflow_dispatch:/);
-  assert.doesNotMatch(workflow, /^\s+push:/m);
+  assert.match(workflow, /push:\s*\n\s+branches:\s+\[main\]/);
+  assert.doesNotMatch(workflow, /^\s+pull_request:/m);
   assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
   assert.match(workflow, /environment: production/);
   assert.match(workflow, /ref: main/);
