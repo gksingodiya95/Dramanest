@@ -31,33 +31,6 @@
     ]
   },
   {
-    "slug": "paper-cranes",
-    "title": "Paper Cranes",
-    "native": "折り鶴",
-    "type": "Movie",
-    "country": "Japan",
-    "year": 2026,
-    "release": "2026-04-10",
-    "episodes": 1,
-    "network": "Cinemas",
-    "status": "Completed",
-    "genres": [
-      "Drama",
-      "Family"
-    ],
-    "rating": 8.5,
-    "hue": 0,
-    "poster": "",
-    "synopsis": "Sample synopsis. A grandmother folds one thousand cranes for her grandson's exam. Replace with your own write-up.",
-    "watch": "Cinemas",
-    "cast": [
-      {
-        "person": "aoi-tanaka",
-        "role": "Lead"
-      }
-    ]
-  },
-  {
     "slug": "kingdom-of-glass",
     "title": "Kingdom of Glass",
     "native": "유리의 왕국",
