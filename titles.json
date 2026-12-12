@@ -59,36 +59,5 @@
         "role": "Lead"
       }
     ]
-  },
-  {
-    "slug": "seoul-code-zero",
-    "title": "Seoul Code Zero",
-    "native": "서울 코드 제로",
-    "type": "Drama",
-    "country": "South Korea",
-    "year": 2027,
-    "release": "2027-03-06",
-    "episodes": 16,
-    "network": "Sample Stream",
-    "status": "Upcoming",
-    "genres": [
-      "Action",
-      "Thriller"
-    ],
-    "rating": null,
-    "hue": 220,
-    "poster": "",
-    "synopsis": "Sample synopsis. A hacker team races to stop a city-wide blackout. Replace with your own write-up.",
-    "watch": "Sample Stream",
-    "cast": [
-      {
-        "person": "park-ji-hoon",
-        "role": "Lead"
-      },
-      {
-        "person": "yoon-ha-rin",
-        "role": "Support"
-      }
-    ]
   }
 ]
