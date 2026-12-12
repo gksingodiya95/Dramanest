@@ -103,7 +103,7 @@ export async function startMockGitHub({ root = process.cwd(), branch = 'main', t
         if (current.has(p)) {
           const v = current.get(p), text = v.startsWith('base64:') ? Buffer.from(v.slice(7), 'base64').toString('utf8') : v;
           if ((req.headers.accept || '').includes('raw')) return send(res, 200, text, 'text/plain');
-          return send(res, 200, { path: p, type: 'file', size: text.length, content: '' });
+          return send(res, 200, { path: p, type: 'file', size: text.length, content: Buffer.from(text).toString('base64'), encoding: 'base64' });
         }
         const dir = p.replace(/\/$/, '');
         const kids = [...current.keys()].filter(k => k.startsWith(dir + '/') && !k.slice(dir.length + 1).includes('/'));
