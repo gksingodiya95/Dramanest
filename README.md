@@ -44,7 +44,7 @@ writes the same JSON files the build already reads, so existing posts stay exact
 
 | File | What it does |
 |---|---|
-| `build.js` | Static site generator. `node build.js` → `dist/` (38 pages, sitemap, robots). |
+| `build.js` | Static site generator. `node build.js` → `dist/` (HTML pages generated from the current data, plus sitemap and robots). |
 | `lib/render.mjs` | The page templates, shared by `build.js` and the admin preview. |
 | `titles.json`, `people.json`, `news.json`, `site.json` | Site data. These are the live content. |
 | `drafts.json` | Posts waiting to be published. Never copied into `dist/`. |
@@ -158,7 +158,7 @@ npm test
   and runs login, data, preview, validation, conflict handling, CSV+XLSX+JSON import with an
   image upload, scheduled publishing via the cron, export, backup, restore and security checks.
 
-See [TEST-REPORT.md](TEST-REPORT.md) for the last run.
+See [TECHNICAL-AUDIT.md](TECHNICAL-AUDIT.md) for the current audit, fixes and verified test results.
 
 ## Troubleshooting
 
