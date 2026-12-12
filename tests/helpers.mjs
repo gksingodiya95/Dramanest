@@ -17,8 +17,8 @@ function freePort() {
   });
 }
 
-export async function startStack({ vars: overrides = {}, files } = {}) {
-  const mock = await startMockGitHub({ root: ROOT, files });
+export async function startStack({ vars: overrides = {}, files, mockBranches = [] } = {}) {
+  const mock = await startMockGitHub({ root: ROOT, files, extraBranches: mockBranches });
   const port = await freePort();
   const vars = {
     ADMIN_PASSWORD: 'test-password-123',
