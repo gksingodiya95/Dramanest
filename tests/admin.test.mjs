@@ -8,6 +8,7 @@ import { startStack, ROOT } from './helpers.mjs';
 import { normaliseRows, commitFiles } from '../admin-core.js';
 
 let S;
+const INITIAL_COUNTS = Object.fromEntries(['titles', 'people', 'news'].map(type => [type, JSON.parse(fs.readFileSync(path.join(ROOT, `${type}.json`), 'utf8')).length]));
 const JPEG = 'data:image/jpeg;base64,' + Buffer.from(
   'ffd8ffe000104a46494600010101006000600000ffdb004300080606070605080707070909080a0c140d0c0b0b0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432ffc0000b080001000101011100ffc4001f0000010501010101010100000000000000000102030405060708090a0bffc400b5100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffda0008010100003f00fbfeffd9',
   'hex',
@@ -67,8 +68,8 @@ test('/api/data returns every data file plus the commit head', async () => {
   await loggedIn();
   const r = await S.api('data');
   assert.equal(r.status, 200);
-  assert.equal(r.body['titles.json'].length, 10);
-  assert.equal(r.body['news.json'].length, 10);
+  assert.equal(r.body['titles.json'].length, INITIAL_COUNTS.titles);
+  assert.equal(r.body['news.json'].length, INITIAL_COUNTS.news);
   assert.deepEqual(r.body['drafts.json'], { titles: [], people: [], news: [] });
   assert.match(r.body.head, /^[0-9a-f]{40}$/);
 });
@@ -157,7 +158,7 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
   assert.match(r.body.backup, /^backups\/.+\.json$/);
 
   const repo = S.mock;
-  assert.equal(repo.json('titles.json').length, 11, 'ten existing plus the one published CSV row');
+  assert.equal(repo.json('titles.json').length, INITIAL_COUNTS.titles + 1, 'the original titles plus the one published CSV row');
   assert.ok(repo.json('titles.json').some(t => t.slug === 'winter-letters' && t.poster === imagePath));
   assert.equal(repo.json('drafts.json').titles.length, 3, 'one CSV row and two XLSX rows stay drafts');
   assert.equal(repo.json('news.json').length, 12);
@@ -208,7 +209,7 @@ test('export, backup list and restore bring the content back', async () => {
 
   const r = await S.api('restore', { path: oldest.path });
   assert.equal(r.status, 200, JSON.stringify(r.body));
-  assert.equal(S.mock.json('titles.json').length, 10, 'restored to the original ten titles');
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles, 'restored to the original title count');
   assert.equal(S.mock.json('drafts.json').titles.length, 0);
 });
 
