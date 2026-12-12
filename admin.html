@@ -2,261 +2,1032 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>DramaUpdates Admin</title>
+<meta name="referrer" content="same-origin">
+<title>Dramaupdates Admin</title>
 <link rel="stylesheet" href="assets/style.css">
 <style>
-.wrap.adm-wrap{display:flex;flex-direction:column;gap:18px;padding-block:20px 60px}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.box label,.fgrid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fgrid .wide{grid-column:1/-1}
-textarea{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:120px;width:100%}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn-ghost{background:none;color:var(--fg);border:1px solid var(--line)}
-.btn-danger{background:none;color:var(--live);border:1px solid var(--live)}
-.list{display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow:auto}
-.list button{text-align:left;font:inherit;color:var(--fg);background:none;border:0;padding:9px 10px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
-.list button[aria-current]{background:var(--bg);font-weight:600}
-.list small{color:var(--muted)}
-.adm{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
-.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.photo img{width:90px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.photo .empty-ph{width:90px;height:120px;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center}
-#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;max-width:90vw;z-index:20}
-.note{color:var(--muted);font-size:14px;margin:0}
-.help ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;display:flex;flex-direction:column;gap:4px}
-.tabs .btn{padding:8px 14px}
-.dirty{color:var(--star);font-size:13px;font-weight:600}
-@media(max-width:820px){.adm{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}}
+  :root { --adm-gap: 14px; }
+  body { background: var(--bg); }
+  .adm-login { max-width: 420px; margin: 12vh auto; padding: 0 18px; }
+  .adm-login .box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+  .adm-head { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .adm-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .adm-brand .brand-mark { font-size: 20px; }
+  .adm-brand small { font-weight: 500; color: var(--muted); }
+  .adm-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .adm-state { font-size: 13px; color: var(--muted); }
+  .adm-state.dirty { color: var(--star); font-weight: 600; }
+  .adm-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 16px 0; max-width: 1180px; margin: 0 auto; scrollbar-width: none; }
+  .adm-tabs::-webkit-scrollbar { display: none; }
+  .adm-tabs .btn { padding: 8px 13px; white-space: nowrap; }
+  .adm-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 80px; }
+  .adm-cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--adm-gap); align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  /* .card sets display:flex, which would beat the browser's [hidden] rule: keep hidden panels hidden. */
+  [hidden] { display: none !important; }
+  .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+  .btn-ghost:hover { background: var(--bg); }
+  .btn-danger { background: transparent; color: var(--live); border: 1px solid color-mix(in srgb, var(--live) 45%, var(--line)); }
+  .btn-danger:hover { background: color-mix(in srgb, var(--live) 10%, transparent); }
+  .btn[disabled] { opacity: .55; cursor: default; }
+  .side-head { display: flex; flex-direction: column; gap: 8px; }
+  .side-head input, .side-head select { width: 100%; }
+  .rows { display: flex; flex-direction: column; gap: 2px; max-height: 62vh; overflow: auto; }
+  .rowline { display: flex; align-items: center; gap: 8px; padding: 8px 6px; border-radius: 8px; cursor: pointer; }
+  .rowline:hover { background: var(--bg); }
+  .rowline[aria-current="true"] { background: var(--bg); }
+  .rowline input[type=checkbox] { width: 16px; height: 16px; flex: none; }
+  .rowline .r-main { min-width: 0; flex: 1; }
+  .rowline .r-title { display: block; font-size: 14px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rowline .r-meta { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+  .badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .badge.draft { color: var(--star); border-color: color-mix(in srgb, var(--star) 45%, var(--line)); }
+  .badge.sched { color: var(--fg); }
+  .badge.live { color: var(--live); border-color: color-mix(in srgb, var(--live) 45%, var(--line)); }
+  .badge.unused { color: var(--muted); }
+  .bulkbar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 8px; background: var(--bg); border-radius: 10px; font-size: 13px; }
+  .bulkbar strong { font-size: 13px; }
+  .form-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .form-head h2 { margin: 0; font-size: 20px; line-height: 1.2; }
+  .form-head .badges { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fgrid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); min-width: 0; }
+  .fgrid .wide { grid-column: 1 / -1; }
+  .fgrid input, .fgrid select, .fgrid textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; }
+  .fgrid input[type=checkbox] { width: auto; flex: none; }
+  .fgrid textarea { min-height: 120px; resize: vertical; }
+  .fgrid .hint { font-weight: 400; font-size: 12px; color: var(--muted); }
+  .photo-block { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
+  .shot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .shot img { width: 96px; height: 128px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+  .shot .empty { width: 96px; height: 128px; border-radius: 10px; border: 1px dashed var(--line); display: grid; place-items: center; font-size: 11px; color: var(--muted); text-align: center; }
+  .gal { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gal figure { margin: 0; position: relative; }
+  .gal img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+  .gal button { position: absolute; top: -7px; right: -7px; border-radius: 999px; width: 24px; height: 24px; padding: 0; line-height: 1; font-size: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 7px 13px; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); font-weight: 600; }
+  .schedbox { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+  .schedbox input { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .imggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .imggrid figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .imggrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+  .imggrid figcaption { font-size: 12px; color: var(--muted); word-break: break-all; display: flex; flex-direction: column; gap: 4px; }
+  .imggrid .ib { display: flex; gap: 5px; flex-wrap: wrap; }
+  .table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .table th, .table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .pick { display: flex; flex-direction: column; gap: 6px; }
+  .pick label { display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 13px; }
+  .pick select { font: inherit; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+  .errlist { margin: 0; padding-left: 18px; color: var(--live); font-size: 13px; display: flex; flex-direction: column; gap: 3px; }
+  .ok { color: var(--live); }
+  .note { color: var(--muted); font-size: 13px; margin: 0; }
+  .help { color: var(--muted); font-size: 13px; margin: 0; padding-left: 18px; }
+  #toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 11px 16px; border-radius: 12px; font-weight: 600; max-width: min(90vw, 560px); z-index: 40; box-shadow: 0 6px 30px rgba(0,0,0,.25); }
+  dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--bg); color: var(--fg); width: min(980px, 96vw); }
+  dialog::backdrop { background: rgba(0,0,0,.55); }
+  dialog header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  dialog header b { font-size: 14px; }
+  dialog .dlg-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+  #previewFrame { width: 100%; height: min(74vh, 760px); border: 0; background: #fff; display: block; }
+  .overlay { position: fixed; inset: 0; z-index: 30; background: var(--bg); overflow: auto; }
+  @media (max-width: 860px) {
+    .adm-cols { grid-template-columns: 1fr; }
+    .rows { max-height: 42vh; }
+    .fgrid { grid-template-columns: 1fr; }
+    .adm-wrap { padding-bottom: 100px; }
+  }
 </style>
 </head>
 <body>
-<main class="wrap adm-wrap">
-  <h1 class="page-title">Admin panel</h1>
 
-  <!-- Step 1: connect to GitHub (one time per phone) -->
-  <section class="box" id="setup">
-    <h2>GitHub se jodo (sirf ek baar)</h2>
-    <p class="note">Yahan likha hua aur upload kiya hua sab kuch seedha aapke GitHub repository mein save hoga, aur 1–2 minute mein website par dikh jaayega.</p>
-    <div class="fgrid">
-      <label>GitHub username<input id="gh-owner" placeholder="gksingodiya95" autocomplete="off"></label>
-      <label>Repository naam<input id="gh-repo" placeholder="Dramanest" autocomplete="off"></label>
-      <label class="wide">Access token<input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off"></label>
+<!-- login -->
+<section class="overlay" id="loginView">
+  <div class="adm-login">
+    <form class="box" id="loginForm">
+      <h1 style="margin:0;font-size:22px">Dramaupdates admin</h1>
+      <p class="note">Log in with your admin password to add and edit posts.</p>
+      <label style="display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted)">Password
+        <input id="pw" type="password" autocomplete="current-password" required
+               style="font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)">
+      </label>
+      <button class="btn" type="submit" id="loginBtn">Log in</button>
+      <p class="note" id="loginMsg" role="status"></p>
+      <p class="note">The GitHub token stays on the server. No token or key is stored in this browser.</p>
+    </form>
+  </div>
+</section>
+
+<!-- app -->
+<div id="appView" hidden>
+  <header class="adm-head">
+    <div class="adm-brand"><span class="brand-mark">◐</span> Dramaupdates <small>admin</small></div>
+    <div class="adm-head-actions">
+      <span class="adm-state" id="saveState"></span>
+      <button class="btn" id="saveBtn" type="button">Save changes</button>
+      <a class="btn btn-ghost" id="siteLink" href="/" target="_blank" rel="noopener">View site</a>
+      <button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button>
     </div>
-    <div class="help"><ol>
-      <li>GitHub mein: profile photo → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
-      <li>Naam kuch bhi rakho, Expiration 1 year. <b>Repository access</b> mein "Only select repositories" chunkar <b>Dramanest</b> chuno.</li>
-      <li><b>Permissions → Contents</b> ko <b>Read and write</b> karo, phir <b>Generate token</b>.</li>
-      <li>Token copy karke upar daalo. Ye sirf aapke phone mein rehta hai. Kisi ko mat dena.</li>
-    </ol></div>
-    <div class="bar"><button class="btn" id="connectBtn" type="button">Connect</button><span class="note" id="setupMsg"></span></div>
-  </section>
-
-  <!-- Step 2: edit content -->
-  <section id="editor" hidden>
-    <div class="bar" style="justify-content:space-between">
-      <div class="bar tabs">
-        <button class="btn" type="button" data-tab="titles">Dramas & Movies</button>
-        <button class="btn btn-ghost" type="button" data-tab="people">Actors</button>
-        <button class="btn btn-ghost" type="button" data-tab="news">News</button>
+  </header>
+  <nav class="adm-tabs" id="tabs"></nav>
+  <main class="adm-wrap">
+    <section id="contentView">
+      <div class="adm-cols">
+        <aside class="card">
+          <div class="side-head">
+            <input id="q" type="search" placeholder="Search posts" aria-label="Search posts"
+                   style="font:inherit;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)">
+            <select id="statusFilter" aria-label="Filter by status"
+                    style="font:inherit;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg)">
+              <option value="">All posts</option>
+              <option value="live">Published</option>
+              <option value="draft">Drafts</option>
+              <option value="sched">Scheduled</option>
+            </select>
+          </div>
+          <div class="bulkbar" id="bulkbar" hidden></div>
+          <div class="rows" id="list" role="list"></div>
+          <button class="btn" id="addBtn" type="button">+ New</button>
+          <p class="note" id="countNote"></p>
+        </aside>
+        <section class="card" id="formPane"></section>
       </div>
-      <button class="btn btn-ghost" id="logoutBtn" type="button">Disconnect</button>
-    </div>
-    <div class="adm" style="margin-top:14px">
-      <div class="box">
-        <button class="btn" id="addBtn" type="button">+ Naya jodo</button>
-        <div class="list" id="list"></div>
-      </div>
-      <div class="box" id="formBox"></div>
-    </div>
-  </section>
-</main>
-<div id="toast" hidden></div>
+    </section>
 
-<script>
-/* ---------- field definitions ---------- */
-const TYPES = {
-  titles: { file: 'titles.json', label: 'title', photo: 'poster', fields: [
-    ['title','Naam (English)'],['native','Original naam (optional)'],['type','Type','sel',['Drama','Movie']],
-    ['country','Country'],['status','Status','sel',['Airing','Completed','Upcoming']],['release','Release date','date'],
-    ['year','Year','num'],['episodes','Episodes (movie ke liye 1)','num'],['network','Channel / OTT'],
-    ['rating','Rating 0–10 (khaali = TBA)','num'],['genres','Genres (comma se alag)','list'],['watch','Kahan dekhein'],
-    ['cast','Cast: har line mein actor-slug:Role','cast'],['synopsis','Kahani (apne shabdon mein)','text'],['slug','URL naam (apne aap banta hai)']]},
-  people: { file: 'people.json', label: 'name', photo: 'photo', fields: [
-    ['name','Naam'],['native','Original naam (optional)'],['job','Kaam (Actor / Actress / Director)'],['country','Country'],
-    ['born','Janm tithi','date'],['bio','Parichay (apne shabdon mein)','text'],['slug','URL naam (apne aap banta hai)']]},
-  news: { file: 'news.json', label: 'title', photo: 'image', fields: [
-    ['title','Headline'],['date','Date','date'],['category','Category (News / Casting / Review / Lists)'],
-    ['summary','Ek line ka summary'],['related','Related drama slugs (comma se alag)','list'],
-    ['body','Poori khabar (paragraph ke beech khaali line)','text'],['slug','URL naam (apne aap banta hai)']]}
-};
-const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
-let gh = null, base = '', data = {}, sha = {}, tab = 'titles', cur = -1, dirty = false;
+    <section id="imagesView" hidden class="card"></section>
+    <section id="importView" hidden class="card"></section>
+    <section id="toolsView" hidden class="card"></section>
+  </main>
+</div>
+
+<dialog id="previewDlg">
+  <header>
+    <b>Preview — this is the exact page the site will publish</b>
+    <span style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-ghost" type="button" id="previewReload">Refresh</button>
+      <button class="btn btn-ghost" type="button" id="previewClose">Close</button>
+    </span>
+  </header>
+  <div style="padding:0"><iframe id="previewFrame" title="Page preview" sandbox="allow-same-origin"></iframe></div>
+</dialog>
+
+<dialog id="askDlg" style="width:min(420px,92vw)">
+  <header><b id="askTitle">Confirm</b></header>
+  <div class="dlg-body">
+    <p class="note" id="askText"></p>
+    <input id="askInput" style="font:inherit;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)">
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-ghost" type="button" id="askCancel">Cancel</button>
+      <button class="btn" type="button" id="askOk">OK</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" defer></script>
+<script type="module">
+import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core.js';
+
 const $ = id => document.getElementById(id);
-const slugify = s => String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-function toast(msg, ms=3500){ const t=$('toast'); t.textContent=msg; t.hidden=false; clearTimeout(toast._t); toast._t=setTimeout(()=>t.hidden=true, ms); }
-
-/* ---------- GitHub API ---------- */
-const b64enc = str => { const b = new TextEncoder().encode(str); let s=''; for (let i=0;i<b.length;i+=0x8000) s += String.fromCharCode.apply(null, b.subarray(i,i+0x8000)); return btoa(s); };
-const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g,'')), c => c.charCodeAt(0)));
-async function api(path, opts={}){
-  const r = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${path}`, { ...opts,
-    headers: { Authorization: 'Bearer ' + gh.token, Accept: 'application/vnd.github+json', ...(opts.body ? {'Content-Type':'application/json'} : {}) } });
-  if (!r.ok) { const e = new Error(r.status); e.status = r.status; throw e; }
-  return r.json();
-}
-async function readJson(name){ const j = await api(base + name); sha[name] = j.sha; return JSON.parse(b64dec(j.content)); }
-async function writeFile(path, b64content, message, fileSha){
-  const body = { message, content: b64content }; if (fileSha) body.sha = fileSha;
-  return api(path, { method: 'PUT', body: JSON.stringify(body) });
-}
-
-/* ---------- connect ---------- */
-async function connect(){
-  gh = { owner: $('gh-owner').value.trim(), repo: $('gh-repo').value.trim(), token: $('gh-token').value.trim() };
-  if (!gh.owner || !gh.repo || !gh.token) { $('setupMsg').textContent = 'Teeno box bharo.'; return; }
-  $('setupMsg').textContent = 'Jod rahe hain…';
-  try {
-    try { await api('titles.json'); base = ''; } catch (e) { if (e.status === 404) { await api('data/titles.json'); base = 'data/'; } else throw e; }
-    for (const k in TYPES) data[k] = await readJson(TYPES[k].file);
-    store.set('gh', JSON.stringify(gh));
-    $('setup').hidden = true; $('editor').hidden = false; render();
-  } catch (e) {
-    $('setupMsg').textContent = e.status === 401 ? 'Token galat hai ya expire ho gaya. Naya token banao.'
-      : e.status === 404 ? 'Repository nahi mili. Username, repository naam aur token ka repository access check karo.'
-      : 'Jud nahi paaye (' + (e.status || 'internet') + '). Dobara try karo.';
+const el = (tag, props = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
   }
-}
-$('connectBtn').onclick = connect;
-$('logoutBtn').onclick = () => { store.del('gh'); location.reload(); };
-(function init(){ try { const s = JSON.parse(store.get('gh') || 'null'); if (s) { $('gh-owner').value = s.owner; $('gh-repo').value = s.repo; $('gh-token').value = s.token; connect(); } } catch(e){} })();
-
-/* ---------- list + form ---------- */
-document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
-  if (dirty && !confirmLeave()) return;
-  tab = b.dataset.tab; cur = -1; render();
-});
-function confirmLeave(){ toast('Pehle Save dabao, warna badlav kho jaayenge. Bina save chhodna ho to dobara tap karo.'); if (confirmLeave.armed) { confirmLeave.armed = false; dirty = false; return true; } confirmLeave.armed = true; setTimeout(()=>confirmLeave.armed=false, 4000); return false; }
-
-function render(){
-  document.querySelectorAll('[data-tab]').forEach(b => b.className = 'btn' + (b.dataset.tab === tab ? '' : ' btn-ghost'));
-  const T = TYPES[tab], list = $('list'); list.innerHTML = '';
-  data[tab].forEach((it, i) => {
-    const b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = `<span></span><small></small>`; b.firstChild.textContent = it[T.label] || '(naam nahi)';
-    b.lastChild.textContent = tab === 'titles' ? (it.status || '') : tab === 'news' ? (it.date || '') : (it.job || '');
-    if (i === cur) b.setAttribute('aria-current', 'true');
-    b.onclick = () => { if (dirty && !confirmLeave()) return; cur = i; render(); };
-    list.appendChild(b);
-  });
-  renderForm();
-}
-
-function renderForm(){
-  const box = $('formBox'), T = TYPES[tab], it = data[tab][cur]; box.innerHTML = '';
-  if (!it) { box.innerHTML = '<p class="note">Left list se koi item chuno, ya "+ Naya jodo" dabao.</p>'; return; }
-  // photo
-  const ph = document.createElement('div'); ph.className = 'photo';
-  const prev = it[T.photo] ? Object.assign(document.createElement('img'), { src: imgUrl(it[T.photo]), alt: '' }) : Object.assign(document.createElement('div'), { className: 'empty-ph', textContent: 'Photo nahi' });
-  const pick = document.createElement('label'); pick.className = 'btn btn-ghost'; pick.textContent = it[T.photo] ? 'Photo badlo' : 'Photo upload karo';
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true; pick.appendChild(inp);
-  inp.onchange = () => inp.files[0] && uploadPhoto(inp.files[0]);
-  ph.append(prev, pick);
-  if (it[T.photo]) { const rm = document.createElement('button'); rm.type='button'; rm.className='btn btn-ghost'; rm.textContent='Photo hatao'; rm.onclick=()=>{ it[T.photo]=''; markDirty(); renderForm(); }; ph.appendChild(rm); }
-  box.appendChild(ph);
-  const tip = document.createElement('p'); tip.className = 'note'; tip.textContent = 'Sirf apni khinchi hui, official press kit wali ya free-license photo lagao. Dusri websites ki photo copy karna copyright ke khilaf hai.'; box.appendChild(tip);
-  // fields
-  const g = document.createElement('div'); g.className = 'fgrid';
-  for (const [k, label, kind, opts] of T.fields) {
-    const l = document.createElement('label'); l.textContent = label; if (kind === 'text' || kind === 'cast') l.className = 'wide';
-    let el;
-    if (kind === 'sel') { el = document.createElement('select'); for (const o of opts) el.add(new Option(o, o)); }
-    else if (kind === 'text' || kind === 'cast') el = document.createElement('textarea');
-    else { el = document.createElement('input'); if (kind === 'num') { el.type = 'number'; el.step = 'any'; el.inputMode = 'decimal'; } if (kind === 'date') el.type = 'date'; }
-    el.id = 'f-' + k;
-    let v = it[k];
-    if (kind === 'list') v = (v || []).join(', ');
-    if (kind === 'cast') v = (v || []).map(c => c.person + ':' + c.role).join('\n');
-    el.value = v ?? '';
-    el.oninput = el.onchange = () => setField(k, kind, el.value);
-    l.appendChild(el); g.appendChild(l);
-  }
-  box.appendChild(g);
-  if (tab === 'titles') { const n = document.createElement('p'); n.className='note'; n.textContent = 'Actors ke slug "Actors" tab mein milte hain (jaise han-seo-yun). Pehle actor jodo, phir yahan uska slug likho.'; box.appendChild(n); }
-  // actions
-  const bar = document.createElement('div'); bar.className = 'bar';
-  const save = Object.assign(document.createElement('button'), { type:'button', className:'btn', textContent:'Save (website par daalo)' }); save.onclick = saveTab;
-  const del = Object.assign(document.createElement('button'), { type:'button', className:'btn btn-danger', textContent:'Delete' });
-  del.onclick = () => { if (del.dataset.sure) { data[tab].splice(cur,1); cur=-1; markDirty(); render(); toast('Hata diya. Ab Save dabao.'); } else { del.dataset.sure=1; del.textContent='Pakka? Dobara tap karo'; } };
-  const d = Object.assign(document.createElement('span'), { className:'dirty', id:'dirtyMsg', textContent: dirty ? 'Save nahi hua' : '' });
-  bar.append(save, del, d); box.appendChild(bar);
-}
-function imgUrl(p){ return /^https?:/.test(p) ? p : p.replace(/^\//,''); }
-function markDirty(){ dirty = true; const d = $('dirtyMsg'); if (d) d.textContent = 'Save nahi hua'; }
-function setField(k, kind, v){
-  const it = data[tab][cur], T = TYPES[tab];
-  if (kind === 'num') it[k] = v === '' ? null : Number(v);
-  else if (kind === 'list') it[k] = v.split(',').map(s => s.trim()).filter(Boolean);
-  else if (kind === 'cast') it[k] = v.split('\n').map(s => s.split(':')).filter(a => a[0].trim()).map(a => ({ person: slugify(a[0]), role: (a[1] || 'Support').trim() }));
-  else it[k] = v;
-  if (k === T.label && !it._lock) { it.slug = slugify(v); const s = $('f-slug'); if (s) s.value = it.slug; }
-  if (k === 'slug') it._lock = true;
-  if (k === 'release' && v) { it.year = Number(v.slice(0,4)); const y = $('f-year'); if (y) y.value = it.year; }
-  const btn = $('list').children[cur]; if (btn && k === T.label) btn.firstChild.textContent = v || '(naam nahi)';
-  markDirty();
-}
-
-/* ---------- add ---------- */
-$('addBtn').onclick = () => {
-  if (dirty && !confirmLeave()) return;
-  const today = new Date().toISOString().slice(0,10);
-  const blank = {
-    titles: { slug:'', title:'', native:'', type:'Drama', country:'South Korea', year:Number(today.slice(0,4)), release:today, episodes:16, network:'', status:'Upcoming', genres:[], rating:null, hue:Math.floor(Math.random()*360), poster:'', synopsis:'', watch:'', cast:[] },
-    people: { slug:'', name:'', native:'', born:'', country:'South Korea', job:'Actor', bio:'', photo:'' },
-    news:   { slug:'', title:'', date:today, category:'News', related:[], summary:'', body:'', image:'' }
-  }[tab];
-  data[tab].unshift(blank); cur = 0; markDirty(); render(); $('f-' + TYPES[tab].label).focus();
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
 };
 
-/* ---------- save ---------- */
-async function saveTab(){
-  const T = TYPES[tab], list = data[tab];
-  for (const it of list) {
-    if (!it[T.label]) { toast('Har item ka naam/headline bharna zaroori hai.'); return; }
-    if (!it.slug) it.slug = slugify(it[T.label]);
+const TABS = [
+  { id: 'titles', label: 'Dramas & Movies' },
+  { id: 'people', label: 'Actors' },
+  { id: 'news', label: 'News' },
+  { id: 'images', label: 'Images' },
+  { id: 'import', label: 'Import' },
+  { id: 'tools', label: 'Settings & backup' },
+];
+
+const S = {
+  head: '', branch: 'main', site: {}, data: { titles: [], people: [], news: [] }, loaded: {},
+  tab: 'titles', sel: -1, dirty: false, checked: new Set(),
+  pending: {}, removed: new Set(), q: '', status: '', busy: false, previewItem: null,
+};
+
+/* ---------------- plumbing ---------------- */
+let toastTimer;
+function toast(msg, ms = 3600) {
+  const t = $('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms);
+}
+function setState(text) {
+  const s = $('saveState');
+  s.textContent = text || (S.busy ? 'Saving…' : S.dirty ? 'Unsaved changes' : S.head ? 'Saved · ' + S.head.slice(0, 7) : '');
+  s.className = 'adm-state' + (S.dirty && !S.busy ? ' dirty' : '');
+  $('saveBtn').disabled = S.busy;
+}
+function markDirty() { S.dirty = true; setState(); }
+
+async function api(path, body) {
+  const r = await fetch('/api/' + path, body === undefined ? {} : {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  if (r.status === 401 && path !== 'login') {
+    showLogin('Your session expired. Log in again — your edits are still here.');
+    throw new Error('Please log in again');
   }
-  const slugs = list.map(i => i.slug); const dup = slugs.find((s, i) => slugs.indexOf(s) !== i);
-  if (dup) { toast('Do items ka URL naam same hai: ' + dup + '. Ek ka slug badlo.'); return; }
-  const clean = list.map(({ _lock, ...r }) => r);
-  toast('Save ho raha hai…', 20000);
+  const type = r.headers.get('content-type') || '';
+  if (!r.ok) {
+    let msg = 'Error ' + r.status, extra = {};
+    try { const b = await r.json(); msg = b.error || msg; extra = b; } catch { /* keep */ }
+    const err = new Error(msg);
+    err.status = r.status; err.code = extra.code; err.file = extra.file; err.count = extra.count;
+    throw err;
+  }
+  return type.includes('json') ? r.json() : r.text();
+}
+
+function showLogin(msg = '') {
+  $('loginView').hidden = false;
+  $('appView').hidden = true;
+  $('loginMsg').textContent = msg;
+  setTimeout(() => $('pw').focus(), 50);
+}
+function showApp() {
+  $('loginView').hidden = true;
+  $('appView').hidden = false;
+  setState();
+}
+
+/* ---------------- load ---------------- */
+async function load() {
+  const d = await api('data');
+  S.head = d.head; S.branch = d.branch || 'main';
+  S.site = d['site.json'] || {};
+  S.loaded = {};
+  for (const type of Object.keys(TYPES)) {
+    const file = TYPES[type].file;
+    S.loaded[type] = Array.isArray(d[file]);
+    if (!S.loaded[type]) { S.data[type] = []; continue; }
+    const drafts = (Array.isArray(d['drafts.json']?.[type]) ? d['drafts.json'][type] : []).map(x => ({ ...x, _draft: true, _lock: true }));
+    const live = d[file].map(x => ({ ...x, _lock: true }));
+    S.data[type] = [...drafts, ...live];
+  }
+  S.dirty = false;
+  S.checked.clear();
+  renderAll();
+}
+
+/* ---------------- shell ---------------- */
+function renderTabs() {
+  const tabs = $('tabs'); tabs.replaceChildren();
+  for (const t of TABS) {
+    const count = TYPES[t.id] ? S.data[t.id].filter(x => x._draft).length : 0;
+    tabs.append(el('button', {
+      class: 'btn' + (S.tab === t.id ? '' : ' btn-ghost'), type: 'button',
+      onclick: () => switchTab(t.id),
+    }, t.label, count ? el('span', { class: 'badge draft', style: 'margin-left:6px' }, count + (count === 1 ? ' draft' : ' drafts')) : null));
+  }
+}
+function switchTab(id) {
+  S.tab = id; S.sel = -1; S.checked.clear();
+  renderAll();
+}
+function renderAll() {
+  renderTabs();
+  const isContent = !!TYPES[S.tab];
+  $('contentView').hidden = !isContent;
+  $('imagesView').hidden = S.tab !== 'images';
+  $('importView').hidden = S.tab !== 'import';
+  $('toolsView').hidden = S.tab !== 'tools';
+  setState();
+  if (isContent) { renderList(); renderForm(); }
+  else if (S.tab === 'images') renderImages();
+  else if (S.tab === 'import') renderImport();
+  else if (S.tab === 'tools') renderTools();
+}
+
+/* ---------------- list ---------------- */
+function statusOf(it) {
+  if (it._draft) return it.publishAt ? { key: 'sched', label: 'Scheduled' } : { key: 'draft', label: 'Draft' };
+  return { key: 'live', label: 'Published' };
+}
+function visibleItems() {
+  const q = S.q.trim().toLowerCase();
+  return S.data[S.tab].filter(it => {
+    const st = statusOf(it);
+    if (S.status && st.key !== S.status && !(S.status === 'draft' && st.key === 'sched')) return false;
+    if (!q) return true;
+    const hay = [it.title, it.name, it.native, it.slug, it.category, it.country].filter(Boolean).join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+}
+function renderList() {
+  const box = $('list'), items = visibleItems(), type = S.tab;
+  box.replaceChildren();
+  items.forEach(it => {
+    const idx = S.data[type].indexOf(it);
+    const st = statusOf(it);
+    const meta = [];
+    meta.push(el('span', { class: 'badge ' + st.key }, st.label));
+    if (st.key === 'sched') meta.push(el('span', { text: new Date(it.publishAt).toLocaleString() }));
+    else if (type === 'titles') meta.push(el('span', { text: [it.status, it.year].filter(Boolean).join(' · ') }));
+    else if (type === 'news') meta.push(el('span', { text: it.date || '' }));
+    else meta.push(el('span', { text: it.job || '' }));
+    const cb = el('input', { type: 'checkbox', 'aria-label': 'Select post', onclick: e => e.stopPropagation(), onchange: e => { if (e.target.checked) S.checked.add(it); else S.checked.delete(it); renderBulk(); } });
+    cb.checked = S.checked.has(it);
+    box.append(el('div', {
+      class: 'rowline', role: 'listitem', 'aria-current': String(idx === S.sel),
+      onclick: () => { S.sel = idx; renderList(); renderForm(); },
+    }, cb, el('div', { class: 'r-main' },
+      el('span', { class: 'r-title', text: (it[type === 'people' ? 'name' : 'title'] || 'Untitled') }),
+      el('span', { class: 'r-meta' }, ...meta))));
+  });
+  if (!items.length) box.append(el('p', { class: 'note', text: 'No posts here yet.' }));
+  $('countNote').textContent = `${items.length} of ${S.data[type].length} shown · ${S.data[type].filter(x => x._draft).length} draft(s)`;
+  renderBulk();
+}
+
+function renderBulk() {
+  const bar = $('bulkbar'), n = S.checked.size;
+  bar.hidden = n === 0;
+  if (!n) return;
+  const picked = [...S.checked];
+  bar.replaceChildren(
+    el('strong', { text: n + ' selected' }),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { picked.forEach(it => { delete it._draft; delete it.publishAt; }); markDirty(); renderAll(); } }, 'Publish'),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { picked.forEach(it => { it._draft = true; }); markDirty(); renderAll(); } }, 'Move to draft'),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
+      const when = await ask('Schedule publishing', 'Pick the date and time these posts go live.', 'datetime-local');
+      if (!when) return;
+      picked.forEach(it => { it._draft = true; it.publishAt = new Date(when).toISOString(); });
+      markDirty(); renderAll(); toast(picked.length + ' post(s) scheduled.');
+    } }, 'Schedule'),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
+      const field = await ask('Set one field', 'Field: title, category, country, status, network, watch, director, job…', 'text');
+      if (!field) return;
+      const value = await ask('New value', 'Type the new value for ' + field + '.', 'text');
+      if (value === null) return;
+      let done = 0;
+      for (const it of picked) {
+        if (field === 'genres' || field === 'related') it[field] = value.split(',').map(x => x.trim()).filter(Boolean);
+        else if (field === 'status') { if (!['Airing', 'Completed', 'Upcoming'].includes(value)) { toast('Status must be Airing, Completed or Upcoming'); return; } it.status = value; }
+        else if (['rating', 'episodes', 'year'].includes(field)) { const num = Number(value); if (isNaN(num)) { toast('That field needs a number'); return; } it[field] = num; }
+        else it[field] = value;
+        done++;
+      }
+      markDirty(); renderAll(); toast(done + ' post(s) updated. Save to apply.');
+    } }, 'Set field'),
+    el('button', { class: 'btn btn-danger', type: 'button', onclick: async () => {
+      const sure = await ask('Delete posts', `Delete ${picked.length} post(s)? They are removed on the next save.`);
+      if (sure === null) return;
+      S.data[S.tab] = S.data[S.tab].filter(it => !S.checked.has(it));
+      S.checked.clear(); S.sel = -1; markDirty(); renderAll();
+    } }, 'Delete'),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { S.checked.clear(); renderAll(); } }, 'Clear'),
+  );
+}
+
+/* ---------------- form ---------------- */
+function nextFreeSlug(base, type, self) {
+  let slug = base || 'post', i = 2;
+  const taken = new Set(S.data[type].filter(x => x !== self).map(x => x.slug));
+  while (taken.has(slug)) slug = base + '-' + i++;
+  return slug;
+}
+function renderForm() {
+  const pane = $('formPane'), type = S.tab, it = S.data[type][S.sel];
+  pane.replaceChildren();
+  if (!it) {
+    pane.append(el('h2', { style: 'margin:0;font-size:18px', text: 'Nothing selected' }),
+      el('p', { class: 'note', text: 'Pick a post on the left, or press "+ New" to write one.' }));
+    return;
+  }
+  const st = statusOf(it);
+  pane.append(el('div', { class: 'form-head' },
+    el('div', {}, el('h2', { text: it[type === 'people' ? 'name' : 'title'] || 'Untitled' }),
+      el('div', { class: 'badges' },
+        el('span', { class: 'badge ' + st.key, text: st.label }),
+        st.key === 'sched' ? el('span', { class: 'badge', text: 'goes live ' + new Date(it.publishAt).toLocaleString() }) : null)),
+    el('div', { class: 'actions' },
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => preview(it) }, 'Preview'),
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => duplicate(it) }, 'Duplicate'),
+      el('button', { class: 'btn btn-danger', type: 'button', onclick: () => removeItem(it) }, 'Delete'))));
+
+  pane.append(photoBlock(it, type));
+  pane.append(fieldsBlock(it, type));
+  pane.append(publishBlock(it, type));
+  pane.append(el('div', { class: 'schedbox' },
+    el('button', { class: 'btn', type: 'button', onclick: save }, 'Save changes'),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { if (S.dirty && !confirm('Discard your unsaved changes?')) return; load(); } }, 'Discard & reload'),
+    el('span', { class: 'note', text: 'Saving writes one commit to GitHub; the site updates in 1–2 minutes.' })));
+}
+
+function photoBlock(it, type) {
+  const key = TYPES[type].photo;
+  const box = el('div', { class: 'photo-block' });
+  const pic = it[key] ? el('img', { src: imgUrl(it[key]), alt: '' }) : el('div', { class: 'empty', text: 'No image yet' });
+  const pick = (label, multiple, fn) => el('label', { class: 'btn btn-ghost' }, label,
+    el('input', { type: 'file', accept: 'image/*', multiple: multiple || false, hidden: true, onchange: e => { fn([...e.target.files]); e.target.value = ''; } }));
+  const row = el('div', { class: 'shot' }, pic,
+    el('div', { style: 'display:flex;flex-direction:column;gap:8px;align-items:flex-start' },
+      pick(it[key] ? 'Change image' : 'Upload image', false, files => setMainImage(it, type, files[0])),
+      it[key] ? el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it[key] = ''; markDirty(); renderForm(); renderList(); } }, 'Remove image') : null,
+      el('span', { class: 'note', text: type === 'titles' ? 'Poster, 2:3 looks best.' : type === 'news' ? 'Wide image looks best.' : 'Square photo looks best.' })));
+  box.append(row);
+
+  if (type === 'titles') {
+    const thumb = it.thumb ? el('img', { src: imgUrl(it.thumb), alt: '', style: 'width:64px;height:86px' }) : null;
+    box.append(el('div', { style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap' },
+      el('span', { class: 'note', text: 'Home-page thumbnail (optional):' }),
+      thumb,
+      pick(it.thumb ? 'Change thumbnail' : '+ Thumbnail', false, files => setImage(it, type, 'thumb', files[0])),
+      it.thumb ? el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it.thumb = ''; markDirty(); renderForm(); } }, 'Remove') : null));
+  }
+
+  const gal = el('div', { class: 'gal' });
+  (it.gallery || []).forEach((p, i) => gal.append(el('figure', {},
+    el('img', { src: imgUrl(p), alt: '' }),
+    el('button', { class: 'btn btn-danger', type: 'button', title: 'Remove from gallery', onclick: () => { it.gallery.splice(i, 1); markDirty(); renderForm(); } }, '×'))));
+  box.append(el('div', { style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap' },
+    el('span', { class: 'note', text: 'Gallery:' }),
+    pick('+ Add photos', true, files => addGallery(it, type, files))));
+  if (gal.childNodes.length) box.append(gal);
+  return box;
+}
+
+function fieldsBlock(it, type) {
+  const g = el('div', { class: 'fgrid' });
+  for (const f of fieldsFor(type)) {
+    let input;
+    if (f.kind === 'textarea') input = el('textarea', { rows: 6 });
+    else if (f.kind === 'sel') {
+      input = el('select', {});
+      for (const o of f.options) input.append(el('option', { value: o, text: o }));
+    } else if (f.kind === 'date') input = el('input', { type: 'date' });
+    else if (f.kind === 'num') input = el('input', { type: 'number', step: 'any', inputmode: 'decimal' });
+    else input = el('input', { type: 'text' });
+    input.value = f.kind === 'list' ? (it[f.key] || []).join(', ')
+      : f.kind === 'cast' ? (it[f.key] || []).map(c => c.person + ': ' + c.role).join('\n')
+        : (it[f.key] ?? '');
+    input.oninput = () => setField(it, type, f, input);
+    const label = el('label', { class: f.wide || f.kind === 'textarea' ? 'wide' : '' }, f.label, input);
+    if (f.key === 'cast') label.append(el('span', { class: 'hint', text: 'Actor slugs are in the Actors tab, e.g. han-seo-yun: Lead' }));
+    if (f.key === 'slug') label.append(el('span', { class: 'hint', text: 'Used in the page URL. Changing it changes the link.' }));
+    g.append(label);
+  }
+  const wrap = el('div', { style: 'display:flex;flex-direction:column;gap:10px' }, g);
+  if (type === 'titles') wrap.append(el('p', { class: 'note', text: 'Cast: add the actor in the Actors tab first, then write their slug here.' }));
+  return wrap;
+}
+
+function publishBlock(it, type) {
+  const box = el('div', { class: 'schedbox' });
+  const seg = el('div', { class: 'seg' },
+    el('button', { type: 'button', 'aria-pressed': String(!it._draft), onclick: () => { delete it._draft; delete it.publishAt; markDirty(); renderAll(); } }, 'Published'),
+    el('button', { type: 'button', 'aria-pressed': String(!!it._draft), onclick: () => { it._draft = true; markDirty(); renderAll(); } }, 'Draft'));
+  box.append(el('span', { text: 'State:' }), seg);
+  if (it._draft) {
+    const input = el('input', { type: 'datetime-local' });
+    input.value = it.publishAt ? toLocalInput(it.publishAt) : '';
+    input.onchange = () => {
+      if (!input.value) { delete it.publishAt; }
+      else { const d = new Date(input.value); it.publishAt = d.toISOString(); }
+      markDirty(); renderForm();
+    };
+    box.append(el('span', { text: 'Publish at (optional):' }), input,
+      it.publishAt ? el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { delete it.publishAt; markDirty(); renderForm(); } }, 'Clear time') : null);
+    box.append(el('span', { class: 'note', text: it.publishAt ? 'Goes live automatically within 15 minutes of that time.' : 'A draft with a time is published by the Worker cron.' }));
+  } else {
+    box.append(el('span', { class: 'note', text: 'Live on the site after you save.' }));
+  }
+  return box;
+}
+
+function toLocalInput(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function setField(it, type, f, input) {
+  const v = input.value;
+  if (f.kind === 'num') it[f.key] = v === '' ? null : Number(v);
+  else if (f.kind === 'list') it[f.key] = v.split(',').map(s => s.trim()).filter(Boolean);
+  else if (f.kind === 'cast') it[f.key] = v.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const [person, ...role] = s.split(':'); return { person: slugify(person), role: (role.join(':') || 'Support').trim() }; }).filter(c => c.person);
+  else it[f.key] = v;
+  if (f.key === TYPES[type].label && !it._lock) {
+    it.slug = slugify(v);
+    const slugInput = [...document.querySelectorAll('.fgrid label')].find(l => l.textContent.startsWith('URL name'))?.querySelector('input');
+    if (slugInput) slugInput.value = it.slug;
+  }
+  if (f.key === 'release' && v) { it.year = +v.slice(0, 4); }
+  markDirty();
+  if (f.key === TYPES[type].label) {
+    const head = document.querySelector('.form-head h2');
+    if (head) head.textContent = v || 'Untitled';
+  }
+  const row = [...document.querySelectorAll('.rowline')][visibleItems().indexOf(it)];
+  if (row) row.querySelector('.r-title').textContent = it[type === 'people' ? 'name' : 'title'] || 'Untitled';
+}
+
+/* ---------------- images ---------------- */
+const imgUrl = p => (p && S.pending[p]) ? 'data:image/jpeg;base64,' + S.pending[p] : (p ? String(p).replace(/^\//, '') : '');
+
+async function decodeImage(file) {
+  try { return await createImageBitmap(file); } catch { /* fall back to an <img> decode */ }
+  const url = URL.createObjectURL(file);
   try {
-    const res = await writeFile(base + T.file, b64enc(JSON.stringify(clean, null, 2) + '\n'), 'Update ' + T.file + ' from admin', sha[T.file]);
-    sha[T.file] = res.content.sha; dirty = false; render();
-    toast('Save ho gaya ✓ 1–2 minute mein website par dikhega.');
+    return await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('this format cannot be read here — try a JPG'));
+      img.src = url;
+    });
+  } finally { setTimeout(() => URL.revokeObjectURL(url), 5000); }
+}
+async function shrink(file, maxEdge) {
+  if (!file.type.startsWith('image/')) throw new Error('not an image');
+  if (file.size > 25e6) throw new Error('larger than 25 MB');
+  const src = await decodeImage(file);
+  const w = src.width || src.naturalWidth, h = src.height || src.naturalHeight;
+  if (!w || !h) throw new Error('this image has no size');
+  const k = Math.min(1, maxEdge / Math.max(w, h));
+  const c = document.createElement('canvas');
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85).split(',')[1];
+}
+async function addImageFile(file, type, slug, maxEdge = 1400) {
+  if (Object.keys(S.pending).length >= 30) throw new Error('30 photos per save — save, then add more');
+  const pendingBytes = Object.values(S.pending).reduce((n, v) => n + v.length, 0);
+  if (pendingBytes > 18e6) throw new Error('too many photos waiting to upload — press Save first');
+  const b64 = await shrink(file, maxEdge);
+  const base = slugify(slug) || 'new';
+  const path = `images/${type}-${base}-${Date.now().toString(36)}${Object.keys(S.pending).length}`.slice(0, 100) + '.jpg';
+  S.pending[path] = b64;
+  return path;
+}
+async function setMainImage(it, type, file) {
+  if (!file) return;
+  try {
+    const path = await addImageFile(file, type, it.slug || it[TYPES[type].label], type === 'news' ? 1600 : 900);
+    it[TYPES[type].photo] = path; markDirty(); renderForm(); renderList();
+    toast('Photo ready — press Save to upload it.');
+  } catch (e) { toast('Photo not added: ' + e.message, 6000); }
+}
+async function setImage(it, type, key, file) {
+  if (!file) return;
+  try {
+    const path = await addImageFile(file, type, it.slug || it[TYPES[type].label], 900);
+    it[key] = path; markDirty(); renderForm(); renderList();
+  } catch (e) { toast('Photo not added: ' + e.message, 6000); }
+}
+async function addGallery(it, type, files) {
+  let n = 0;
+  for (const f of files) {
+    try {
+      const path = await addImageFile(f, type, (it.slug || 'new') + '-g', 1200);
+      (it.gallery ||= []).push(path); n++;
+    } catch (e) { toast(f.name + ': ' + e.message, 6000); }
+  }
+  if (n) { markDirty(); renderForm(); toast(n + ' photo(s) ready — press Save to upload.'); }
+}
+
+function usage() {
+  const map = new Map();
+  for (const type of Object.keys(TYPES)) {
+    for (const it of S.data[type]) {
+      const add = p => { if (!p) return; if (!map.has(p)) map.set(p, []); map.get(p).push(it[TYPES[type].label] || it.slug); };
+      add(it[TYPES[type].photo]); add(it.thumb); (it.gallery || []).forEach(add);
+    }
+  }
+  return map;
+}
+async function renderImages() {
+  const view = $('imagesView');
+  view.replaceChildren(
+    el('div', { style: 'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center' },
+      el('div', {}, el('h2', { style: 'margin:0;font-size:18px', text: 'Image manager' }),
+        el('p', { class: 'note', text: 'Every photo in images/. Unused photos can be deleted to keep the repo small.' })),
+      el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
+        el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => renderImages() }, 'Refresh'),
+        el('label', { class: 'btn' }, 'Upload photos',
+          el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: async e => {
+            const picked = [...e.target.files]; e.target.value = '';
+            for (const f of picked) {
+              try { await addImageFile(f, 'upload', 'image', 1600); } catch (err) { toast(f.name + ': ' + err.message, 6000); }
+            }
+            markDirty(); renderImages();
+            if (picked.length) toast(picked.length + ' photo(s) ready — press Save to upload them.');
+          } })))),
+    el('p', { class: 'note', text: Object.keys(S.pending).length ? Object.keys(S.pending).length + ' new photo(s) wait for Save.' : '' }));
+
+  let files = [];
+  try { files = await api('images'); }
+  catch (e) { view.append(el('p', { class: 'note', text: 'Could not list images: ' + e.message })); return; }
+
+  const inUse = usage();
+  const all = [...new Set([...files.map(f => f.path), ...Object.keys(S.pending)])].filter(p => !S.removed.has(p)).sort();
+  const grid = el('div', { class: 'imggrid' });
+  for (const path of all) {
+    const used = inUse.get(path) || [];
+    const pend = !!S.pending[path];
+    const fig = el('figure', {});
+    fig.append(el('img', { src: imgUrl(path), alt: '', loading: 'lazy' }));
+    const cap = el('figcaption', {});
+    cap.append(el('span', { text: path.replace('images/', '') }));
+    cap.append(el('span', { class: 'badge ' + (used.length ? 'live' : 'unused'), text: pend ? 'new' : used.length ? 'used in ' + used.length : 'unused' }));
+    if (used.length) cap.append(el('span', { text: used.slice(0, 3).join(', ') }));
+    const bar = el('div', { class: 'ib' });
+    if (!pend) bar.append(replaceButton(path));
+    if (!pend && !used.length) bar.append(deleteButton(path));
+    if (!pend && used.length) bar.append(el('span', { class: 'note', text: 'in use' }));
+    cap.append(bar);
+    fig.append(cap);
+    grid.append(fig);
+  }
+  if (!all.length) view.append(el('p', { class: 'note', text: 'No images yet.' }));
+  view.append(grid);
+}
+
+function replaceButton(path) {
+  return el('label', { class: 'btn btn-ghost', style: 'padding:4px 8px;font-size:12px' }, 'Replace',
+    el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => {
+      const f = e.target.files[0]; e.target.value = '';
+      if (!f) return;
+      try {
+        const type = path.split('/')[1].split('-')[0] || 'image';
+        const replacement = await addImageFile(f, type, path.replace(/^images\//, '').replace(/-[a-z0-9]+\.jpg$/, ''), 1600);
+        for (const t of Object.keys(TYPES)) {
+          for (const it of S.data[t]) {
+            for (const key of [TYPES[t].photo, 'thumb']) if (it[key] === path) it[key] = replacement;
+            if (Array.isArray(it.gallery)) it.gallery = it.gallery.map(g => (g === path ? replacement : g));
+          }
+        }
+        S.removed.add(path); markDirty(); renderImages();
+        toast('Replaced everywhere. Save to apply.');
+      } catch (err) { toast('Not replaced: ' + err.message, 6000); }
+    } }));
+}
+
+function deleteButton(path) {
+  return el('button', { class: 'btn btn-danger', style: 'padding:4px 8px;font-size:12px', type: 'button', onclick: async () => {
+    if (await ask('Delete photo', 'Delete ' + path + '? It is not used by any post.') === null) return;
+    S.removed.add(path); delete S.pending[path]; markDirty(); renderImages();
+  } }, 'Delete');
+}
+
+/* ---------------- import ---------------- */
+let importedRows = null, importedName = '';
+function renderImport() {
+  const view = $('importView');
+  view.replaceChildren(
+    el('h2', { style: 'margin:0;font-size:18px', text: 'Bulk import' }),
+    el('p', { class: 'note', text: 'Add many posts at once from a CSV, Excel (.xlsx) or JSON file. Rows are checked first and arrive as drafts, so nothing goes live until you publish it.' }),
+    el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap;align-items:center' },
+      el('label', { class: 'btn' }, 'Choose file',
+        el('input', { type: 'file', accept: '.csv,.xlsx,.xls,.json,text/csv,application/json', hidden: true, onchange: e => { readImport(e.target.files[0]); e.target.value = ''; } })),
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => download('titles-template.csv', csvTemplate('titles'), 'text/csv') }, 'CSV template'),
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => download('news-sample.json', JSON.stringify([{ title: 'Example headline', date: '2027-01-15', category: 'News', summary: 'One line', related: ['example-drama'], body: 'First paragraph.\n\nSecond paragraph.' }], null, 2), 'application/json') }, 'JSON sample')),
+    el('p', { class: 'note', id: 'importFile' }),
+    el('div', { id: 'importBody' }));
+}
+
+async function readImport(file) {
+  if (!file) return;
+  importedRows = null; importedName = file.name;
+  $('importFile').textContent = 'Reading ' + file.name + '…';
+  $('importBody').replaceChildren();
+  try {
+    let rows;
+    if (/\.json$/i.test(file.name)) {
+      const parsed = JSON.parse(await file.text());
+      if (parsed && parsed.files) throw new Error('That is a full backup file. Restore it from Settings & backup, not from Import.');
+      rows = Array.isArray(parsed) ? parsed : parsed.items || parsed.posts;
+      if (!Array.isArray(rows)) throw new Error('The JSON should be a list of posts.');
+    } else {
+      if (typeof XLSX === 'undefined') throw new Error('Excel import needs the spreadsheet library, which did not load. Check your internet connection and reload.');
+      const wb = /\.csv$/i.test(file.name) ? XLSX.read(await file.text(), { type: 'string' }) : XLSX.read(await file.arrayBuffer(), { cellDates: true });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      rows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: true });
+    }
+    if (!Array.isArray(rows) || !rows.length) throw new Error('No rows found in this file.');
+    importedRows = rows;
+    showMapping();
   } catch (e) {
-    toast(e.status === 409 ? 'File kahin aur badli gayi thi. Page refresh karke dobara try karo.' : e.status === 401 ? 'Token expire ho gaya. Disconnect karke naya token daalo.' : 'Save nahi hua (' + (e.status || 'internet') + '). Dobara try karo.', 6000);
+    $('importFile').textContent = '';
+    $('importBody').replaceChildren(el('p', { class: 'errlist', text: 'Could not read the file: ' + e.message }));
   }
 }
 
-/* ---------- photo upload (resized on the phone before upload) ---------- */
-async function uploadPhoto(file){
-  const T = TYPES[tab], it = data[tab][cur];
-  if (!it[T.label]) { toast('Pehle naam likho, phir photo lagao.'); return; }
-  toast('Photo upload ho rahi hai…', 30000);
-  try {
-    const bmp = await createImageBitmap(file);
-    const max = tab === 'news' ? 1200 : 800, k = Math.min(1, max / Math.max(bmp.width, bmp.height));
-    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    const b64 = c.toDataURL('image/jpeg', 0.85).split(',')[1];
-    const path = `images/${tab}-${it.slug || slugify(it[T.label])}-${Date.now().toString(36)}.jpg`;
-    await writeFile(path, b64, 'Upload ' + path);
-    it[T.photo] = path; markDirty(); renderForm();
-    toast('Photo upload ho gayi ✓ Ab Save dabao.');
-  } catch (e) { toast('Photo upload nahi hui (' + (e.status || 'error') + '). Chhoti JPG/PNG photo try karo.', 6000); }
+function showMapping() {
+  const type = TYPES[S.tab] ? S.tab : 'titles';
+  const cols = [...new Set(importedRows.flatMap(r => Object.keys(r || {})))];
+  const selects = new Map();
+  const rows = cols.map(c => {
+    const sel = el('select', {});
+    sel.append(el('option', { value: '', text: '— skip —' }));
+    for (const f of fieldsFor(type)) sel.append(el('option', { value: f.key, text: f.label }));
+    const guess = mapGuess(c, type);
+    sel.value = guess || '';
+    selects.set(c, { sel, header: c });
+    return el('label', {}, el('span', { text: c }), sel);
+  });
+  $('importBody').replaceChildren(
+    el('p', { class: 'note', text: `${importedRows.length} row(s) found in ${importedName}. Matching columns to fields:` }),
+    el('div', { class: 'pick' }, ...rows),
+    el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
+      el('button', { class: 'btn', type: 'button', onclick: () => runImport(type, selects, false) }, 'Check and add as drafts'),
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => runImport(type, selects, true) }, 'Check and publish now')),
+    el('div', { id: 'importReport' }));
 }
+
+function mapGuess(header, type) {
+  const norm = s => String(s).toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const k = norm(header);
+  const f = fieldsFor(type).find(x => norm(x.key) === k || norm(x.label) === k);
+  if (f) return f.key;
+  const alias = { title: ['name', 'headline'], name: ['title', 'actor'], body: ['story', 'content'], summary: ['excerpt'], release: ['release date', 'date'], date: ['published'], genres: ['genre'], related: ['titles'], cast: ['actors', 'starring'], rating: ['score'], slug: ['url'], job: ['role'], bio: ['biography'] };
+  for (const [key, list] of Object.entries(alias)) if (list.includes(k)) return key;
+  return '';
+}
+
+function runImport(type, selects, publishNow) {
+  const mapped = importedRows.map(row => {
+    const out = {};
+    for (const [, { sel, header }] of selects) if (sel.value) out[sel.value] = row[header];
+    return out;
+  });
+  const existing = S.data[type].map(x => x.slug);
+  const { items, errors, skipped } = normaliseRows(type, mapped, existing);
+  const report = $('importReport');
+  report.replaceChildren(
+    el('p', { class: errors.length ? 'note' : 'ok', text: `${items.length} ready · ${errors.length} with problems · ${skipped} skipped` }),
+    errors.length ? el('ul', { class: 'errlist' }, ...errors.slice(0, 12).map(e => el('li', { text: e }))) : null);
+  if (!items.length) return;
+  if (publishNow) items.forEach(it => { delete it._draft; });
+  S.data[type].unshift(...items);
+  S.sel = 0; markDirty(); toast(items.length + ' post(s) added. Review them, then press Save.');
+  switchTab(type);
+}
+
+function download(name, text, mime) {
+  const a = el('a', { href: URL.createObjectURL(new Blob([text], { type: mime })), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------------- settings & backup ---------------- */
+function renderTools() {
+  const view = $('toolsView'), s = S.site;
+  const input = (key, kind, opts) => {
+    let i;
+    if (kind === 'bool') i = el('input', { type: 'checkbox' });
+    else if (kind === 'sel') { i = el('select', {}); for (const o of opts) i.append(el('option', { value: o, text: o || '(none)' })); }
+    else i = el('input', { type: 'text' });
+    if (kind === 'bool') i.checked = !!s[key]; else i.value = s[key] ?? '';
+    i.onchange = i.oninput = () => { s[key] = kind === 'bool' ? i.checked : i.value; markDirty(); };
+    return i;
+  };
+  const row = (label, i, wide) => el('label', { class: wide ? 'wide' : '' }, label, i);
+  view.replaceChildren(
+    el('h2', { style: 'margin:0;font-size:18px', text: 'Site settings' }),
+    el('div', { class: 'fgrid' },
+      row('Site name', input('name', 'text')),
+      row('Site URL', input('url', 'text')),
+      row('Tagline', input('tagline', 'text'), true),
+      row('Contact email', input('contactEmail', 'text')),
+      row('AdSense client (ca-pub-…)', input('adsenseClient', 'text')),
+      row('Featured title on the home page', input('featured', 'sel', ['', ...S.data.titles.map(t => t.slug)])),
+      el('label', { class: 'wide', style: 'flex-direction:row;align-items:center;gap:8px' }, input('showAdPlaceholders', 'bool'), 'Show ad placeholders while AdSense is not approved')),
+    el('p', { class: 'note', text: 'These settings are saved with the next Save, together with your posts.' }),
+
+    el('h2', { style: 'margin:16px 0 0;font-size:18px', text: 'Backup and restore' }),
+    el('p', { class: 'note', text: 'Every save copies the current JSON content into backups/ in the repo before writing. Download a full backup any time:' }),
+    el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
+      el('a', { class: 'btn', href: '/api/export', download: 'dramanest-backup.json' }, 'Download full backup (JSON)'),
+      el('button', { class: 'btn btn-ghost', type: 'button', onclick: loadBackups }, 'Show automatic backups')),
+    el('div', { id: 'backupList' }),
+
+    el('h2', { style: 'margin:16px 0 0;font-size:18px', text: 'How this is wired' }),
+    el('ul', { class: 'help' },
+      el('li', { text: 'Branch: ' + S.branch + ' · this session reads and writes that branch only.' }),
+      el('li', { text: 'The GitHub token and the admin password live in Worker secrets, never in this page.' }),
+      el('li', { text: 'The public site is built from titles.json, people.json and news.json only. drafts.json is never published.' }),
+      el('li', { text: 'Scheduled drafts are published by the Worker cron every 15 minutes.' })));
+  loadBackups().catch(() => {});
+}
+
+async function loadBackups() {
+  const box = $('backupList');
+  box.replaceChildren(el('p', { class: 'note', text: 'Loading backups…' }));
+  try {
+    const list = await api('backups');
+    if (!list.length) return box.replaceChildren(el('p', { class: 'note', text: 'No automatic backups yet — one is written on every save.' }));
+    box.replaceChildren(el('table', { class: 'table' },
+      el('thead', {}, el('tr', {}, el('th', { text: 'Backup' }), el('th', { text: 'Size' }), el('th', { text: '' }))),
+      el('tbody', {}, ...list.slice(0, 15).map(b => el('tr', {},
+        el('td', { text: b.name }),
+        el('td', { text: (b.size / 1024).toFixed(0) + ' KB' }),
+        el('td', {}, el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => restore(b) }, 'Restore')))))));
+  } catch (e) {
+    box.replaceChildren(el('p', { class: 'note', text: 'Could not load backups: ' + e.message }));
+  }
+}
+async function restore(b) {
+  if (await ask('Restore backup', `Replace all posts with the content of ${b.name}? The current content is backed up first.`) === null) return;
+  try {
+    const body = { path: b.path };
+    for (let attempt = 0; ; attempt++) {
+      try { await api('restore', body); break; }
+      catch (e) {
+        if (e.code !== 'EMPTY_COLLECTION' || attempt > 3) throw e;
+        const ok = await askDelete('Restore an empty collection?', e.message + ' That removes every post of that kind from the live site.');
+        if (!ok) throw new Error('Nothing was restored.');
+        body.confirmEmpty = [...(body.confirmEmpty || []), e.file];
+        body.confirmText = 'DELETE';
+      }
+    }
+    toast('Restored. Reloading…');
+    await load();
+  } catch (e) { toast('Restore failed: ' + e.message, 8000); }
+}
+
+/* ---------------- preview ---------------- */
+async function preview(it) {
+  const dlg = $('previewDlg');
+  S.previewItem = it;
+  try {
+    const payload = { ...internal(it), slug: it.slug || 'preview' };
+    for (const key of [TYPES[S.tab].photo, 'thumb', 'image', 'poster', 'photo']) {
+      if (payload[key] && S.pending[payload[key]]) payload[key] = 'data:image/jpeg;base64,' + S.pending[payload[key]];
+    }
+    if (Array.isArray(payload.gallery)) payload.gallery = payload.gallery.map(g => S.pending[g] ? 'data:image/jpeg;base64,' + S.pending[g] : g);
+    const html = await api('preview', { type: S.tab, item: payload });
+    const base = new URL('/', location.href).href;
+    $('previewFrame').srcdoc = html.replace('<head>', `<head><base href="${base}">`);
+    dlg.showModal();
+  } catch (e) { toast('Preview failed: ' + e.message, 7000); }
+}
+$('previewClose').onclick = () => $('previewDlg').close();
+$('previewReload').onclick = () => S.previewItem && preview(S.previewItem);
+
+/* ---------------- item actions ---------------- */
+function duplicate(it) {
+  const copy = JSON.parse(JSON.stringify(internal(it)));
+  copy.slug = nextFreeSlug(slugify(copy[it && TYPES[S.tab].label] || 'copy'), S.tab, null) + '-copy';
+  copy._draft = true; copy._new = true;
+  const label = S.tab === 'people' ? 'name' : 'title';
+  copy[label] = (copy[label] || 'Untitled') + ' (copy)';
+  S.data[S.tab].unshift(copy); S.sel = 0; markDirty(); renderAll();
+  toast('Copied as a draft. Change the URL name before saving.');
+}
+async function removeItem(it) {
+  if (await ask('Delete post', `Delete “${it[S.tab === 'people' ? 'name' : 'title'] || 'this post'}”? It disappears on the next save.`) === null) return;
+  S.data[S.tab] = S.data[S.tab].filter(x => x !== it);
+  S.sel = -1; markDirty(); renderAll();
+}
+function ask(title, text, kind = 'confirm') {
+  return new Promise(resolve => {
+    const dlg = $('askDlg'), input = $('askInput');
+    $('askTitle').textContent = title; $('askText').textContent = text;
+    input.type = kind === 'datetime-local' ? 'datetime-local' : kind === 'number' ? 'number' : 'text';
+    input.value = '';
+    input.hidden = kind === 'confirm';
+    const done = v => { dlg.close(); resolve(v); };
+    $('askOk').onclick = () => done(kind === 'confirm' ? '' : input.value);
+    $('askCancel').onclick = () => done(null);
+    dlg.oncancel = e => { e.preventDefault(); done(null); };
+    dlg.showModal();
+    if (kind !== 'confirm') setTimeout(() => input.focus(), 40);
+  });
+}
+
+// Deleting a whole collection: the user has to type the word, a tap is not enough.
+async function askDelete(title, text) {
+  const given = await ask(title, text + ' Type DELETE in capitals to go ahead.', 'text');
+  if (given === null) return false;
+  if (String(given).trim() !== 'DELETE') {
+    toast('Not confirmed — nothing was deleted.', 6000);
+    return false;
+  }
+  return true;
+}
+
+/* ---------------- save ---------------- */
+async function save() {
+  if (S.busy) return;
+  const missing = Object.keys(TYPES).filter(t => !S.loaded[t]);
+  if (missing.length) {
+    toast('Not saved: ' + missing.join(', ') + ' did not load from the site. Reload the page, then try again.', 9000);
+    return;
+  }
+  const problems = [];
+  for (const type of Object.keys(TYPES)) {
+    const seen = new Map();
+    for (const it of S.data[type]) {
+      it.slug = slugify(it.slug || it[TYPES[type].label]);
+      const errs = validateItem(type, it);
+      const name = it[TYPES[type].label] || 'Untitled';
+      if (errs.length) problems.push(`${name} (${TYPES[type].noun}): ${errs.join(', ')}`);
+      if (!it.slug) problems.push(`${name}: URL name is empty`);
+      if (seen.has(it.slug)) problems.push(`Two posts share the URL name “${it.slug}”: ${seen.get(it.slug)} and ${name}`);
+      seen.set(it.slug, name);
+    }
+  }
+  if (problems.length) {
+    $('formPane').prepend(el('div', { class: 'card', style: 'border-color:var(--live)' },
+      el('strong', { text: 'Fix these before saving:' }),
+      el('ul', { class: 'errlist' }, ...problems.slice(0, 10).map(p => el('li', { text: p })))));
+    toast('Not saved — fix the highlighted problems', 6000);
+    return;
+  }
+  const files = commitFiles(S);
+  for (const [path, b64] of Object.entries(S.pending)) files.push({ path, content: b64 });
+  const deletes = [...S.removed];
+  S.busy = true; setState('Saving…');
+  try {
+    const payload = { head: S.head, files, deletes, message: 'Admin panel: update content' };
+    let r;
+    for (let attempt = 0; ; attempt++) {
+      try { r = await api('commit', payload); break; }
+      catch (e) {
+        if (e.code !== 'EMPTY_COLLECTION' || attempt > 3) throw e;
+        const ok = await askDelete('Delete every post?', e.message + ' This removes all of them from the live site.');
+        if (!ok) throw new Error('Nothing was deleted.');
+        payload.confirmEmpty = [...(payload.confirmEmpty || []), e.file];
+        payload.confirmText = 'DELETE';
+      }
+    }
+    S.head = r.head; S.pending = {}; S.removed.clear(); S.dirty = false;
+    await load();
+    toast('Saved. The site updates in 1–2 minutes.' + (r.backup ? ' Backup: ' + r.backup.replace('backups/', '') : ''), 6000);
+  } catch (e) {
+    toast('Not saved: ' + e.message + ' Your edits are still here.', 9000);
+  } finally {
+    S.busy = false; setState();
+  }
+}
+
+/* ---------------- boot ---------------- */
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('loginBtn').disabled = true; $('loginMsg').textContent = 'Checking…';
+  try {
+    await api('login', { password: $('pw').value });
+    $('pw').value = '';
+    if (S.dirty) {
+      const d = await api('data'); S.head = d.head; S.branch = d.branch || S.branch;
+      showApp(); toast('Logged in. Your unsaved edits are still here — press Save.');
+    } else {
+      await load(); showApp();
+    }
+  } catch (err) {
+    $('loginMsg').textContent = err.message;
+  } finally { $('loginBtn').disabled = false; }
+});
+$('logoutBtn').onclick = async () => { try { await api('logout', {}); } catch { /* ignore */ } location.reload(); };
+$('saveBtn').onclick = save;
+$('addBtn').onclick = () => {
+  const item = { ...blank(S.tab), _draft: true, _new: true };
+  item.slug = nextFreeSlug(slugify(item[TYPES[S.tab].label] || 'new-' + S.tab), S.tab, item);
+  S.data[S.tab].unshift(item); S.sel = 0; markDirty(); renderAll();
+  const first = document.querySelector('.fgrid input, .fgrid textarea');
+  if (first) first.focus();
+};
+$('q').oninput = e => { S.q = e.target.value; renderList(); };
+$('statusFilter').onchange = e => { S.status = e.target.value; renderList(); };
+window.addEventListener('beforeunload', e => { if (S.dirty) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); save(); } });
+
+(async function boot() {
+  try {
+    const health = await fetch('/api/health').then(r => r.json()).catch(() => null);
+    if (health && health.configured && !health.configured.password) {
+      showLogin('This Worker has no admin password yet. Add the ADMIN_PASSWORD secret, then reload.');
+      return;
+    }
+    if (health && health.configured && !health.configured.githubToken) {
+      showLogin('This Worker has no GitHub token yet. Add the GITHUB_TOKEN secret, then reload.');
+      return;
+    }
+    await load();
+    showApp();
+  } catch {
+    showLogin();
+  }
+})();
 </script>
 </body>
 </html>
