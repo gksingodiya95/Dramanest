@@ -388,6 +388,64 @@ async function publishSelected(env, selections) {
   return { ok: true, branch: productionBranch, head: sha, backup: backupPath, published: Object.entries(selectedRecords).flatMap(([type, list]) => list.map(x => ({ type, slug: x.slug }))) };
 }
 
+
+/* ---------------- explicit staging -> production delete ---------------- */
+async function deleteSelectedFromProduction(env, selections) {
+  const token = env.PROD_GITHUB_TOKEN;
+  const productionBranch = env.PROD_GITHUB_BRANCH || 'main';
+  if (!token) throw Object.assign(new Error('Production publishing is not configured: PROD_GITHUB_TOKEN is missing.'), { status: 503 });
+  if (!Array.isArray(selections) || !selections.length || selections.length > 100) {
+    throw Object.assign(new Error('Select between 1 and 100 posts to delete.'), { status: 400 });
+  }
+  const allowed = new Set(Object.keys(TYPES));
+  const wanted = new Map();
+  for (const row of selections) {
+    if (!row || !allowed.has(row.type) || !SLUG.test(row.slug || '')) {
+      throw Object.assign(new Error('Invalid post selection.'), { status: 400 });
+    }
+    if (!wanted.has(row.type)) wanted.set(row.type, new Set());
+    wanted.get(row.type).add(row.slug);
+  }
+
+  const productionHead = await headAs(env, token, productionBranch);
+  const entries = [];
+  const remainingLists = {};
+  const deleted = [];
+  for (const [type, slugs] of wanted) {
+    const file = TYPES[type];
+    const current = await readFileAs(env, token, file, productionBranch, productionHead).catch(e => {
+      if (e.status === 404) return [];
+      throw e;
+    });
+    if (!Array.isArray(current)) throw Object.assign(new Error('Production content is not a valid list: ' + file), { status: 400 });
+    const found = current.filter(item => slugs.has(item.slug));
+    if (found.length !== slugs.size) {
+      throw Object.assign(new Error('One or more selected posts were not found on the Main Website. Nothing was deleted.'), { status: 404 });
+    }
+    const remaining = current.filter(item => !slugs.has(item.slug));
+    if (!remaining.length) {
+      throw Object.assign(new Error('This would delete the entire ' + type + ' collection. Use a separately reviewed full-collection restore/delete process.'), { status: 409 });
+    }
+    remainingLists[type] = remaining;
+    deleted.push(...found.map(item => ({ type, slug: item.slug })));
+    entries.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(remaining, null, 2) + '\n' });
+  }
+
+  const people = remainingLists.people || await readFileAs(env, token, 'people.json', productionBranch, productionHead).catch(e => { if (e.status === 404) return []; throw e; });
+  const titles = remainingLists.titles || await readFileAs(env, token, 'titles.json', productionBranch, productionHead).catch(e => { if (e.status === 404) return []; throw e; });
+  const peopleSlugs = new Set(people.map(p => p.slug));
+  for (const title of titles) for (const cast of (Array.isArray(title.cast) ? title.cast : [])) {
+    if (cast?.person && !peopleSlugs.has(cast.person)) {
+      throw Object.assign(new Error('Cannot delete actor ' + cast.person + ': a production drama still references this actor. Remove the cast reference or update that drama first.'), { status: 409 });
+    }
+  }
+
+  const backupPath = backupName();
+  entries.push({ path: backupPath, mode: '100644', type: 'blob', content: await snapshotAs(env, token, productionBranch, productionHead) });
+  const sha = await commitAs(env, token, productionBranch, productionHead, entries, 'Delete selected DramaUpdates posts from production');
+  return { ok: true, branch: productionBranch, head: sha, backup: backupPath, deleted };
+}
+
 /* ---------------- preview ---------------- */
 let cache = { at: 0, data: null };
 async function siteData(env) {
@@ -598,6 +656,13 @@ export default {
         const body = await req.json().catch(() => ({}));
         if (body.confirm !== 'PUBLISH') return json({ error: 'Type PUBLISH to confirm production publishing.' }, 400);
         const result = await publishSelected(env, body.items);
+        return json(result);
+      }
+
+      if (route === 'delete-production' && req.method === 'POST') {
+        const body = await req.json().catch(() => ({}));
+        if (body.confirm !== 'DELETE FROM MAIN') return json({ error: 'Type DELETE FROM MAIN to confirm production deletion.' }, 400);
+        const result = await deleteSelectedFromProduction(env, body.items);
         return json(result);
       }
 
