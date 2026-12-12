@@ -119,7 +119,7 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
     'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama","han-seo-yun: Lead",8.4',
     'Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,"han-seo-yun: Friend",8.1',
     'Bad Rating,bad-rating,Drama,KR,Upcoming,2027-04-01,2027,8,Drama,,44',
-  ].join('\\n');
+  ].join('\n');
   const csvBook = XLSX.read(csvText, { type: 'string' });
   const csvRows = XLSX.utils.sheet_to_json(csvBook.Sheets[csvBook.SheetNames[0]], { defval: '', raw: true });
   const csv = normaliseRows('titles', csvRows, existing);
@@ -133,7 +133,7 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
   const xlsxRows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: true });
   const xlsx = normaliseRows('titles', xlsxRows, [...existing, ...csv.items.map(i => i.slug)]);
   const newsRows = [
-    { title: 'Winter Letters Confirms February Premiere', date: '2027-01-10', category: 'News', summary: 'Premiere details announced', related: 'winter-letters', body: 'First paragraph.\\n\\nSecond paragraph.' },
+    { title: 'Winter Letters Confirms February Premiere', date: '2027-01-10', category: 'News', summary: 'Premiere details announced', related: 'winter-letters', body: 'First paragraph.\n\nSecond paragraph.' },
     { title: 'Spring Signal Releases New Poster', date: '2027-01-11', category: 'News', summary: 'A new poster is out', related: 'spring-signal', body: 'Poster details.' },
   ];
   const news = normaliseRows('news', newsRows, []);
