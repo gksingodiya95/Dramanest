@@ -1,32 +1,5 @@
 [
   {
-    "slug": "bangkok-midnight-cafe",
-    "title": "Bangkok Midnight Café",
-    "native": "คาเฟ่เที่ยงคืน",
-    "type": "Drama",
-    "country": "Thailand",
-    "year": 2026,
-    "release": "2026-11-08",
-    "episodes": 12,
-    "network": "Sample Channel",
-    "status": "Airing",
-    "genres": [
-      "Romance",
-      "Comedy"
-    ],
-    "rating": 7.6,
-    "hue": 45,
-    "poster": "",
-    "synopsis": "Sample synopsis. A café that opens only after midnight brings two rival bakers together. Replace with your own write-up.",
-    "watch": "Sample Channel, Sundays",
-    "cast": [
-      {
-        "person": "nattapong-srisuk",
-        "role": "Lead"
-      }
-    ]
-  },
-  {
     "slug": "monsoon-letters",
     "title": "Monsoon Letters",
     "native": "",
