@@ -68,14 +68,10 @@ test('selected publish changes only the chosen production post, snapshots main a
   assert.equal(copiedImage, 'base64:' + imageBase64, 'referenced image is copied to production as base64');
 });
 
-test('production publish rejects drafts, invalid selections and missing production token without changing main', async t => {
+test('production publish rejects drafts and invalid selections without changing main', async t => {
   const S = await startStack({
     mockBranches: ['staging'],
-    vars: {
-      GITHUB_BRANCH: 'staging',
-      PROD_GITHUB_BRANCH: 'main',
-      PROD_GITHUB_TOKEN: 'test-token',
-    },
+    vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });
   t.after(() => S.stop());
   await S.login();
@@ -85,7 +81,7 @@ test('production publish rejects drafts, invalid selections and missing producti
   const draftData = { ...data['drafts.json'], titles: [draft] };
   const saveDraft = await S.api('commit', {
     head: data.head,
-    files: [{ path: 'drafts.json', content: JSON.stringify(draftData, null, 2) + '\n' }],
+    files: [{ path: 'drafts.json', content: JSON.stringify(draftData, null, 2) + '\\n' }],
   });
   assert.equal(saveDraft.status, 200);
 
@@ -97,19 +93,21 @@ test('production publish rejects drafts, invalid selections and missing producti
   const invalid = await S.api('publish', { confirm: 'PUBLISH', items: [{ type: 'unknown', slug: 'valid-slug' }] });
   assert.equal(invalid.status, 400);
   assert.equal(S.mock.state('main').ref, originalHead);
+});
 
-  // A separate Worker stack without the production token must return 503, not a generic 502.
-  await S.stop();
-  const NoToken = await startStack({
+test('production publish reports missing production credentials as 503 without touching main', async t => {
+  const S = await startStack({
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: undefined },
   });
-  t.after(() => NoToken.stop());
-  await NoToken.login();
-  const missing = await NoToken.api('publish', { confirm: 'PUBLISH', items: [{ type: 'titles', slug: data['titles.json'][0].slug }] });
+  t.after(() => S.stop());
+  await S.login();
+  const originalHead = S.mock.state('main').ref;
+  const data = (await S.api('data')).body;
+  const missing = await S.api('publish', { confirm: 'PUBLISH', items: [{ type: 'titles', slug: data['titles.json'][0].slug }] });
   assert.equal(missing.status, 503);
   assert.match(missing.body.error, /PROD_GITHUB_TOKEN is missing/i);
-  assert.equal(NoToken.mock.state('main').files.has('backups'), false, 'no production write occurs without the token');
+  assert.equal(S.mock.state('main').ref, originalHead, 'no production commit is made without credentials');
 });
 
 test('publish requires at least one selected record and caps the selection size', async t => {
