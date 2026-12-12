@@ -1,40 +1,5 @@
 [
   {
-    "slug": "moonlight-over-hanok-street",
-    "title": "Moonlight Over Hanok Street",
-    "native": "한옥길 위의 달빛",
-    "type": "Drama",
-    "country": "South Korea",
-    "year": 2026,
-    "release": "2026-10-17",
-    "episodes": 16,
-    "network": "Sample Network",
-    "status": "Airing",
-    "genres": [
-      "Romance",
-      "Comedy"
-    ],
-    "rating": 8.7,
-    "hue": 340,
-    "poster": "",
-    "synopsis": "Sample synopsis. A tea-house owner and a stubborn architect clash over a street of old hanok houses. Replace this with your own original write-up.",
-    "watch": "Sample Network, Fri & Sat",
-    "cast": [
-      {
-        "person": "han-seo-yun",
-        "role": "Lead"
-      },
-      {
-        "person": "park-ji-hoon",
-        "role": "Lead"
-      },
-      {
-        "person": "yoon-ha-rin",
-        "role": "Support"
-      }
-    ]
-  },
-  {
     "slug": "the-ninth-lantern",
     "title": "The Ninth Lantern",
     "native": "第九盏灯",
