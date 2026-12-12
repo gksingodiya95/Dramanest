@@ -94,7 +94,7 @@ async function snapshotAs(env, token, branch, head) {
     try { files[f] = await readFileAs(env, token, f, branch, head); }
     catch (e) { if (e.status !== 404) throw e; files[f] = null; }
   }
-  return JSON.stringify({ createdAt: new Date().toISOString(), head, note: 'Automatic production backup before publishing selected content.', files }, null, 2) + '\\n';
+  return JSON.stringify({ createdAt: new Date().toISOString(), head, note: 'Automatic production backup before publishing selected content.', files }, null, 2) + '\n';
 }
 async function commitAs(env, token, branch, head, entries, message) {
   const base = (await ghAs(env, token, 'git/commits/' + head)).tree.sha;
@@ -352,7 +352,7 @@ async function publishSelected(env, selections) {
     }
     productionLists[type] = merged;
     selectedRecords[type] = chosen;
-    entries.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(merged, null, 2) + '\\n' });
+    entries.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(merged, null, 2) + '\n' });
   }
 
   const people = productionLists.people || await readFileAs(env, token, 'people.json', productionBranch, productionHead).catch(e => { if (e.status === 404) return []; throw e; });
@@ -376,7 +376,7 @@ async function publishSelected(env, selections) {
     const src = await gh(env, 'contents/' + path + '?ref=' + sourceHead);
     if (!src.content) throw Object.assign(new Error('Image data is missing in staging: ' + path), { status: 400 });
     entries.push({ path, mode: '100644', type: 'blob', sha: await (async () => {
-      const b = await ghAs(env, token, 'git/blobs', { content: src.content.replace(/\\s/g, ''), encoding: 'base64' });
+      const b = await ghAs(env, token, 'git/blobs', { content: src.content.replace(/\s/g, ''), encoding: 'base64' });
       return b.sha;
     })() });
   }
