@@ -125,3 +125,57 @@ test('publish requires at least one selected record and caps the selection size'
   });
   assert.equal(tooMany.status, 400);
 });
+
+
+test('explicit production delete removes only selected records, snapshots main and leaves staging unchanged', async t => {
+  const S = await startStack({
+    mockBranches: ['staging'],
+    vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
+  });
+  t.after(() => S.stop());
+  await S.login();
+  const productionBefore = S.mock.json('titles.json', 'main');
+  const stagingBefore = S.mock.json('titles.json', 'staging');
+  const originalHead = S.mock.state('main').ref;
+  const selected = productionBefore[0];
+
+  const wrongConfirm = await S.api('delete-production', { confirm: 'DELETE', items: [{ type: 'titles', slug: selected.slug }] });
+  assert.equal(wrongConfirm.status, 400);
+  assert.equal(S.mock.state('main').ref, originalHead);
+
+  const deleted = await S.api('delete-production', { confirm: 'DELETE FROM MAIN', items: [{ type: 'titles', slug: selected.slug }] });
+  assert.equal(deleted.status, 200, JSON.stringify(deleted.body));
+  assert.deepEqual(deleted.body.deleted, [{ type: 'titles', slug: selected.slug }]);
+  assert.equal(deleted.body.branch, 'main');
+  const productionAfter = S.mock.json('titles.json', 'main');
+  assert.ok(!productionAfter.some(x => x.slug === selected.slug));
+  assert.equal(productionAfter.length, productionBefore.length - 1);
+  assert.ok(productionBefore.filter(x => x.slug !== selected.slug).every(old => productionAfter.some(now => now.slug === old.slug)));
+  assert.deepEqual(S.mock.json('titles.json', 'staging'), stagingBefore, 'production delete never changes staging');
+  assert.match(deleted.body.backup, /^backups\\/.+\\.json$/);
+  const backup = JSON.parse(S.mock.state('main').files.get(deleted.body.backup));
+  assert.equal(backup.head, originalHead);
+  assert.deepEqual(backup.files['titles.json'], productionBefore);
+});
+
+test('production delete requires credentials, existing records and protects actor references', async t => {
+  const noToken = await startStack({ mockBranches: ['staging'], vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main' } });
+  t.after(() => noToken.stop());
+  await noToken.login();
+  const slug = noToken.mock.json('titles.json', 'main')[0].slug;
+  const missing = await noToken.api('delete-production', { confirm: 'DELETE FROM MAIN', items: [{ type: 'titles', slug }] });
+  assert.equal(missing.status, 503);
+
+  const S = await startStack({
+    mockBranches: ['staging'],
+    vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
+  });
+  t.after(() => S.stop());
+  await S.login();
+  const actor = S.mock.json('people.json', 'main')[0];
+  const before = S.mock.state('main').ref;
+  const blocked = await S.api('delete-production', { confirm: 'DELETE FROM MAIN', items: [{ type: 'people', slug: actor.slug }] });
+  assert.equal(blocked.status, 409);
+  assert.match(blocked.body.error, /still references this actor/i);
+  assert.equal(S.mock.state('main').ref, before);
+});
