@@ -45,4 +45,7 @@ test('production deploy workflow is manual, main-only, and guards required secre
   assert.match(workflow, /test -n "\$GITHUB_TOKEN"/);
   assert.match(workflow, /secret put GITHUB_TOKEN/);
   assert.match(workflow, /secret put PROD_GITHUB_TOKEN/);
+  assert.match(workflow, /Verify production GitHub token has Contents write permission/);
+  assert.match(workflow, /git\/refs/);
+  assert.match(workflow, /token-permission-check-/);
 });
