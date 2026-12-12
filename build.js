@@ -107,6 +107,7 @@ if (site.adsenseClient) write('ads.txt', `google.com, ${site.adsenseClient.repla
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'data'), { recursive: true });
 for (const f of ['style.css', 'app.js', 'admin-core.js']) fs.copyFileSync(path.join(ASSETS, f), path.join(OUT, 'assets', f));
+for (const f of ['dramaupdates-logo.svg', 'favicon.svg']) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 for (const f of ['site.json', 'titles.json', 'people.json', 'news.json']) fs.copyFileSync(path.join(DATA, f), path.join(OUT, 'data', f));
 fs.copyFileSync(path.join(ROOT, 'admin.html'), path.join(OUT, 'admin.html'));
 // Uploaded photos (from the admin panel) live in images/ and are published as-is

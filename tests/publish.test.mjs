@@ -30,7 +30,7 @@ test('selected publish changes only the chosen production post, snapshots main a
   const originalHead = S.mock.state('main').ref;
   const stagingBefore = S.mock.json('titles.json', 'staging');
   const selected = makeTitle(stagingBefore[0], 'qa-selected-live-post', 'QA Selected Live Post', 'images/qa-selected-live-post.jpg');
-  const notSelected = makeTitle(stagingBefore[1], 'qa-not-selected-live-post', 'QA Not Selected Live Post');
+  const notSelected = makeTitle(stagingBefore[0], 'qa-not-selected-live-post', 'QA Not Selected Live Post');
   const imageBase64 = Buffer.alloc(192, 37).toString('base64');
   const saved = await S.api('commit', {
     head: (await S.api('data')).body.head,
@@ -128,7 +128,11 @@ test('publish requires at least one selected record and caps the selection size'
 
 
 test('explicit production delete removes only selected records, snapshots main and leaves staging unchanged', async t => {
+  const seedTitles = JSON.parse((await import('node:fs')).readFileSync(new URL('../titles.json', import.meta.url), 'utf8'));
+  seedTitles.forEach(title => { title.cast = []; });
+  const seedPeople = JSON.parse((await import('node:fs')).readFileSync(new URL('../people.json', import.meta.url), 'utf8'));
   const S = await startStack({
+    files: { 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-production-title', title: 'QA Second Production Title' }]), 'people.json': JSON.stringify(seedPeople) },
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });
@@ -166,7 +170,12 @@ test('production delete requires credentials, existing records and protects acto
   const missing = await noToken.api('delete-production', { confirm: 'DELETE FROM MAIN', items: [{ type: 'titles', slug }] });
   assert.equal(missing.status, 503);
 
+  const people = JSON.parse((await import('node:fs')).readFileSync(new URL('../people.json', import.meta.url), 'utf8'));
+  const titles = JSON.parse((await import('node:fs')).readFileSync(new URL('../titles.json', import.meta.url), 'utf8'));
+  const actorSlug = people[0].slug;
+  titles.forEach(title => { title.cast = [{ person: actorSlug, role: 'QA reference' }]; });
   const S = await startStack({
+    files: { 'titles.json': JSON.stringify(titles), 'people.json': JSON.stringify(people) },
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });
@@ -182,7 +191,11 @@ test('production delete requires credentials, existing records and protects acto
 
 
 test('production backups can be listed and restored with a fresh safety snapshot', async t => {
+  const seedTitles = JSON.parse((await import('node:fs')).readFileSync(new URL('../titles.json', import.meta.url), 'utf8'));
+  seedTitles.forEach(title => { title.cast = []; });
+  const seedPeople = JSON.parse((await import('node:fs')).readFileSync(new URL('../people.json', import.meta.url), 'utf8'));
   const S = await startStack({
+    files: { 'site.json': (await import('node:fs')).readFileSync(new URL('../site.json', import.meta.url), 'utf8'), 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-backup-title', title: 'QA Second Backup Title' }]), 'people.json': JSON.stringify(seedPeople), 'news.json': (await import('node:fs')).readFileSync(new URL('../news.json', import.meta.url), 'utf8'), 'drafts.json': (await import('node:fs')).readFileSync(new URL('../drafts.json', import.meta.url), 'utf8') },
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });

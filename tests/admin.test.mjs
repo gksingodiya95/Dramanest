@@ -161,7 +161,7 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
   assert.equal(repo.json('titles.json').length, INITIAL_COUNTS.titles + 1, 'the original titles plus the one published CSV row');
   assert.ok(repo.json('titles.json').some(t => t.slug === 'winter-letters' && t.poster === imagePath));
   assert.equal(repo.json('drafts.json').titles.length, 3, 'one CSV row and two XLSX rows stay drafts');
-  assert.equal(repo.json('news.json').length, 12);
+  assert.equal(repo.json('news.json').length, INITIAL_COUNTS.news + 2);
   assert.equal(repo.json('news.json')[0].slug, 'winter-letters-confirms-february-premiere');
   assert.ok(repo.state().files.has(imagePath), 'image blob is in the tree');
   assert.ok(repo.state().files.has(r.body.backup), 'a backup was written before the write');
