@@ -64,3 +64,4 @@ jobs:
           test -n "$GITHUB_TOKEN" || { echo "Missing PRODUCTION_GITHUB_TOKEN in the production environment"; exit 1; }
           printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD
           printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put GITHUB_TOKEN
+          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put PROD_GITHUB_TOKEN
