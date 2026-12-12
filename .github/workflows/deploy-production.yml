@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       verify_github_token:
-        description: Recheck the production token's Contents: Write permission
+        description: "Recheck the production token Contents: Write permission"
         required: false
         type: boolean
         default: false
