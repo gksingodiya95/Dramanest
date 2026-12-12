@@ -83,7 +83,7 @@ test('production publish rejects drafts and invalid selections without changing 
     head: data.head,
     files: [{ path: 'drafts.json', content: JSON.stringify(draftData, null, 2) + '\n' }],
   });
-  assert.equal(saveDraft.status, 200);
+  assert.equal(saveDraft.status, 200, JSON.stringify(saveDraft.body));
 
   const draftPublish = await S.api('publish', { confirm: 'PUBLISH', items: [{ type: 'titles', slug: draft.slug }] });
   assert.equal(draftPublish.status, 400);
