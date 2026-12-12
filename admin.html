@@ -347,10 +347,11 @@ function renderList() {
     cb.checked = S.checked.has(it);
     box.append(el('div', {
       class: 'rowline', role: 'listitem', 'aria-current': String(idx === S.sel),
-      onclick: () => { S.sel = idx; renderList(); renderForm(); },
+      onclick: () => { S.sel = idx; renderList(); renderForm(); $('formPane').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     }, cb, el('div', { class: 'r-main' },
       el('span', { class: 'r-title', text: (it[type === 'people' ? 'name' : 'title'] || 'Untitled') }),
-      el('span', { class: 'r-meta' }, ...meta))));
+      el('span', { class: 'r-meta' }, ...meta)),
+      el('button', { class: 'btn btn-ghost', type: 'button', style: 'padding:5px 9px;font-size:12px;flex:none', onclick: e => { e.stopPropagation(); S.sel = idx; renderList(); renderForm(); $('formPane').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 'Edit')));
   });
   if (!items.length) box.append(el('p', { class: 'note', text: 'No posts here yet.' }));
   $('countNote').textContent = `${items.length} of ${S.data[type].length} shown · ${S.data[type].filter(x => x._draft).length} draft(s)`;
