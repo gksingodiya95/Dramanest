@@ -1,0 +1,45 @@
+name: deploy-staging
+
+on:
+  push:
+    branches:
+      - admin-release-safe-2026-12-12
+    paths:
+      - "**"
+      - "!README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dramanest-staging-deploy-v2
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/admin-release-safe-2026-12-12'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout approved staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: admin-release-safe-2026-12-12
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The separate test workflow validates this exact branch commit.
+      # Keep deployment focused on build + staging upload to avoid rerunning the browser suite here.
+      - name: Build and deploy ONLY the staging Worker
+        run: npm run deploy:staging
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "7ddb269f4cee00ff0b296fcb5c55c8f0"
