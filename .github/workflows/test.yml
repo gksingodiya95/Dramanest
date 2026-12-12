@@ -1,0 +1,33 @@
+# Test only: no secrets, no deploy. Runs the full suite on GitHub's machines.
+name: test
+on:
+  push:
+    branches: [admin-release-safe-2026-12-12, admin-panel-v2]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - name: Check the pinned SheetJS hash and CORS header against the real file
+        run: |
+          url=$(grep -o 'https://cdn.sheetjs.com/[^"]*' admin.html)
+          want=$(grep -o 'integrity="sha384-[^"]*' admin.html | cut -d- -f2-)
+          curl -fsSL -D headers.txt -H 'Origin: https://dramaupdates.com' "$url" -o xlsx.js
+          got=$(openssl dgst -sha384 -binary xlsx.js | openssl base64 -A)
+          echo "pinned $want"
+          echo "actual $got"
+          test "$want" = "$got"
+          grep -i '^access-control-allow-origin' headers.txt
