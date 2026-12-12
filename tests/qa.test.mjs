@@ -10,6 +10,7 @@ import { startStack, ROOT } from './helpers.mjs';
 import { commitFiles, blank } from '../admin-core.js';
 
 let S;
+const INITIAL_COUNTS = Object.fromEntries(['titles', 'people', 'news'].map(type => [type, JSON.parse(fs.readFileSync(path.join(ROOT, `${type}.json`), 'utf8')).length]));
 before(async () => { S = await startStack(); }, { timeout: 150000 });
 after(async () => { await S?.stop(); });
 
@@ -157,7 +158,7 @@ test('an actor can be added and deleted while nothing points at them', async () 
   withActor.data.people = withActor.data.people.filter(p => p.slug !== 'qa-temp-actor');
   const removed = await commitState(withActor);
   assert.equal(removed.status, 200, JSON.stringify(removed.body));
-  assert.equal(S.mock.json('people.json').length, 10);
+  assert.equal(S.mock.json('people.json').length, INITIAL_COUNTS.people);
 });
 
 test('deleting an actor who is still in a cast is refused and nothing changes', async () => {
@@ -172,7 +173,7 @@ test('deleting an actor who is still in a cast is refused and nothing changes', 
   assert.equal(r.body.code, 'DANGLING_CAST');
   assert.match(r.body.error, new RegExp(used));
   assert.equal(S.mock.state().ref, before, 'a refused save writes nothing');
-  assert.equal(S.mock.json('people.json').length, 10);
+  assert.equal(S.mock.json('people.json').length, INITIAL_COUNTS.people);
 });
 
 /* ---------------- area 2: images ---------------- */
@@ -225,7 +226,7 @@ test('a save writes a backup of the state it is about to replace', async () => {
   const list = (await S.api('backups')).body;
   assert.equal(list.length, before + 1);
   const snap = JSON.parse(S.mock.state().files.get(r.body.backup));
-  assert.equal(snap.files['titles.json'].length, 10);
+  assert.equal(snap.files['titles.json'].length, INITIAL_COUNTS.titles);
   assert.equal(snap.files['titles.json'][0].rating, previousRating, 'the backup holds the content that was replaced, not the new content');
   assert.ok(snap.head, 'the backup names the head it was taken from');
 });
@@ -235,7 +236,7 @@ test('restoring a backup that would empty a collection needs the same confirmati
   await loggedIn();
   const state = await snapshotState();
 
-  // 1: empty the titles, confirmed (this backup holds the ten titles)
+  // 1: empty the titles, confirmed (this backup holds the original titles)
   const emptied = await S.api('commit', { head: state.head, files: commitFiles(state).map(f => (f.path === 'titles.json' ? { ...f, content: '[]\n' } : f)), confirmEmpty: ['titles.json'], confirmText: 'DELETE' });
   assert.equal(emptied.status, 200);
   // 2: a second save while empty takes a backup that itself contains no titles
@@ -246,7 +247,7 @@ test('restoring a backup that would empty a collection needs the same confirmati
   // 3: put the posts back, so the repo no longer has an empty collection
   const restored = await S.api('restore', { path: (await S.api('backups')).body.at(-1).path });
   assert.equal(restored.status, 200);
-  assert.equal(S.mock.json('titles.json').length, 10);
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles);
 
   // now the empty backup is refused, and only goes through when confirmed
   const emptyBackup = second.body.backup;
@@ -254,12 +255,12 @@ test('restoring a backup that would empty a collection needs the same confirmati
   assert.equal(refused.status, 409);
   assert.equal(refused.body.code, 'EMPTY_COLLECTION');
   assert.equal(refused.body.file, 'titles.json');
-  assert.equal(S.mock.json('titles.json').length, 10, 'a refused restore writes nothing');
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles, 'a refused restore writes nothing');
 
   const barePath = await S.api('restore', { path: emptyBackup, confirmEmpty: ['titles.json'] });
   assert.equal(barePath.status, 400, 'naming the file without the word must be refused');
   assert.equal(barePath.body.code, 'CONFIRM_TEXT_REQUIRED');
-  assert.equal(S.mock.json('titles.json').length, 10, 'a refused restore writes nothing');
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles, 'a refused restore writes nothing');
 
   const confirmed = await S.api('restore', { path: emptyBackup, confirmEmpty: ['titles.json'], confirmText: 'DELETE' });
   assert.equal(confirmed.status, 200, JSON.stringify(confirmed.body));
@@ -267,7 +268,7 @@ test('restoring a backup that would empty a collection needs the same confirmati
 
   const back = await S.api('restore', { path: (await S.api('backups')).body.at(-1).path });
   assert.equal(back.status, 200);
-  assert.equal(S.mock.json('titles.json').length, 10, 'the ten posts are back');
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles, 'the original posts are back');
 });
 
 /* ---------------- area 3: scheduled publishing ---------------- */
@@ -283,7 +284,7 @@ test('the cron publishes a due draft once, and takes a backup before it writes',
   const before = (await S.api('backups')).body.length;
   await fetch(S.base + '/__scheduled?cron=*/15+*+*+*+*');
   await new Promise(r => setTimeout(r, 900));
-  assert.equal(S.mock.json('titles.json').length, 11, 'the due draft is live');
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles + 1, 'the due draft is live');
   assert.equal(S.mock.json('titles.json').filter(t => t.slug === 'qa-scheduled-once').length, 1);
   assert.equal(S.mock.json('drafts.json').titles.some(t => t.slug === 'qa-scheduled-once'), false, 'it left the queue');
   const after = (await S.api('backups')).body.length;
@@ -296,7 +297,7 @@ test('the cron publishes a due draft once, and takes a backup before it writes',
 
   const back = await S.api('restore', { path: (await S.api('backups')).body.at(-1).path });
   assert.equal(back.status, 200);
-  assert.equal(S.mock.json('titles.json').length, 10, 'fixture restored for the remaining tests');
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles, 'fixture restored for the remaining tests');
 });
 
 test('an unpublished draft is not in the public build', async () => {
@@ -351,16 +352,16 @@ test('a save that leaves a data file out does not touch it', async () => {
   const only = commitFiles(state).filter(f => f.path === 'people.json');
   const r = await S.api('commit', { head: state.head, files: only });
   assert.equal(r.status, 200, JSON.stringify(r.body));
-  assert.equal(S.mock.json('titles.json').length, 10, 'titles are untouched');
-  assert.equal(S.mock.json('people.json').length, 10);
+  assert.equal(S.mock.json('titles.json').length, INITIAL_COUNTS.titles, 'titles are untouched');
+  assert.equal(S.mock.json('people.json').length, INITIAL_COUNTS.people);
 });
 
-/* ---------------- final: the fixture is back at 10/10/10 ---------------- */
-test('the fixture ends at ten titles, ten people and ten news posts', async () => {
+/* ---------------- final: the fixture is back at its original counts ---------------- */
+test('the fixture ends at its original title, people and news counts', async () => {
   await loggedIn();
   const d = (await S.api('data')).body;
-  assert.equal(d['titles.json'].length, 10);
-  assert.equal(d['people.json'].length, 10);
-  assert.equal(d['news.json'].length, 10);
+  assert.equal(d['titles.json'].length, INITIAL_COUNTS.titles);
+  assert.equal(d['people.json'].length, INITIAL_COUNTS.people);
+  assert.equal(d['news.json'].length, INITIAL_COUNTS.news);
   assert.deepEqual(d['drafts.json'], { titles: [], people: [], news: [] });
 });
