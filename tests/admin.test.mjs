@@ -114,9 +114,29 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
   const state = await snapshotState();
   const existing = state.data.titles.map(t => t.slug);
 
-  const csv = normaliseRows('titles', readWorkbook(path.join(ROOT, 'samples', 'titles-import.csv')), existing);
-  const xlsx = normaliseRows('titles', readWorkbook(path.join(ROOT, 'samples', 'titles-import.xlsx')), [...existing, ...csv.items.map(i => i.slug)]);
-  const news = normaliseRows('news', JSON.parse(fs.readFileSync(path.join(ROOT, 'samples', 'news-import.json'), 'utf8')), []);
+  const csvText = [
+    'title,slug,type,country,status,release,year,episodes,genres,cast,rating',
+    'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama","han-seo-yun: Lead",8.4',
+    'Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,"han-seo-yun: Friend",8.1',
+    'Bad Rating,bad-rating,Drama,KR,Upcoming,2027-04-01,2027,8,Drama,,44',
+  ].join('\\n');
+  const csvBook = XLSX.read(csvText, { type: 'string' });
+  const csvRows = XLSX.utils.sheet_to_json(csvBook.Sheets[csvBook.SheetNames[0]], { defval: '', raw: true });
+  const csv = normaliseRows('titles', csvRows, existing);
+
+  const sheet = XLSX.utils.aoa_to_sheet([
+    ['title','slug','type','country','status','release','year','episodes','genres','cast','rating'],
+    ['Paper Moon','paper-moon','Drama','KR','Completed',new Date('2026-12-01T00:00:00Z'),2026,12,'Romance','han-seo-yun: Lead',8.2],
+    ['Night Ferry','night-ferry','Movie','KR','Completed',new Date('2026-11-01T00:00:00Z'),2026,1,'Thriller','han-seo-yun: Guest',7.9],
+    ['', 'missing-title','Drama','KR','Upcoming',new Date('2027-01-01T00:00:00Z'),2027,8,'Drama','',8],
+  ]);
+  const xlsxRows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: true });
+  const xlsx = normaliseRows('titles', xlsxRows, [...existing, ...csv.items.map(i => i.slug)]);
+  const newsRows = [
+    { title: 'Winter Letters Confirms February Premiere', date: '2027-01-10', category: 'News', summary: 'Premiere details announced', related: 'winter-letters', body: 'First paragraph.\\n\\nSecond paragraph.' },
+    { title: 'Spring Signal Releases New Poster', date: '2027-01-11', category: 'News', summary: 'A new poster is out', related: 'spring-signal', body: 'Poster details.' },
+  ];
+  const news = normaliseRows('news', newsRows, []);
 
   assert.equal(csv.items.length, 2);
   assert.equal(xlsx.items.length, 2);
