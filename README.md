@@ -17,7 +17,7 @@ You (phone)     ->  dramaupdates.com/admin      -> password login
 Nothing about the public pages changes: same templates, same CSS, same URLs. The admin
 writes the same JSON files the build already reads, so existing posts stay exactly as they are.
 
-## What changed in this branch (`admin-panel-v2`)
+## What changed in this branch (`admin-release-safe-2026-12-12`)
 
 | Before (live) | Now (this branch) |
 |---|---|
@@ -72,7 +72,7 @@ npm run dev                        # http://localhost:8787  (admin at /admin)
 ADMIN_PASSWORD=use-a-long-unique-password
 GITHUB_TOKEN=github_pat_...
 GITHUB_REPO=gksingodiya95/Dramanest
-GITHUB_BRANCH=admin-panel-v2
+GITHUB_BRANCH=admin-release-safe-2026-12-12
 ```
 
 The token needs **Repository access: only this repo** and **Contents: Read and write**.
@@ -88,7 +88,7 @@ npx wrangler deploy
 ```
 
 - `GITHUB_REPO` and `GITHUB_BRANCH` are plain vars in `wrangler.jsonc`. Set `GITHUB_BRANCH`
-  to `main` for production (it is `main` in the default config, `admin-panel-v2` in the
+  to `main` for production (it is `main` in the default config, `admin-release-safe-2026-12-12` in the
   staging environment).
 - The domain `dramaupdates.com` stays attached to the same Worker; deploying a new version
   does not change the domain setup.
@@ -174,7 +174,7 @@ See [TEST-REPORT.md](TEST-REPORT.md) for the last run.
 
 ## What needs your input
 
-- Merge `admin-panel-v2` into `main` when you are happy (nothing is deployed by this branch).
+- Merge `admin-release-safe-2026-12-12` into `main` when you are happy (nothing is deployed by this branch).
 - Create the two secrets on your Cloudflare account (`ADMIN_PASSWORD`, `GITHUB_TOKEN`), and
   decide the admin password.
 - A GitHub fine-grained token with `Contents: Read and write` on `gksingodiya95/Dramanest`.
