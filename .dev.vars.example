@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing (never commit .dev.vars).
+# In production these go in: wrangler secret put ADMIN_PASSWORD / GITHUB_TOKEN
+ADMIN_PASSWORD=use-a-long-unique-password
+GITHUB_TOKEN=github_pat_xxxxxxxxxxxxxxxxxxxx
+GITHUB_REPO=gksingodiya95/Dramanest
+GITHUB_BRANCH=admin-panel-v2

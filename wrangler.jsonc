@@ -1,8 +1,48 @@
-
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "dramanest",
   "compatibility_date": "2026-12-10",
+  "main": "worker.js",
+
+  // The public site: static files from ./dist. Only /api/* runs worker.js.
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "html_handling": "auto-trailing-slash"
+  },
+
+  // Scheduled publishing is OFF for the first production release. Keep the empty list:
+  // removing the key would not clear a cron that is already set on the Worker.
+  "triggers": { "crons": [] },
+
+  "vars": {
+    "GITHUB_REPO": "gksingodiya95/Dramanest",
+    "GITHUB_BRANCH": "main"
+  },
+
+  // Preview deployments (Cloudflare Workers Builds, non-production branches).
+  // Preview-safe values only: repo/branch names, no tokens or production secrets.
+  "previews": {
+    "vars": {
+      "GITHUB_REPO": "gksingodiya95/Dramanest",
+      "GITHUB_BRANCH": "production-admin-release-review"
+    }
+  },
+
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // Safe test target: deploy with `npm run deploy:staging`, no cron, its own secrets.
+  "env": {
+    "staging": {
+      "name": "dramanest-staging",
+      "vars": {
+        "GITHUB_REPO": "gksingodiya95/Dramanest",
+        "GITHUB_BRANCH": "production-admin-release-review"
+      },
+      "triggers": { "crons": [] }
+    }
   }
 }
