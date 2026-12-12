@@ -171,3 +171,5 @@ img.avatar{object-fit:cover;padding:0}
 .brand{min-width:104px;min-height:72px;gap:0}
 .brand-logo{display:block;width:104px;height:80px;object-fit:contain;object-position:left center;background:#000;border-radius:6px}
 @media(max-width:520px){.brand{min-width:88px;min-height:66px}.brand-logo{width:88px;height:68px}.top-in{gap:10px}}
+
+/* Production redeploy: crowned DramaUpdates logo with Asian Dramas Movies News tagline */
