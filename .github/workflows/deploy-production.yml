@@ -93,21 +93,20 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "7ddb269f4cee00ff0b296fcb5c55c8f0"
 
-      - name: Configure production Worker secrets
-        shell: bash
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: "7ddb269f4cee00ff0b296fcb5c55c8f0"
-          ADMIN_PASSWORD: ${{ secrets.PRODUCTION_ADMIN_PASSWORD }}
-          GITHUB_TOKEN: ${{ secrets.PRODUCTION_GITHUB_TOKEN }}
+      # Worker secrets are persistent bindings and already exist on the production Worker.
+      # Rewriting them after a versioned deploy can fail because Cloudflare may report
+      # that the newest version is not eligible for a secret edit. Deploy preserves
+      # existing secret bindings, so verify presence instead of rotating values.
+      - name: Verify existing production Worker secrets
         run: |
-          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN in the production environment"; exit 1; }
-          test -n "$ADMIN_PASSWORD" || { echo "Missing PRODUCTION_ADMIN_PASSWORD in the production environment"; exit 1; }
-          test -n "$GITHUB_TOKEN" || { echo "Missing PRODUCTION_GITHUB_TOKEN in the production environment"; exit 1; }
-          printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD --env=""
-          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put GITHUB_TOKEN --env=""
-          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put PROD_GITHUB_TOKEN --env=""
-
+          set -euo pipefail
+          secrets="$(npx wrangler secret list)"
+          for name in ADMIN_PASSWORD GITHUB_TOKEN PROD_GITHUB_TOKEN; do
+            printf '%s' "$secrets" | grep -q "\"name\": \"$name\"" || {
+              echo "Missing required Worker secret binding: $name"
+              exit 1
+            }
+          done
       - name: Smoke-test the live site and Admin API
         shell: bash
         run: |
