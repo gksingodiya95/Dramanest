@@ -1,36 +1,5 @@
 [
   {
-    "slug": "quiet-rain-in-osaka",
-    "title": "Quiet Rain in Osaka",
-    "native": "大阪の静かな雨",
-    "type": "Drama",
-    "country": "Japan",
-    "year": 2025,
-    "release": "2025-07-05",
-    "episodes": 10,
-    "network": "Sample TV",
-    "status": "Completed",
-    "genres": [
-      "Slice of Life",
-      "Romance"
-    ],
-    "rating": 8.1,
-    "hue": 205,
-    "poster": "",
-    "synopsis": "Sample synopsis. Two strangers share an umbrella every rainy Thursday. Replace with your own write-up.",
-    "watch": "Sample TV",
-    "cast": [
-      {
-        "person": "aoi-tanaka",
-        "role": "Lead"
-      },
-      {
-        "person": "ren-morita",
-        "role": "Lead"
-      }
-    ]
-  },
-  {
     "slug": "signal-lost",
     "title": "Signal Lost",
     "native": "신호 끊김",
