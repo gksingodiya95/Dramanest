@@ -80,29 +80,15 @@ Nothing else. Do not commit it.
 
 ## Deploy to Cloudflare Workers
 
-- Staging deploys automatically from `admin-release-safe-2026-12-12` after the workflow build.
-- Production deploy is manual only: GitHub Actions → `deploy-production` → Run workflow on `main`. It runs the build and full test suite first.
-- Before enabling production deployment, create a GitHub Environment named `production`, add required reviewers/approval protection, and configure environment secrets: `CLOUDFLARE_API_TOKEN`, `PRODUCTION_ADMIN_PASSWORD`, and `PRODUCTION_GITHUB_TOKEN`. The token must be fine-grained and scoped only to this repository with Contents: Read and write. The workflow checks all secrets before it deploys.
-- This workflow is not run automatically and does not merge branches. Review the content/data diff separately before any merge.
+- The release candidate is deployed to the separate `dramanest-staging` Worker from `production-admin-release-review`. The older safe branch remains separate.
+- Production `dramanest` deploys from `main` after each main-branch update. The workflow runs `npm ci`, the full build and test suite, checks the production secrets and GitHub token's Contents: Write permission, deploys the Worker, sets its secrets, and smoke-tests the live homepage, admin page and API. A manual workflow dispatch is also available.
+- The GitHub Environment `production` contains `CLOUDFLARE_API_TOKEN`, `PRODUCTION_ADMIN_PASSWORD`, and `PRODUCTION_GITHUB_TOKEN`. Secret values are never stored in the repository. The fine-grained GitHub token is checked by creating and deleting a temporary test branch before deployment.
+- The live domain `dramaupdates.com` remains attached to Worker `dramanest`. Production content files and existing backup snapshots are preserved by the admin-code release.
+- `GITHUB_REPO` and `GITHUB_BRANCH` are plain vars in `wrangler.jsonc`: production uses `main`; the staging environment uses `production-admin-release-review`.
+- Scheduled publishing is currently disabled: `triggers.crons` is an empty list in both environments. Drafts can be saved, but automatic timed publishing needs a separately reviewed cron enablement.
+- Netlify remains configured as a legacy backup and is not deleted or modified.
 
-```bash
-npm run build
-npx wrangler secret put ADMIN_PASSWORD    # long password, not your GitHub one
-npx wrangler secret put GITHUB_TOKEN      # fine-grained token, Contents: read/write
-npx wrangler deploy
-```
-
-- `GITHUB_REPO` and `GITHUB_BRANCH` are plain vars in `wrangler.jsonc`. Set `GITHUB_BRANCH`
-  to `main` for production (it is `main` in the default config, `admin-release-safe-2026-12-12` in the
-  staging environment).
-- The domain `dramaupdates.com` stays attached to the same Worker; deploying a new version
-  does not change the domain setup.
-- The cron (`*/15 * * * *`) is part of `wrangler.jsonc`; it publishes scheduled drafts.
-  The staging environment has no cron.
-- If a Worker already exists for this site, keep its name (`dramanest`) so the domain and
-  the deploy target stay the same.
-
-Full step-by-step and rollback: see [ROLLOUT.md](ROLLOUT.md).
+For local development, run `npm ci`, `npm run build`, then `npx wrangler dev`. Do not commit `.dev.vars`.
 
 ## How content is stored
 
