@@ -1,0 +1,66 @@
+name: deploy-production
+
+# Manual only: production is never deployed by a push or pull request.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dramanest-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: production
+    steps:
+      - name: Checkout main only
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify production build and tests
+        run: |
+          npm run build
+          npm test
+
+      - name: Check all required production secrets exist before deployment
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ADMIN_PASSWORD: ${{ secrets.PRODUCTION_ADMIN_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.PRODUCTION_GITHUB_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN in the production environment"; exit 1; }
+          test -n "$ADMIN_PASSWORD" || { echo "Missing PRODUCTION_ADMIN_PASSWORD in the production environment"; exit 1; }
+          test -n "$GITHUB_TOKEN" || { echo "Missing PRODUCTION_GITHUB_TOKEN in the production environment"; exit 1; }
+
+      - name: Deploy production Worker
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "7ddb269f4cee00ff0b296fcb5c55c8f0"
+
+      - name: Configure production Worker secrets
+        shell: bash
+        env:
+          ADMIN_PASSWORD: ${{ secrets.PRODUCTION_ADMIN_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.PRODUCTION_GITHUB_TOKEN }}
+        run: |
+          test -n "$ADMIN_PASSWORD" || { echo "Missing PRODUCTION_ADMIN_PASSWORD in the production environment"; exit 1; }
+          test -n "$GITHUB_TOKEN" || { echo "Missing PRODUCTION_GITHUB_TOKEN in the production environment"; exit 1; }
+          printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD
+          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put GITHUB_TOKEN
