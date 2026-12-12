@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: dramanest-staging-deploy
+  group: dramanest-staging-deploy-v2
   cancel-in-progress: false
 
 jobs:
