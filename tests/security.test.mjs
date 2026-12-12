@@ -29,3 +29,20 @@ test('the external spreadsheet script is pinned with an integrity hash', () => {
   assert.match(tag, /integrity="sha384-[A-Za-z0-9+/]{64}"/);
   assert.match(tag, /crossorigin="anonymous"/);
 });
+
+test('production deploy workflow is manual, main-only, and guards required secrets', () => {
+  const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/deploy-production.yml'), 'utf8');
+  assert.match(workflow, /workflow_dispatch:/);
+  assert.doesNotMatch(workflow, /^\s+push:/m);
+  assert.match(workflow, /if: github\.ref == 'refs\/heads\/main'/);
+  assert.match(workflow, /environment: production/);
+  assert.match(workflow, /ref: main/);
+  assert.match(workflow, /secrets\.CLOUDFLARE_API_TOKEN/);
+  assert.match(workflow, /secrets\.PRODUCTION_ADMIN_PASSWORD/);
+  assert.match(workflow, /secrets\.PRODUCTION_GITHUB_TOKEN/);
+  assert.match(workflow, /test -n "\$CLOUDFLARE_API_TOKEN"/);
+  assert.match(workflow, /test -n "\$ADMIN_PASSWORD"/);
+  assert.match(workflow, /test -n "\$GITHUB_TOKEN"/);
+  assert.match(workflow, /secret put GITHUB_TOKEN/);
+  assert.match(workflow, /secret put PROD_GITHUB_TOKEN/);
+});
