@@ -17,8 +17,8 @@ function freePort() {
   });
 }
 
-export async function startStack() {
-  const mock = await startMockGitHub({ root: ROOT });
+export async function startStack({ vars: overrides = {}, files } = {}) {
+  const mock = await startMockGitHub({ root: ROOT, files });
   const port = await freePort();
   const vars = {
     ADMIN_PASSWORD: 'test-password-123',
@@ -27,9 +27,10 @@ export async function startStack() {
     GITHUB_BRANCH: 'main',
     GITHUB_API_BASE: mock.url,
     BACKUP_KEEP: '20',
+    ...overrides,
   };
   const devVars = path.join(ROOT, '.dev.vars');
-  fs.writeFileSync(devVars, Object.entries(vars).map(([k, v]) => `${k}=${v}`).join('\n') + '\n');
+  fs.writeFileSync(devVars, Object.entries(vars).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}=${v}`).join('\n') + '\n');
 
   const bin = path.join(ROOT, 'node_modules', '.bin', 'wrangler');
   const child = spawn(bin, ['dev', '--port', String(port), '--ip', '127.0.0.1', '--log-level', 'warn', '--test-scheduled'], {

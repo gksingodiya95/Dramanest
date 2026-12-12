@@ -72,13 +72,22 @@ export function blank(type) {
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const IMAGE = /^(https?:\/\/|images\/[a-z0-9][a-z0-9-]{0,110}\.(?:jpg|jpeg|png|webp)$)/;
 
+/** YYYY-MM-DD that really exists on the calendar (2026-02-31 does not). */
+export function realDate(v) {
+  if (typeof v !== 'string' || !DATE.test(v)) return false;
+  const y = +v.slice(0, 4);
+  if (y < 1900 || y > 2200) return false;
+  const d = new Date(v + 'T00:00:00Z');
+  return !isNaN(d) && d.toISOString().slice(0, 10) === v;
+}
+
 /** Problems that block a save. The Worker re-checks everything; this is for instant feedback. */
 export function validateItem(type, x) {
   const errs = [];
   if (!SLUG.test(x.slug || '')) errs.push('URL name must be lowercase letters, numbers and dashes');
   if (type === 'titles') {
     if (!String(x.title || '').trim()) errs.push('title is required');
-    if (!DATE.test(x.release || '')) errs.push('release date must be a real date');
+    if (!realDate(x.release || '')) errs.push('release date must be a real date');
     if (!TYPES.titles.fields.find(f => f.key === 'status').options.includes(x.status)) errs.push('status must be Airing, Completed or Upcoming');
     if (x.rating !== null && x.rating !== '' && (typeof x.rating !== 'number' || x.rating < 0 || x.rating > 10)) errs.push('rating must be between 0 and 10');
     if (!Array.isArray(x.genres)) errs.push('genres must be a list');
@@ -91,10 +100,11 @@ export function validateItem(type, x) {
   }
   if (type === 'news') {
     if (!String(x.title || '').trim()) errs.push('headline is required');
-    if (!DATE.test(x.date || '')) errs.push('date must be a real date');
+    if (!realDate(x.date || '')) errs.push('date must be a real date');
     if (typeof x.body !== 'string') errs.push('body must be text');
     if (x.image && !IMAGE.test(x.image)) errs.push('image path is not allowed');
   }
+  if (x.born !== undefined && x.born !== null && x.born !== '' && !realDate(x.born)) errs.push('date of birth must be a real date');
   if (x.publishAt && isNaN(Date.parse(x.publishAt))) errs.push('schedule date is not valid');
   if (x.publishAt && !x._draft) errs.push('schedule is only for drafts');
   return errs;
@@ -166,7 +176,7 @@ export function toISODate(v) {
   }
   const s = String(v ?? '').trim();
   if (!s) return '';
-  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) { const d0 = s.slice(0, 10); return realDate(d0) ? d0 : ''; }
   const dmy = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
   if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
   const d = new Date(s);
@@ -243,7 +253,7 @@ export function normaliseRows(type, rows, existingSlugs = []) {
     }
     item.slug = slugify(byHeader.slug || item[TYPES[type].label]);
     if (type === 'titles' && item.release) item.year = +item.release.slice(0, 4);
-    const errs = validateItem(type, item);
+    const errs = problems.length ? [...problems, ...validateItem(type, item)] : validateItem(type, item);
     if (!item[TYPES[type].label]) errs.unshift(`${TYPES[type].label} is empty`);
     if (seen.has(item.slug)) errs.push('a post with this URL name already exists');
     if (errs.length) { errors.push(`Row ${i + 2}: ${[...new Set(errs)].join(', ')}`); return; }

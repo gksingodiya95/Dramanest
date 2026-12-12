@@ -11,7 +11,7 @@ the repo's `main`.
 npm test
 ```
 
-Result: **20 tests, 20 passed** (`tests/import.test.mjs` 6, `tests/admin.test.mjs` 14).
+Result: **46 tests, 46 passed** (`tests/import.test.mjs` 7, `tests/admin.test.mjs` 15, `tests/qa.test.mjs` 21, `tests/qa-env.test.mjs` 2, `tests/ui.test.mjs` 1).
 
 The API tests start the real `worker.js` under `wrangler dev` and point it at an in-memory
 mock of the GitHub REST API (`tests/mock-github.mjs`), so the full login → save → commit →
@@ -67,7 +67,52 @@ the public pages are identical apart from whitespace, before and after the refac
 `scripts/normalise-data.mjs` was tested on a copy: it is idempotent (second run says
 "nothing to change") and leaves every public page identical.
 
-## Not tested (needs your account)
+
+## Final QA + security audit (2026-12-12)
+
+`npm test`: 46 tests, 46 passed. `node build.js`: 38 pages. Every bug below has a regression
+test that fails on the code before the fix.
+
+| Area | Result | Evidence |
+|---|---|---|
+| 1. Create/edit/delete News, Titles, People, drafts | pass | `tests/admin.test.mjs` (import + publish + delete), `tests/qa.test.mjs` (actor add/delete, partial payload) |
+| 2. Images: upload, preview, replace, delete, limits, `IMAGE_PATH` | pass | base64 size limits, path traversal and data-file deletion refused; a deleted photo can no longer be one a post still shows (`IMAGE_IN_USE`) |
+| 3. Scheduled publishing: `publishAt`, cron, once-only, drafts invisible | pass | cron test publishes once, a second run is a no-op, drafts never reach `dist/`, a broken due draft stays queued instead of being dropped |
+| 4. Auth: cookie flags, 8h expiry, HMAC, rate limit, CSRF, route coverage, no secrets | pass | HttpOnly/SameSite=Strict/Path=/api/Max-Age=28800; forged/expired/foreign cookie → 401; 8 failures → 429; every data route 401 without a session; cross-site POST and logout → 403; no secret in any response |
+| 5. Backups before every save, listable, restore validated, `BACKUP_KEEP` | pass | backup written by saves *and* by the cron; restore validates every file including `drafts.json`; the limit is honoured exactly |
+| 6. Mobile + admin UI | pass | headless Chrome at 390×844 and 320×568: no sideways scroll, one column, six tabs, hidden panels stay hidden, secondary/danger buttons styled (`tests/ui.test.mjs`) |
+| 7. Data-integrity guard | pass | empty collection needs `confirmEmpty` on save *and* on restore; a missing file is untouched; data files cannot be deleted |
+| 8. GitHub targeting | pass | every non-GET call is a blob/tree/commit plus one fast-forward of the configured branch; no ref creation, no merge; with `GITHUB_BRANCH` unset the Worker refuses to run instead of falling back to `main` |
+
+Bugs found and fixed in this audit:
+
+1. Deleting an actor still listed in a title's cast left a dangling cast entry (and the actor's
+   filmography entry silently disappeared). A save that would leave one is now refused with
+   `DANGLING_CAST`, naming the posts.
+2. Deleting an image still shown by a post was allowed. Now refused with `IMAGE_IN_USE`.
+3. Restoring a backup whose collection was empty could wipe that collection with no warning.
+   Restore now applies the same `confirmEmpty` guard as a save, and validates `drafts.json`.
+4. `BACKUP_KEEP` kept one backup too many (2 saved 3). The limit is now exact.
+5. The cron published without taking a backup first. It now backs up (and prunes) like a save.
+6. A due draft that failed validation was removed from `drafts.json` and lost. It now stays
+   queued and is reported in the cron log.
+7. A preview wrote its draft into the shared 30-second data cache, so the next preview showed the
+   previous preview's post in "related"/"news" lists. Previews now work on copied lists.
+8. `logout` had no origin check: a cross-site page could log the editor out. It now requires the
+   same origin as every other POST.
+9. `year`, `episodes` and `hue` were never validated and are printed into the page unescaped
+   (`<p>… ${t.year}</p>`, `style="--h:${t.hue}"`), so a crafted save could put HTML into every
+   page that shows the title. They must now be numbers. Release/date/date-of-birth must be real
+   calendar dates (2026-02-31 was accepted and rolled over to 3 March).
+10. The import reported problems like "release date is not a date" but never used them: the row
+    was imported with the `blank()` default (today's date, status Upcoming) instead. Problems
+    now reject the row.
+11. With `GITHUB_BRANCH` unset the Worker silently read and wrote `main`. It now refuses.
+12. Admin CSS: `#imagesView` and `#importView` are `hidden` but `.card { display:flex }` overrode
+    `[hidden]`, so two empty cards were rendered on every tab; `.btn-ghost` and `.btn-danger`
+    had no rule at all, so "Delete" looked like "Save". Both fixed in `admin.html`.
+
+## Not tested (needs your account / the real account)
 
 - A real commit against `gksingodiya95/Dramanest` (the tests use the mock; the live call needs
   your token).
@@ -75,3 +120,9 @@ the public pages are identical apart from whitespace, before and after the refac
 - A real phone camera upload (tested with a file picker in a desktop browser; the code uses the
   same `image/*` input, which opens the camera/roll on a phone).
 - GitHub Actions / Cloudflare build, if you use either.
+- The login rate limit is kept in Worker memory per isolate: it resets on a cold start and is not
+  shared between isolates.
+- A session cookie cannot be revoked server-side before its 8 hours are over (stateless HMAC).
+- The staging Worker has `crons: []`, so scheduled publishing cannot be observed there (by design).
+- Real phone camera upload still needs a phone.
+- No Cloudflare credentials in the sandbox: staging was only checked over plain HTTP.

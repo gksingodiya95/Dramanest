@@ -25,6 +25,13 @@
   .adm-wrap { max-width: 1180px; margin: 0 auto; padding: 14px 16px 80px; }
   .adm-cols { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--adm-gap); align-items: start; }
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  /* .card sets display:flex, which would beat the browser's [hidden] rule: keep hidden panels hidden. */
+  [hidden] { display: none !important; }
+  .btn-ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+  .btn-ghost:hover { background: var(--bg); }
+  .btn-danger { background: transparent; color: var(--live); border: 1px solid color-mix(in srgb, var(--live) 45%, var(--line)); }
+  .btn-danger:hover { background: color-mix(in srgb, var(--live) 10%, transparent); }
+  .btn[disabled] { opacity: .55; cursor: default; }
   .side-head { display: flex; flex-direction: column; gap: 8px; }
   .side-head input, .side-head select { width: 100%; }
   .rows { display: flex; flex-direction: column; gap: 2px; max-height: 62vh; overflow: auto; }
@@ -50,6 +57,7 @@
   .fgrid label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--muted); min-width: 0; }
   .fgrid .wide { grid-column: 1 / -1; }
   .fgrid input, .fgrid select, .fgrid textarea { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%; }
+  .fgrid input[type=checkbox] { width: auto; flex: none; }
   .fgrid textarea { min-height: 120px; resize: vertical; }
   .fgrid .hint { font-weight: 400; font-size: 12px; color: var(--muted); }
   .photo-block { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
@@ -840,7 +848,16 @@ async function loadBackups() {
 async function restore(b) {
   if (await ask('Restore backup', `Replace all posts with the content of ${b.name}? The current content is backed up first.`) === null) return;
   try {
-    await api('restore', { path: b.path });
+    const body = { path: b.path };
+    for (let attempt = 0; ; attempt++) {
+      try { await api('restore', body); break; }
+      catch (e) {
+        if (e.code !== 'EMPTY_COLLECTION' || attempt > 3) throw e;
+        const ok = await ask('Restore an empty collection?', e.message + ' That removes every post of that kind from the live site.', 'confirm');
+        if (ok === null) throw new Error('Nothing was restored.');
+        body.confirmEmpty = [...(body.confirmEmpty || []), e.file];
+      }
+    }
     toast('Restored. Reloading…');
     await load();
   } catch (e) { toast('Restore failed: ' + e.message, 8000); }

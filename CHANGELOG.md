@@ -4,6 +4,20 @@
 
 Built on Golu's `Dramanest-upgraded-v2.zip`, with the repo's current content merged in.
 
+
+### QA + security audit (2026-12-12)
+- A save can no longer leave a title's cast pointing at a deleted actor (`DANGLING_CAST`).
+- A photo that a post still shows can no longer be deleted (`IMAGE_IN_USE`).
+- Restore uses the same empty-collection confirmation as a save, and validates `drafts.json`.
+- `BACKUP_KEEP` now keeps exactly that many backups; the cron backs up before it publishes.
+- A scheduled draft that fails validation stays queued instead of being dropped.
+- Previews no longer leak into each other; `logout` checks the request origin.
+- `year`, `episodes` and `hue` must be numbers; release/news/born dates must exist on the calendar.
+- An import row whose date, status or number cannot be read is rejected (it used to import defaults).
+- The Worker refuses to run without `GITHUB_BRANCH` instead of falling back to `main`.
+- Admin CSS: hidden panels stay hidden, secondary/danger buttons are styled, checkbox width fixed.
+- Tests: 46 (21 API/security regressions, 2 environment, 1 headless-Chrome UI).
+
 ### Admin panel
 - Rebuilt `admin.html` as one page: Dramas & Movies, Actors, News, Images, Import, Settings & backup.
 - Manual create/edit with every field, inline validation, duplicate and delete.

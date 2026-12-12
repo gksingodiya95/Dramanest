@@ -14,6 +14,9 @@ const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
 const IMAGE_PATH = /^images\/[a-z0-9][a-z0-9-]{0,110}\.(?:jpg|jpeg|png|webp)$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+// Image fields per collection, used to keep a save from deleting a photo a post still shows.
+const IMG_KEYS = { titles: ['poster', 'thumb', 'gallery'], people: ['photo', 'gallery'], news: ['image', 'gallery'] };
+
 const enc = new TextEncoder();
 const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
 
@@ -75,7 +78,7 @@ async function gh(env, path, body, method, raw) {
   }
   return raw ? r.text() : r.json();
 }
-const branchOf = env => env.GITHUB_BRANCH || 'main';
+const branchOf = env => env.GITHUB_BRANCH || '';
 const headOf = async env => (await gh(env, 'git/ref/heads/' + branchOf(env))).object.sha;
 async function readFile(env, name, head) {
   return JSON.parse(await gh(env, `contents/${name}?ref=${head || branchOf(env)}`, undefined, undefined, true));
@@ -96,6 +99,16 @@ const optStr = (v, max) => v === undefined || v === null || v === '' || (typeof 
 const slugList = v => Array.isArray(v) && v.length <= 40 && v.every(x => typeof x === 'string' && SLUG.test(x));
 const strList = (v, max = 40) => Array.isArray(v) && v.length <= max && v.every(x => typeof x === 'string' && x.trim().length > 0 && x.length <= 60);
 const imageRef = v => v === '' || v === undefined || v === null || (typeof v === 'string' && (/^https?:\/\//.test(v) || IMAGE_PATH.test(v)));
+// DATE above only checks the shape: 2026-02-31 would pass. This checks the calendar too.
+const realDate = v => {
+  if (typeof v !== 'string' || !DATE.test(v)) return false;
+  const y = +v.slice(0, 4);
+  if (y < 1900 || y > 2200) return false;
+  const d = new Date(v + 'T00:00:00Z');
+  return !isNaN(d) && d.toISOString().slice(0, 10) === v;
+};
+const intBetween = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+const numOrEmpty = (v, lo, hi) => v === null || v === undefined || intBetween(v, lo, hi);
 
 function validateItem(type, x, draft = false) {
   const errs = [];
@@ -111,8 +124,11 @@ function validateItem(type, x, draft = false) {
     if (!str(x.title, 200)) errs.push('title is required');
     if (!KINDS.includes(x.type)) errs.push('type must be Drama or Movie');
     if (!STATUSES.includes(x.status)) errs.push('status must be Airing, Completed or Upcoming');
-    if (typeof x.release !== 'string' || !DATE.test(x.release)) errs.push('release must be YYYY-MM-DD');
-    if (x.rating !== null && x.rating !== undefined && (typeof x.rating !== 'number' || x.rating < 0 || x.rating > 10)) errs.push('rating must be 0-10 or empty');
+    if (!realDate(x.release)) errs.push('release must be a real date (YYYY-MM-DD)');
+    if (x.rating !== null && x.rating !== undefined && (typeof x.rating !== 'number' || !Number.isFinite(x.rating) || x.rating < 0 || x.rating > 10)) errs.push('rating must be 0-10 or empty');
+    if (!numOrEmpty(x.year, 1800, 2200)) errs.push('year must be a number');
+    if (!numOrEmpty(x.episodes, 0, 20000)) errs.push('episodes must be a number');
+    if (!numOrEmpty(x.hue, 0, 359)) errs.push('hue must be a number');
     if (!strList(x.genres, 20)) errs.push('genres must be a list of names');
     if (!Array.isArray(x.cast) || x.cast.length > 60 || !x.cast.every(c => c && typeof c.person === 'string' && SLUG.test(c.person) && typeof c.role === 'string' && c.role.length <= 120)) errs.push('cast must be a list of person slug + role');
     if (!imageRef(x.poster)) errs.push('poster path is not allowed');
@@ -124,13 +140,14 @@ function validateItem(type, x, draft = false) {
   if (type === 'people') {
     if (!str(x.name, 120)) errs.push('name is required');
     if (!imageRef(x.photo)) errs.push('photo path is not allowed');
+    if (x.born !== undefined && x.born !== null && x.born !== '' && !realDate(x.born)) errs.push('date of birth must be a real date (YYYY-MM-DD)');
     if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
     if (!optStr(x.bio, 4000)) errs.push('bio too long');
   }
   if (type === 'news') {
     if (!str(x.title, 200)) errs.push('headline is required');
     if (typeof x.body !== 'string' || x.body.length > 60000) errs.push('body must be text');
-    if (!DATE.test(x.date || '')) errs.push('date must be YYYY-MM-DD');
+    if (!realDate(x.date)) errs.push('date must be a real date (YYYY-MM-DD)');
     if (!imageRef(x.image)) errs.push('image path is not allowed');
     if (!slugList(x.related)) errs.push('related must be a list of slugs');
     if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
@@ -193,11 +210,12 @@ async function snapshot(env, head) {
   return JSON.stringify({ createdAt: new Date().toISOString(), head, note: 'Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.', files }, null, 2) + '\n';
 }
 async function pruneBackups(env, head, treeEntries) {
-  const keep = +(env.BACKUP_KEEP || 20);
+  const keep = Math.max(1, +(env.BACKUP_KEEP || 20));
   let list = [];
   try { list = await gh(env, 'contents/backups?ref=' + head); } catch { return; }
   if (!Array.isArray(list)) return;
-  const old = list.filter(f => f.type === 'file').sort((a, b) => b.name.localeCompare(a.name)).slice(keep);
+  // The backup for this commit is new and not in the listing yet, so keep-1 older ones stay.
+  const old = list.filter(f => f.type === 'file').sort((a, b) => b.name.localeCompare(a.name)).slice(Math.max(0, keep - 1));
   for (const f of old) treeEntries.push({ path: f.path, mode: '100644', type: 'blob', sha: null });
 }
 
@@ -217,11 +235,12 @@ async function commit(env, head, entries, message) {
 /* ---------------- scheduled publishing ---------------- */
 export async function publishDue(env) {
   if (!env.GITHUB_TOKEN || !env.GITHUB_REPO) return { ok: false, reason: 'GitHub is not configured' };
+  if (!branchOf(env)) return { ok: false, reason: 'GITHUB_BRANCH is not set' };
   const head = await headOf(env);
   let drafts;
   try { drafts = await readFile(env, 'drafts.json', head); }
   catch (e) { if (e.status === 404) return { ok: true, published: 0, reason: 'no drafts file yet' }; throw e; }
-  const now = Date.now(), entries = [], published = [];
+  const now = Date.now(), entries = [], published = [], invalid = [];
   let changed = false;
   for (const [type, file] of Object.entries(TYPES)) {
     const list = Array.isArray(drafts[type]) ? drafts[type] : [];
@@ -231,20 +250,34 @@ export async function publishDue(env) {
     const have = new Set(live.map(x => x.slug));
     for (const d of due) {
       const { publishAt, ...item } = d;
+      if (have.has(item.slug)) { // already live: drop the duplicate, keep the live record untouched
+        drafts[type] = drafts[type].filter(x => x !== d);
+        changed = true;
+        continue;
+      }
+      const errs = validateItem(type, item);
+      if (errs.length) {
+        // Keep it queued: a draft that cannot be published must never vanish from the site's content.
+        invalid.push({ type, slug: item.slug, error: errs.join(', ') });
+        continue;
+      }
       drafts[type] = drafts[type].filter(x => x !== d);
       changed = true;
-      if (have.has(item.slug)) continue; // already live: drop the duplicate, keep the live record untouched
-      const errs = validateItem(type, item);
-      if (errs.length) { published.push({ type, slug: item.slug, error: errs.join(', ') }); continue; }
       live.unshift(item); have.add(item.slug);
       published.push({ type, slug: item.slug });
     }
     entries.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(live, null, 2) + '\n' });
   }
-  if (!changed) return { ok: true, published: 0 };
+  if (!changed) return { ok: true, published: 0, invalid };
   entries.push({ path: 'drafts.json', mode: '100644', type: 'blob', content: JSON.stringify(drafts, null, 2) + '\n' });
-  const sha = await commit(env, head, entries, `Scheduled publish (${published.filter(p => !p.error).length} item(s))`);
-  return { ok: true, published: published.length, items: published, head: sha };
+  // Publishing writes to the repo like any save, so it is backed up like any save.
+  if (env.BACKUP_MODE !== 'off') {
+    entries.push({ path: backupName(), mode: '100644', type: 'blob', content: await snapshot(env, head) });
+    await pruneBackups(env, head, entries);
+  }
+  const sha = await commit(env, head, entries, `Scheduled publish (${published.length} item(s))`);
+  cache = { at: 0, data: null };
+  return { ok: true, published: published.length, items: published, invalid, head: sha };
 }
 
 /* ---------------- preview ---------------- */
@@ -275,8 +308,9 @@ export default {
     const route = url.pathname.replace(/^\/api\//, '');
 
     try {
-      if (route === 'health') return json({ ok: true, configured: { password: !!env.ADMIN_PASSWORD, githubToken: !!env.GITHUB_TOKEN, repo: env.GITHUB_REPO || null, branch: branchOf(env) }, now: new Date().toISOString() });
+      if (route === 'health') return json({ ok: true, configured: { password: !!env.ADMIN_PASSWORD, githubToken: !!env.GITHUB_TOKEN, repo: env.GITHUB_REPO || null, branch: branchOf(env) || null }, now: new Date().toISOString() });
       if (!env.ADMIN_PASSWORD || !env.GITHUB_TOKEN) return json({ error: 'Worker secrets are not set (ADMIN_PASSWORD, GITHUB_TOKEN).' }, 500);
+      if (!branchOf(env)) return json({ error: 'GITHUB_BRANCH is not set, so there is no branch to read or write. Set it to the branch this site is edited on.' }, 500);
 
       if (route === 'login' && req.method === 'POST') {
         if (!allowedOrigin(req)) return json({ error: 'Forbidden' }, 403);
@@ -290,7 +324,10 @@ export default {
         const secure = url.protocol === 'https:' ? ' Secure;' : '';
         return json({ ok: true, expiresAt: +exp }, 200, { 'set-cookie': `s=${exp}.${await sign(env, 'session:' + exp)}; HttpOnly;${secure} SameSite=Strict; Path=/api; Max-Age=${SESSION_TTL}` });
       }
-      if (route === 'logout' && req.method === 'POST') return json({ ok: true }, 200, { 'set-cookie': 's=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0' });
+      if (route === 'logout' && req.method === 'POST') {
+        if (!allowedOrigin(req)) return json({ error: 'Forbidden' }, 403);
+        return json({ ok: true }, 200, { 'set-cookie': 's=; HttpOnly; SameSite=Strict; Path=/api; Max-Age=0' });
+      }
 
       if (!(await authed(req, env))) return json({ error: 'Please log in' }, 401);
       if (req.method === 'POST' && !allowedOrigin(req)) return json({ error: 'Forbidden' }, 403);
@@ -327,7 +364,9 @@ export default {
       if (route === 'preview' && req.method === 'POST') {
         const { type, item } = await req.json();
         if (!TYPES[type] || !item) return json({ error: 'Preview needs a type and an item' }, 400);
-        const data = await siteData(env);
+        const src = await siteData(env);
+        // Copy the lists: a preview must never write its draft back into the shared cache.
+        const data = { site: src.site, titles: [...src.titles], people: [...src.people], news: [...src.news] };
         const safe = { ...item, slug: item.slug || 'preview' };
         for (const k of ['titles', 'people', 'news']) data[k] = data[k].filter(x => x.slug !== safe.slug);
         data[type] = [safe, ...data[type]];
@@ -372,6 +411,58 @@ export default {
           }
         }
 
+        // What the repo will hold after this save (new content where sent, current content otherwise),
+        // so a save cannot leave a post pointing at an actor or a photo it just removed.
+        const incoming = new Map(files.filter(f => f && !f.delete && DATA.includes(f.path)).map(f => [f.path, f.content]));
+        const after = async file => {
+          if (incoming.has(file)) { try { return JSON.parse(incoming.get(file)); } catch { return null; } }
+          try { return await readFile(env, file, head); }
+          catch (e) { if (e.status === 404) return null; throw e; }
+        };
+        const via = (list, arr) => Array.isArray(arr) ? [...list, ...arr] : list;
+        const lists = async file => { const v = await after(file); return Array.isArray(v) ? v : []; };
+        const draftsAfter = await after('drafts.json');
+        const sets = {
+          titles: via(await lists('titles.json'), draftsAfter?.titles),
+          people: via(await lists('people.json'), draftsAfter?.people),
+          news: via(await lists('news.json'), draftsAfter?.news),
+        };
+        const peopleSlugs = new Set(sets.people.filter(p => p && typeof p.slug === 'string').map(p => p.slug));
+        const danglingCast = [];
+        for (const t of sets.titles) {
+          for (const c of (t && Array.isArray(t.cast) ? t.cast : [])) {
+            if (c && c.person && !peopleSlugs.has(c.person)) danglingCast.push(`${t.slug || '(no URL name)'} names "${c.person}"`);
+          }
+        }
+        if (danglingCast.length) {
+          return json({
+            error: 'Not saved: these posts name a cast member who is not in the actors list. Add the actor, or remove them from those posts first: ' + [...new Set(danglingCast)].slice(0, 4).join(' | '),
+            code: 'DANGLING_CAST',
+          }, 400);
+        }
+        const removedImages = [...deletes, ...files.filter(f => f && f.delete).map(f => f.path)];
+        if (removedImages.length) {
+          const users = new Map();
+          for (const [type, list] of Object.entries(sets)) {
+            for (const it of list) {
+              for (const key of IMG_KEYS[type]) {
+                const v = it && it[key];
+                for (const p of Array.isArray(v) ? v : v ? [v] : []) {
+                  if (!users.has(p)) users.set(p, []);
+                  users.get(p).push(it.title || it.name || it.slug || 'a post');
+                }
+              }
+            }
+          }
+          const blocked = removedImages.filter(p => users.has(p));
+          if (blocked.length) {
+            return json({
+              error: `Not saved: ${blocked[0]} is still used by ${users.get(blocked[0]).slice(0, 3).join(', ')}. Remove it from those posts first.`,
+              code: 'IMAGE_IN_USE', file: blocked[0],
+            }, 400);
+          }
+        }
+
         const entries = [...deletes.map(path => ({ path, mode: '100644', type: 'blob', sha: null }))];
         for (const f of files) {
           if (f.delete) { entries.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
@@ -390,7 +481,8 @@ export default {
       }
 
       if (route === 'restore' && req.method === 'POST') {
-        const { path: which } = await req.json();
+        const body = await req.json().catch(() => ({}));
+        const which = body.path;
         if (!/^backups\/[0-9TZ.\-]+\.json$/.test(which || '')) return json({ error: 'Unknown backup' }, 400);
         const raw = await gh(env, `contents/${which}?ref=${head}`, undefined, undefined, true);
         const snap = JSON.parse(raw);
@@ -402,7 +494,27 @@ export default {
           entries.push({ path: f, mode: '100644', type: 'blob', content });
         }
         const drafts = snap.files?.['drafts.json'] || { titles: [], people: [], news: [] };
-        entries.push({ path: 'drafts.json', mode: '100644', type: 'blob', content: JSON.stringify(drafts, null, 2) + '\n' });
+        const draftsContent = JSON.stringify(drafts, null, 2) + '\n';
+        const draftErrs = validateFile('drafts.json', draftsContent);
+        if (draftErrs.length) return json({ error: `Backup is not valid (drafts.json): ${draftErrs.join(', ')}` }, 400);
+        entries.push({ path: 'drafts.json', mode: '100644', type: 'blob', content: draftsContent });
+
+        // Restoring an empty collection wipes every post of that kind: ask for it like a save does.
+        const confirmEmpty = Array.isArray(body.confirmEmpty) ? body.confirmEmpty : [];
+        for (const f of ['titles.json', 'people.json', 'news.json']) {
+          const next = snap.files?.[f];
+          if (!Array.isArray(next) || next.length || confirmEmpty.includes(f)) continue;
+          let current = [];
+          try { current = await readFile(env, f, head); }
+          catch (e) { if (e.status !== 404) throw e; }
+          if (Array.isArray(current) && current.length) {
+            return json({
+              error: `${f} would go from ${current.length} item(s) to none.`,
+              code: 'EMPTY_COLLECTION', file: f, count: current.length,
+            }, 409);
+          }
+        }
+
         if (env.BACKUP_MODE !== 'off') entries.push({ path: backupName(), mode: '100644', type: 'blob', content: await snapshot(env, head) });
         const sha = await commit(env, head, entries, 'Restore from backup ' + which);
         cache = { at: 0, data: null };
