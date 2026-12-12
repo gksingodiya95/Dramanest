@@ -195,7 +195,7 @@ test('production backups can be listed and restored with a fresh safety snapshot
   seedTitles.forEach(title => { title.cast = []; });
   const seedPeople = JSON.parse((await import('node:fs')).readFileSync(new URL('../people.json', import.meta.url), 'utf8'));
   const S = await startStack({
-    files: { 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-backup-title', title: 'QA Second Backup Title' }]), 'people.json': JSON.stringify(seedPeople) },
+    files: { 'site.json': (await import('node:fs')).readFileSync(new URL('../site.json', import.meta.url), 'utf8'), 'titles.json': JSON.stringify([...seedTitles, { ...seedTitles[0], slug: 'qa-second-backup-title', title: 'QA Second Backup Title' }]), 'people.json': JSON.stringify(seedPeople), 'news.json': (await import('node:fs')).readFileSync(new URL('../news.json', import.meta.url), 'utf8'), 'drafts.json': (await import('node:fs')).readFileSync(new URL('../drafts.json', import.meta.url), 'utf8') },
     mockBranches: ['staging'],
     vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
   });
