@@ -365,6 +365,21 @@ function renderBulk() {
   const picked = [...S.checked];
   bar.replaceChildren(
     el('strong', { text: n + ' selected' }),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
+      if (S.dirty) { toast('Save or discard your pending edits before publishing to the live site.', 6500); return; }
+      const drafts = picked.filter(it => it._draft);
+      if (drafts.length) { toast('Only saved Published posts can be sent to the live site. Remove drafts from the selection.', 6500); return; }
+      const typed = await ask('Publish to live site', 'This sends the selected posts to production main and creates a backup first. Type PUBLISH to confirm.', 'text');
+      if (typed === null) return;
+      if (String(typed).trim() !== 'PUBLISH') { toast('Not confirmed — production was not changed.', 6000); return; }
+      S.busy = true; setState('Publishing to live…');
+      try {
+        const result = await api('publish', { confirm: 'PUBLISH', items: picked.map(it => ({ type: S.tab, slug: it.slug })) });
+        S.checked.clear(); renderAll();
+        toast('Published ' + result.published.length + ' post(s) to ' + result.branch + '. Backup: ' + result.backup + '. Live build may take 1–2 minutes.', 9000);
+      } catch (e) { toast('Production publish failed: ' + e.message, 9000); }
+      finally { S.busy = false; setState(); }
+    } }, 'Publish to live site'),
     el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { picked.forEach(it => { delete it._draft; delete it.publishAt; }); markDirty(); renderAll(); } }, 'Publish'),
     el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { picked.forEach(it => { it._draft = true; }); markDirty(); renderAll(); } }, 'Move to draft'),
     el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
