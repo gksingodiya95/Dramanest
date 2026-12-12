@@ -24,10 +24,11 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
   if (!BIN) return t.skip('no Chrome in this environment');
   const S = await startStack();
   await S.login();
+  let expectedTitleCount;
   {
     const d = (await S.api('data')).body;
     const data = {};
-    const expectedTitleCount = d['titles.json'].length;
+    expectedTitleCount = d['titles.json'].length;
     for (const type of ['titles', 'people', 'news']) data[type] = [...(d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true })), ...d[`${type}.json`]];
     assert.equal((await S.api('commit', { head: d.head, files: commitFiles({ head: d.head, site: d['site.json'], data }) })).status, 200, 'a backup exists so the tools tab has a table');
   }
