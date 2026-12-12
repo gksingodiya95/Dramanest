@@ -97,3 +97,25 @@ jobs:
           printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD --env=""
           printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put GITHUB_TOKEN --env=""
           printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put PROD_GITHUB_TOKEN --env=""
+
+      - name: Smoke-test the live site and Admin API
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 10 --retry-delay 2 --retry-connrefused https://dramaupdates.com/ -o /dev/null
+          curl -fsS --retry 10 --retry-delay 2 --retry-connrefused https://dramaupdates.com/admin.html -o /dev/null
+          health="$(curl -fsS --retry 10 --retry-delay 2 --retry-connrefused https://dramaupdates.com/api/health)"
+          printf '%s' "$health" | node -e '
+            let body = "";
+            process.stdin.on("data", chunk => body += chunk);
+            process.stdin.on("end", () => {
+              const h = JSON.parse(body);
+              const c = h.configured || {};
+              if (c.password !== true || c.githubToken !== true ||
+                  c.repo !== "gksingodiya95/Dramanest" || c.branch !== "main") {
+                console.error("Production Admin API health check failed:", JSON.stringify(c));
+                process.exit(1);
+              }
+              console.log("Live homepage, admin page and authenticated API configuration verified.");
+            });
+          '
