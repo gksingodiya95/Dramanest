@@ -380,6 +380,21 @@ function renderBulk() {
       } catch (e) { toast('Production publish failed: ' + e.message, 9000); }
       finally { S.busy = false; setState(); }
     } }, 'Publish to live site'),
+    el('button', { class: 'btn btn-danger', type: 'button', onclick: async () => {
+      if (S.dirty) { toast('Save or discard pending staging edits before deleting from the live site.', 6500); return; }
+      const drafts = picked.filter(it => it._draft);
+      if (drafts.length) { toast('Only saved Published posts can be deleted from the live site.', 6500); return; }
+      const typed = await ask('Delete from Main Website', 'This permanently removes the selected post(s) from production main and creates a backup first. Staging is not changed. Type DELETE FROM MAIN to confirm.', 'text');
+      if (typed === null) return;
+      if (String(typed).trim() !== 'DELETE FROM MAIN') { toast('Not confirmed — the Main Website was not changed.', 6000); return; }
+      S.busy = true; setState('Deleting from Main Website…');
+      try {
+        const result = await api('delete-production', { confirm: 'DELETE FROM MAIN', items: picked.map(it => ({ type: S.tab, slug: it.slug })) });
+        S.checked.clear(); renderAll();
+        toast('Deleted ' + result.deleted.length + ' post(s) from ' + result.branch + '. Backup: ' + result.backup + '. Live build may take 1–2 minutes. Staging was not changed.', 10000);
+      } catch (e) { toast('Main Website delete failed: ' + e.message, 9000); }
+      finally { S.busy = false; setState(); }
+    } }, 'Delete from Main Website'),
     el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { picked.forEach(it => { delete it._draft; delete it.publishAt; }); markDirty(); renderAll(); } }, 'Publish'),
     el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { picked.forEach(it => { it._draft = true; }); markDirty(); renderAll(); } }, 'Move to draft'),
     el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
