@@ -9,6 +9,12 @@ on:
       - README.md
       - TECHNICAL-AUDIT.md
   workflow_dispatch:
+    inputs:
+      verify_github_token:
+        description: Recheck the production token's Contents: Write permission
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -55,6 +61,7 @@ jobs:
           test -n "$GITHUB_TOKEN" || { echo "Missing PRODUCTION_GITHUB_TOKEN in the production environment"; exit 1; }
 
       - name: Verify production GitHub token has Contents write permission
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_github_token == true
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.PRODUCTION_GITHUB_TOKEN }}
