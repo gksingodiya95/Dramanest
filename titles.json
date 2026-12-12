@@ -1,36 +1,5 @@
 [
   {
-    "slug": "monsoon-letters",
-    "title": "Monsoon Letters",
-    "native": "",
-    "type": "Drama",
-    "country": "India",
-    "year": 2026,
-    "release": "2026-06-21",
-    "episodes": 8,
-    "network": "Sample OTT",
-    "status": "Completed",
-    "genres": [
-      "Romance",
-      "Family"
-    ],
-    "rating": 8.2,
-    "hue": 150,
-    "poster": "",
-    "synopsis": "Sample synopsis. Letters found in an old Kerala post office reconnect two families. Replace with your own write-up.",
-    "watch": "Sample OTT",
-    "cast": [
-      {
-        "person": "priya-menon",
-        "role": "Lead"
-      },
-      {
-        "person": "arjun-rao",
-        "role": "Lead"
-      }
-    ]
-  },
-  {
     "slug": "red-thread-promise",
     "title": "Red Thread Promise",
     "native": "红线之约",
