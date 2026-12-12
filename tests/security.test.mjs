@@ -44,8 +44,9 @@ test('production deploy workflow is manual, main-only, and guards required secre
   assert.match(workflow, /test -n "\$CLOUDFLARE_API_TOKEN"/);
   assert.match(workflow, /test -n "\$ADMIN_PASSWORD"/);
   assert.match(workflow, /test -n "\$GITHUB_TOKEN"/);
-  assert.match(workflow, /secret put GITHUB_TOKEN/);
-  assert.match(workflow, /secret put PROD_GITHUB_TOKEN/);
+  assert.match(workflow, /Verify existing production Worker secrets/);
+  assert.match(workflow, /wrangler secret list/);
+  assert.doesNotMatch(workflow, /wrangler secret put/);
   assert.match(workflow, /Verify production GitHub token has Contents write permission/);
   assert.match(workflow, /git\/refs/);
   assert.match(workflow, /token-permission-check-/);
