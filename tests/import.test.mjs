@@ -15,7 +15,13 @@ function readWorkbook(file) {
 }
 
 test('CSV import: two rows ready, the out-of-range rating is rejected', () => {
-  const rows = readWorkbook(path.join(ROOT, 'samples', 'titles-import.csv'));
+  const csv = [
+    'title,slug,type,country,status,release,year,episodes,genres,cast,rating',
+    'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama","han-seo-yun: Lead",8.4',
+    'Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,"han-seo-yun: Friend",8.1',
+    'Bad Rating,bad-rating,Drama,KR,Upcoming,2027-04-01,2027,8,Drama,,44',
+  ].join('\\n');
+  const rows = readWorkbook2(csv);
   assert.equal(rows.length, 3);
   const { items, errors, skipped } = normaliseRows('titles', rows, existing);
   assert.equal(items.length, 2);
@@ -34,7 +40,13 @@ test('CSV import: two rows ready, the out-of-range rating is rejected', () => {
 });
 
 test('XLSX import: Excel dates and numbers are converted', () => {
-  const rows = readWorkbook(path.join(ROOT, 'samples', 'titles-import.xlsx'));
+  const sheet = XLSX.utils.aoa_to_sheet([
+    ['title','slug','type','country','status','release','year','episodes','genres','cast','rating'],
+    ['Paper Moon','paper-moon','Drama','KR','Completed',new Date('2026-12-01T00:00:00Z'),2026,12,'Romance','han-seo-yun: Lead',8.2],
+    ['Night Ferry','night-ferry','Movie','KR','Completed',new Date('2026-11-01T00:00:00Z'),2026,1,'Thriller','han-seo-yun: Guest',7.9],
+    ['', 'missing-title','Drama','KR','Upcoming',new Date('2027-01-01T00:00:00Z'),2027,8,'Drama','',8],
+  ]);
+  const rows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: true });
   assert.equal(rows.length, 3);
   const { items, errors } = normaliseRows('titles', rows, existing);
   assert.equal(items.length, 2);
@@ -49,7 +61,10 @@ test('XLSX import: Excel dates and numbers are converted', () => {
 });
 
 test('JSON import: news rows keep multi-paragraph bodies', () => {
-  const rows = JSON.parse(fs.readFileSync(path.join(ROOT, 'samples', 'news-import.json'), 'utf8'));
+  const rows = [
+    { title: 'Winter Letters Confirms February Premiere', date: '2027-01-10', category: 'News', summary: 'Premiere details announced', related: 'winter-letters', body: 'First paragraph.\\n\\nSecond paragraph.' },
+    { title: 'Spring Signal Releases New Poster', date: '2027-01-11', category: 'News', summary: 'A new poster is out', related: 'spring-signal', body: 'Poster details.' },
+  ];
   const { items, errors } = normaliseRows('news', rows, []);
   assert.equal(errors.length, 0);
   assert.equal(items.length, 2);
