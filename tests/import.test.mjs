@@ -20,7 +20,7 @@ test('CSV import: two rows ready, the out-of-range rating is rejected', () => {
     'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama","han-seo-yun: Lead",8.4',
     'Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,"han-seo-yun: Friend",8.1',
     'Bad Rating,bad-rating,Drama,KR,Upcoming,2027-04-01,2027,8,Drama,,44',
-  ].join('\\n');
+  ].join('\n');
   const rows = readWorkbook2(csv);
   assert.equal(rows.length, 3);
   const { items, errors, skipped } = normaliseRows('titles', rows, existing);
@@ -62,7 +62,7 @@ test('XLSX import: Excel dates and numbers are converted', () => {
 
 test('JSON import: news rows keep multi-paragraph bodies', () => {
   const rows = [
-    { title: 'Winter Letters Confirms February Premiere', date: '2027-01-10', category: 'News', summary: 'Premiere details announced', related: 'winter-letters', body: 'First paragraph.\\n\\nSecond paragraph.' },
+    { title: 'Winter Letters Confirms February Premiere', date: '2027-01-10', category: 'News', summary: 'Premiere details announced', related: 'winter-letters', body: 'First paragraph.\n\nSecond paragraph.' },
     { title: 'Spring Signal Releases New Poster', date: '2027-01-11', category: 'News', summary: 'A new poster is out', related: 'spring-signal', body: 'Poster details.' },
   ];
   const { items, errors } = normaliseRows('news', rows, []);
