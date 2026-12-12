@@ -26,7 +26,7 @@
   "previews": {
     "vars": {
       "GITHUB_REPO": "gksingodiya95/Dramanest",
-      "GITHUB_BRANCH": "admin-release-safe-2026-12-12"
+      "GITHUB_BRANCH": "production-admin-release-review"
     }
   },
 
@@ -40,7 +40,7 @@
       "name": "dramanest-staging",
       "vars": {
         "GITHUB_REPO": "gksingodiya95/Dramanest",
-        "GITHUB_BRANCH": "admin-release-safe-2026-12-12"
+        "GITHUB_BRANCH": "production-admin-release-review"
       },
       "triggers": { "crons": [] }
     }
