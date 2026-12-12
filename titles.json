@@ -31,33 +31,6 @@
     ]
   },
   {
-    "slug": "kingdom-of-glass",
-    "title": "Kingdom of Glass",
-    "native": "유리의 왕국",
-    "type": "Drama",
-    "country": "South Korea",
-    "year": 2027,
-    "release": "2027-02-14",
-    "episodes": 12,
-    "network": "Sample Network",
-    "status": "Upcoming",
-    "genres": [
-      "Fantasy",
-      "Romance"
-    ],
-    "rating": null,
-    "hue": 265,
-    "poster": "",
-    "synopsis": "Sample synopsis. A glassblower's apprentice is mistaken for a lost princess. Replace with your own write-up.",
-    "watch": "Sample Network",
-    "cast": [
-      {
-        "person": "han-seo-yun",
-        "role": "Lead"
-      }
-    ]
-  },
-  {
     "slug": "red-thread-promise",
     "title": "Red Thread Promise",
     "native": "红线之约",
