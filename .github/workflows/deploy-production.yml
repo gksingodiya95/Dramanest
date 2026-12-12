@@ -86,11 +86,14 @@ jobs:
       - name: Configure production Worker secrets
         shell: bash
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "7ddb269f4cee00ff0b296fcb5c55c8f0"
           ADMIN_PASSWORD: ${{ secrets.PRODUCTION_ADMIN_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.PRODUCTION_GITHUB_TOKEN }}
         run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing CLOUDFLARE_API_TOKEN in the production environment"; exit 1; }
           test -n "$ADMIN_PASSWORD" || { echo "Missing PRODUCTION_ADMIN_PASSWORD in the production environment"; exit 1; }
           test -n "$GITHUB_TOKEN" || { echo "Missing PRODUCTION_GITHUB_TOKEN in the production environment"; exit 1; }
-          printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD
-          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put GITHUB_TOKEN
-          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put PROD_GITHUB_TOKEN
+          printf '%s' "$ADMIN_PASSWORD" | npx wrangler secret put ADMIN_PASSWORD --env=""
+          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put GITHUB_TOKEN --env=""
+          printf '%s' "$GITHUB_TOKEN" | npx wrangler secret put PROD_GITHUB_TOKEN --env=""
