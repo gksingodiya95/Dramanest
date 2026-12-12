@@ -853,9 +853,10 @@ async function restore(b) {
       try { await api('restore', body); break; }
       catch (e) {
         if (e.code !== 'EMPTY_COLLECTION' || attempt > 3) throw e;
-        const ok = await ask('Restore an empty collection?', e.message + ' That removes every post of that kind from the live site.', 'confirm');
-        if (ok === null) throw new Error('Nothing was restored.');
+        const ok = await askDelete('Restore an empty collection?', e.message + ' That removes every post of that kind from the live site.');
+        if (!ok) throw new Error('Nothing was restored.');
         body.confirmEmpty = [...(body.confirmEmpty || []), e.file];
+        body.confirmText = 'DELETE';
       }
     }
     toast('Restored. Reloading…');
@@ -913,6 +914,17 @@ function ask(title, text, kind = 'confirm') {
   });
 }
 
+// Deleting a whole collection: the user has to type the word, a tap is not enough.
+async function askDelete(title, text) {
+  const given = await ask(title, text + ' Type DELETE in capitals to go ahead.', 'text');
+  if (given === null) return false;
+  if (String(given).trim() !== 'DELETE') {
+    toast('Not confirmed — nothing was deleted.', 6000);
+    return false;
+  }
+  return true;
+}
+
 /* ---------------- save ---------------- */
 async function save() {
   if (S.busy) return;
@@ -952,9 +964,10 @@ async function save() {
       try { r = await api('commit', payload); break; }
       catch (e) {
         if (e.code !== 'EMPTY_COLLECTION' || attempt > 3) throw e;
-        const ok = await ask('Delete every post?', e.message + ' This removes all of them from the live site.', 'confirm');
-        if (ok === null) throw new Error('Nothing was deleted.');
+        const ok = await askDelete('Delete every post?', e.message + ' This removes all of them from the live site.');
+        if (!ok) throw new Error('Nothing was deleted.');
         payload.confirmEmpty = [...(payload.confirmEmpty || []), e.file];
+        payload.confirmText = 'DELETE';
       }
     }
     S.head = r.head; S.pending = {}; S.removed.clear(); S.dirty = false;

@@ -236,7 +236,7 @@ test('restoring a backup that would empty a collection needs the same confirmati
   const state = await snapshotState();
 
   // 1: empty the titles, confirmed (this backup holds the ten titles)
-  const emptied = await S.api('commit', { head: state.head, files: commitFiles(state).map(f => (f.path === 'titles.json' ? { ...f, content: '[]\n' } : f)), confirmEmpty: ['titles.json'] });
+  const emptied = await S.api('commit', { head: state.head, files: commitFiles(state).map(f => (f.path === 'titles.json' ? { ...f, content: '[]\n' } : f)), confirmEmpty: ['titles.json'], confirmText: 'DELETE' });
   assert.equal(emptied.status, 200);
   // 2: a second save while empty takes a backup that itself contains no titles
   const emptyState = await snapshotState();
@@ -256,7 +256,12 @@ test('restoring a backup that would empty a collection needs the same confirmati
   assert.equal(refused.body.file, 'titles.json');
   assert.equal(S.mock.json('titles.json').length, 10, 'a refused restore writes nothing');
 
-  const confirmed = await S.api('restore', { path: emptyBackup, confirmEmpty: ['titles.json'] });
+  const barePath = await S.api('restore', { path: emptyBackup, confirmEmpty: ['titles.json'] });
+  assert.equal(barePath.status, 400, 'naming the file without the word must be refused');
+  assert.equal(barePath.body.code, 'CONFIRM_TEXT_REQUIRED');
+  assert.equal(S.mock.json('titles.json').length, 10, 'a refused restore writes nothing');
+
+  const confirmed = await S.api('restore', { path: emptyBackup, confirmEmpty: ['titles.json'], confirmText: 'DELETE' });
   assert.equal(confirmed.status, 200, JSON.stringify(confirmed.body));
   assert.equal(S.mock.json('titles.json').length, 0);
 

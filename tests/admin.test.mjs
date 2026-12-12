@@ -202,29 +202,68 @@ test('a save that duplicates a URL name is rejected', async () => {
   assert.match(r.body.error, /duplicate slug/i);
 });
 
-test('a save that would empty a collection is refused until it is confirmed', async () => {
+test('emptying a collection needs the word DELETE, for saves and for restores', async () => {
   await loggedIn();
   const state = await snapshotState();
   assert.ok(state.data.titles.length > 0, 'fixture needs at least one post');
   const files = commitFiles(state).map(f => (f.path === 'titles.json' ? { ...f, content: '[]\n' } : f));
 
-  const refused = await S.api('commit', { head: state.head, files });
-  assert.equal(refused.status, 409);
-  assert.equal(refused.body.code, 'EMPTY_COLLECTION');
-  assert.equal(refused.body.file, 'titles.json');
-  assert.equal(refused.body.count, state.data.titles.length);
+  // one accidental tap: refused, nothing written
+  const tap = await S.api('commit', { head: state.head, files });
+  assert.equal(tap.status, 409);
+  assert.equal(tap.body.code, 'EMPTY_COLLECTION');
+  assert.equal(tap.body.file, 'titles.json');
+  assert.equal(tap.body.count, state.data.titles.length);
+  assert.equal((await snapshotState()).head, state.head, 'a refused save must write nothing');
 
-  const untouched = await snapshotState();
-  assert.equal(untouched.head, state.head, 'a refused save must write nothing');
-  assert.equal(untouched.data.titles.length, state.data.titles.length);
+  // naming the file is not enough, the word has to be typed
+  const wrongWord = await S.api('commit', { head: state.head, files, confirmEmpty: ['titles.json'], confirmText: 'yes' });
+  assert.equal(wrongWord.status, 400);
+  assert.equal(wrongWord.body.code, 'CONFIRM_TEXT_REQUIRED');
+  assert.equal((await snapshotState()).head, state.head, 'a refused save must write nothing');
 
-  const confirmed = await S.api('commit', { head: state.head, files, confirmEmpty: ['titles.json'] });
+  const confirmed = await S.api('commit', { head: state.head, files, confirmEmpty: ['titles.json'], confirmText: 'DELETE' });
   assert.equal(confirmed.status, 200);
   assert.equal((await snapshotState()).data.titles.length, 0);
 
-  const putBack = await S.api('commit', { head: confirmed.body.head, files: commitFiles(state), confirmEmpty: ['titles.json'] });
+  // the next save writes a backup of the empty state, which restore must not apply silently
+  const empty = await snapshotState();
+  const small = await S.api('commit', {
+    head: empty.head,
+    files: [{ path: 'site.json', content: JSON.stringify({ ...empty.site, tagline: 'QA tagline' }, null, 2) + '\n' }],
+  });
+  assert.equal(small.status, 200);
+  const emptyBackup = small.body.backup;
+  assert.match(emptyBackup, /^backups\/.+\.json$/, 'the save must have written a backup');
+
+  const putBack = await S.api('commit', {
+    head: small.body.head, files: commitFiles(state), confirmEmpty: ['titles.json'], confirmText: 'DELETE',
+  });
   assert.equal(putBack.status, 200);
   assert.equal((await snapshotState()).data.titles.length, state.data.titles.length);
+
+  // restoring that empty backup is guarded exactly like a save
+  const restorePlain = await S.api('restore', { path: emptyBackup });
+  assert.equal(restorePlain.status, 409);
+  assert.equal(restorePlain.body.code, 'EMPTY_COLLECTION');
+  const restoreWrong = await S.api('restore', { path: emptyBackup, confirmEmpty: ['titles.json'], confirmText: 'delete please' });
+  assert.equal(restoreWrong.status, 400);
+  assert.equal(restoreWrong.body.code, 'CONFIRM_TEXT_REQUIRED');
+  assert.equal((await snapshotState()).data.titles.length, state.data.titles.length, 'a refused restore must change nothing');
+
+  const restoreOk = await S.api('restore', { path: emptyBackup, confirmEmpty: ['titles.json'], confirmText: 'DELETE' });
+  assert.equal(restoreOk.status, 200);
+  assert.equal((await snapshotState()).data.titles.length, 0);
+
+  // leave the fixture as it was found
+  const back = await S.api('commit', {
+    head: restoreOk.body.head, files: commitFiles(state), confirmEmpty: ['titles.json'], confirmText: 'DELETE',
+  });
+  assert.equal(back.status, 200);
+  const end = await snapshotState();
+  assert.equal(end.data.titles.length, state.data.titles.length);
+  assert.equal(end.data.people.length, state.data.people.length);
+  assert.equal(end.data.news.length, state.data.news.length);
 });
 
 test('the admin page never stores a GitHub token', async () => {

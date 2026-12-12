@@ -12,6 +12,9 @@ const MAX_BODY = 32 * 1024 * 1024;
 const SESSION_TTL = 28800; // 8 hours, seconds
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/;
 const IMAGE_PATH = /^images\/[a-z0-9][a-z0-9-]{0,110}\.(?:jpg|jpeg|png|webp)$/;
+// Deleting every post of a kind has to be typed out, not just clicked.
+const CONFIRM_WORD = 'DELETE';
+const confirmWordOk = b => String(b && b.confirmText || '').trim() === CONFIRM_WORD;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 // Image fields per collection, used to keep a save from deleting a photo a post still shows.
@@ -396,6 +399,12 @@ export default {
 
         // A save may never quietly wipe a collection: emptying one has to be asked for.
         const confirmEmpty = Array.isArray(b.confirmEmpty) ? b.confirmEmpty : [];
+        if (confirmEmpty.length && !confirmWordOk(b)) {
+          return json({
+            error: `Deleting every post in a collection needs the word ${CONFIRM_WORD}.`,
+            code: 'CONFIRM_TEXT_REQUIRED',
+          }, 400);
+        }
         for (const f of files) {
           if (!f || f.delete || !DATA.includes(f.path)) continue;
           let next; try { next = JSON.parse(f.content); } catch { continue; }
@@ -501,6 +510,12 @@ export default {
 
         // Restoring an empty collection wipes every post of that kind: ask for it like a save does.
         const confirmEmpty = Array.isArray(body.confirmEmpty) ? body.confirmEmpty : [];
+        if (confirmEmpty.length && !confirmWordOk(body)) {
+          return json({
+            error: `Deleting every post in a collection needs the word ${CONFIRM_WORD}.`,
+            code: 'CONFIRM_TEXT_REQUIRED',
+          }, 400);
+        }
         for (const f of ['titles.json', 'people.json', 'news.json']) {
           const next = snap.files?.[f];
           if (!Array.isArray(next) || next.length || confirmEmpty.includes(f)) continue;
