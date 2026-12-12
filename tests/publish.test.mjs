@@ -152,7 +152,7 @@ test('explicit production delete removes only selected records, snapshots main a
   assert.equal(productionAfter.length, productionBefore.length - 1);
   assert.ok(productionBefore.filter(x => x.slug !== selected.slug).every(old => productionAfter.some(now => now.slug === old.slug)));
   assert.deepEqual(S.mock.json('titles.json', 'staging'), stagingBefore, 'production delete never changes staging');
-  assert.match(deleted.body.backup, /^backups\\/.+\\.json$/);
+  assert.match(deleted.body.backup, /^backups\/.+\.json$/);
   const backup = JSON.parse(S.mock.state('main').files.get(deleted.body.backup));
   assert.equal(backup.head, originalHead);
   assert.deepEqual(backup.files['titles.json'], productionBefore);
