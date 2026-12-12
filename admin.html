@@ -850,6 +850,11 @@ function renderTools() {
       el('a', { class: 'btn', href: '/api/export', download: 'dramanest-backup.json' }, 'Download full backup (JSON)'),
       el('button', { class: 'btn btn-ghost', type: 'button', onclick: loadBackups }, 'Show automatic backups')),
     el('div', { id: 'backupList' }),
+    el('h3', { style: 'margin:16px 0 0;font-size:16px', text: 'Main Website — Production backups' }),
+    el('p', { class: 'note', text: 'These backups belong to the Main Website (main branch), not this staging branch. Restoring replaces production content after making a fresh safety backup.' }),
+    el('button', { class: 'btn btn-ghost', type: 'button', onclick: loadProductionBackups }, 'Show Main Website backups'),
+    el('div', { id: 'productionBackupList' }),
+
 
     el('h2', { style: 'margin:16px 0 0;font-size:18px', text: 'How this is wired' }),
     el('ul', { class: 'help' },
@@ -858,6 +863,7 @@ function renderTools() {
       el('li', { text: 'The public site is built from titles.json, people.json and news.json only. drafts.json is never published.' }),
       el('li', { text: 'Scheduled drafts are published by the Worker cron every 15 minutes.' })));
   loadBackups().catch(() => {});
+  loadProductionBackups().catch(() => {});
 }
 
 async function loadBackups() {
@@ -876,6 +882,43 @@ async function loadBackups() {
     box.replaceChildren(el('p', { class: 'note', text: 'Could not load backups: ' + e.message }));
   }
 }
+async function loadProductionBackups() {
+  const box = $('productionBackupList');
+  if (!box) return;
+  box.replaceChildren(el('p', { class: 'note', text: 'Loading Main Website backups…' }));
+  try {
+    const list = await api('production-backups');
+    if (!list.length) return box.replaceChildren(el('p', { class: 'note', text: 'No Production backups found in the Main Branch yet.' }));
+    box.replaceChildren(el('table', { class: 'table' },
+      el('thead', {}, el('tr', {}, el('th', { text: 'Main Website backup' }), el('th', { text: 'Size' }), el('th', { text: '' }))),
+      el('tbody', {}, ...list.slice(0, 20).map(b => el('tr', {},
+        el('td', { text: b.name }),
+        el('td', { text: (b.size / 1024).toFixed(0) + ' KB' }),
+        el('td', {}, el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => restoreProductionBackup(b) }, 'Restore to Main')))))));
+  } catch (e) {
+    box.replaceChildren(el('p', { class: 'note', text: 'Could not load Production backups: ' + e.message }));
+  }
+}
+async function restoreProductionBackup(b) {
+  const typed = await ask('Restore Main Website', `This replaces Main Website content with backup ${b.name}. A fresh safety backup is created first. Type RESTORE MAIN to continue.`, 'text');
+  if (String(typed || '').trim() !== 'RESTORE MAIN') return toast('Not confirmed — Main Website was not changed.', 6000);
+  try {
+    const body = { path: b.path, confirm: 'RESTORE MAIN' };
+    for (let attempt = 0; ; attempt++) {
+      try { await api('restore-production', body); break; }
+      catch (e) {
+        if (e.code !== 'EMPTY_COLLECTION' || attempt > 3) throw e;
+        const ok = await askDelete('Restore an empty Production collection?', e.message + ' This removes every post of that kind from Main Website.');
+        if (!ok) throw new Error('Nothing was restored.');
+        body.confirmEmpty = [...(body.confirmEmpty || []), e.file];
+        body.confirmText = 'DELETE';
+      }
+    }
+    toast('Main Website restored. Safety backup created. Reloading…', 9000);
+    await loadProductionBackups();
+  } catch (e) { toast('Production restore failed: ' + e.message, 9000); }
+}
+
 async function restore(b) {
   if (await ask('Restore backup', `Replace all posts with the content of ${b.name}? The current content is backed up first.`) === null) return;
   try {

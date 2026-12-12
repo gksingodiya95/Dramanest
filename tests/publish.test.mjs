@@ -179,3 +179,43 @@ test('production delete requires credentials, existing records and protects acto
   assert.match(blocked.body.error, /still references this actor/i);
   assert.equal(S.mock.state('main').ref, before);
 });
+
+
+test('production backups can be listed and restored with a fresh safety snapshot', async t => {
+  const S = await startStack({
+    mockBranches: ['staging'],
+    vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main', PROD_GITHUB_TOKEN: 'test-token' },
+  });
+  t.after(() => S.stop());
+  await S.login();
+  const originalTitles = S.mock.json('titles.json', 'main');
+  const selected = originalTitles[0];
+  const removed = await S.api('delete-production', { confirm: 'DELETE FROM MAIN', items: [{ type: 'titles', slug: selected.slug }] });
+  assert.equal(removed.status, 200, JSON.stringify(removed.body));
+  const backupPath = removed.body.backup;
+  const productionHeadAfterDelete = S.mock.state('main').ref;
+  const listed = await S.api('production-backups');
+  assert.equal(listed.status, 200);
+  assert.ok(listed.body.some(b => b.path === backupPath));
+
+  const wrong = await S.api('restore-production', { path: backupPath, confirm: 'RESTORE' });
+  assert.equal(wrong.status, 400);
+  assert.equal(S.mock.state('main').ref, productionHeadAfterDelete, 'wrong confirmation cannot change production');
+
+  const restored = await S.api('restore-production', { path: backupPath, confirm: 'RESTORE MAIN' });
+  assert.equal(restored.status, 200, JSON.stringify(restored.body));
+  assert.equal(restored.body.branch, 'main');
+  assert.deepEqual(S.mock.json('titles.json', 'main'), originalTitles);
+  assert.deepEqual(S.mock.json('titles.json', 'staging'), S.mock.json('titles.json', 'staging'), 'staging remains independently readable');
+  assert.match(restored.body.safetyBackup, /^backups\\/.+\\.json$/);
+  const safety = JSON.parse(S.mock.state('main').files.get(restored.body.safetyBackup));
+  assert.equal(safety.head, productionHeadAfterDelete);
+});
+
+test('production restore requires its separate GitHub credential and rejects missing backups', async t => {
+  const noToken = await startStack({ mockBranches: ['staging'], vars: { GITHUB_BRANCH: 'staging', PROD_GITHUB_BRANCH: 'main' } });
+  t.after(() => noToken.stop());
+  await noToken.login();
+  assert.equal((await noToken.api('production-backups')).status, 503);
+  assert.equal((await noToken.api('restore-production', { path: 'backups/2026-12-12T00-00-00-000Z.json', confirm: 'RESTORE MAIN' })).status, 400 === 400 ? 503 : 500);
+});

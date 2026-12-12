@@ -457,6 +457,52 @@ async function siteData(env) {
   return data;
 }
 
+/* ---------------- production backup restore ---------------- */
+async function restoreProduction(env, which, body) {
+  const token = env.PROD_GITHUB_TOKEN;
+  const productionBranch = env.PROD_GITHUB_BRANCH || 'main';
+  if (!token) throw Object.assign(new Error('Production restore is not configured: PROD_GITHUB_TOKEN is missing.'), { status: 503 });
+  if (!/^backups\/[0-9TZ.\-]+\.json$/.test(which || '')) throw Object.assign(new Error('Unknown production backup.'), { status: 400 });
+  const productionHead = await headAs(env, token, productionBranch);
+  let snap;
+  try { snap = JSON.parse(await ghAs(env, token, `contents/${which}?ref=${productionHead}`, undefined, undefined, true)); }
+  catch (e) { if (e.status === 404) throw Object.assign(new Error('Production backup was not found.'), { status: 404 }); throw e; }
+  if (!snap || !snap.files || typeof snap.files !== 'object') throw Object.assign(new Error('Backup file is malformed.'), { status: 400 });
+  const entries = [];
+  for (const f of ['site.json', 'titles.json', 'people.json', 'news.json']) {
+    if (!Object.prototype.hasOwnProperty.call(snap.files, f) || snap.files[f] == null) {
+      throw Object.assign(new Error('Backup is missing required file: ' + f), { status: 400 });
+    }
+    const content = JSON.stringify(snap.files[f], null, 2) + '\n';
+    const errs = validateFile(f, content);
+    if (errs.length) throw Object.assign(new Error(`Backup is not valid (${f}): ${errs.join(', ')}`), { status: 400 });
+    entries.push({ path: f, mode: '100644', type: 'blob', content });
+  }
+  const drafts = snap.files['drafts.json'] ?? { titles: [], people: [], news: [] };
+  const draftsContent = JSON.stringify(drafts, null, 2) + '\n';
+  const draftErrs = validateFile('drafts.json', draftsContent);
+  if (draftErrs.length) throw Object.assign(new Error('Backup is not valid (drafts.json): ' + draftErrs.join(', ')), { status: 400 });
+  entries.push({ path: 'drafts.json', mode: '100644', type: 'blob', content: draftsContent });
+
+  const confirmEmpty = Array.isArray(body.confirmEmpty) ? body.confirmEmpty : [];
+  if (confirmEmpty.length && !confirmWordOk(body)) {
+    throw Object.assign(new Error(`Deleting every post in a collection needs the word ${CONFIRM_WORD}.`), { status: 400, code: 'CONFIRM_TEXT_REQUIRED' });
+  }
+  for (const f of ['titles.json', 'people.json', 'news.json']) {
+    const next = snap.files[f];
+    if (!Array.isArray(next) || next.length || confirmEmpty.includes(f)) continue;
+    const current = await readFileAs(env, token, f, productionBranch, productionHead).catch(e => { if (e.status === 404) return []; throw e; });
+    if (Array.isArray(current) && current.length) {
+      throw Object.assign(new Error(`${f} would go from ${current.length} item(s) to none.`), { status: 409, code: 'EMPTY_COLLECTION', file: f, count: current.length });
+    }
+  }
+  // Always snapshot the current production state before replacing it.
+  const safetyBackup = backupName();
+  entries.push({ path: safetyBackup, mode: '100644', type: 'blob', content: await snapshotAs(env, token, productionBranch, productionHead) });
+  const head = await commitAs(env, token, productionBranch, productionHead, entries, 'Restore production from backup ' + which);
+  return { ok: true, branch: productionBranch, head, restored: which, safetyBackup };
+}
+
 /* ---------------- router ---------------- */
 const allowedOrigin = req => {
   const origin = req.headers.get('origin');
@@ -520,6 +566,13 @@ export default {
         return new Response(JSON.stringify({ tool: 'dramanest-admin', exportedAt: new Date().toISOString(), head, branch: branchOf(env), files }, null, 2), {
           headers: { 'content-type': 'application/json', 'content-disposition': `attachment; filename="dramanest-backup-${new Date().toISOString().slice(0, 10)}.json"`, 'cache-control': 'no-store' },
         });
+      }
+
+      if (route === 'production-backups') {
+        if (!env.PROD_GITHUB_TOKEN) return json({ error: 'Production backup access is not configured (PROD_GITHUB_TOKEN).' }, 503);
+        const productionBranch = env.PROD_GITHUB_BRANCH || 'main';
+        const list = await ghAs(env, env.PROD_GITHUB_TOKEN, 'contents/backups?ref=' + productionBranch).catch(e => { if (e.status === 404) return []; throw e; });
+        return json(Array.isArray(list) ? list.filter(f => f.type === 'file' && /^\\d{4}-/.test(f.name) && f.name.endsWith('.json')).map(f => ({ name: f.name, path: f.path, size: f.size })).sort((a, b) => b.name.localeCompare(a.name)) : []);
       }
 
       if (route === 'backups') {
@@ -663,6 +716,13 @@ export default {
         const body = await req.json().catch(() => ({}));
         if (body.confirm !== 'DELETE FROM MAIN') return json({ error: 'Type DELETE FROM MAIN to confirm production deletion.' }, 400);
         const result = await deleteSelectedFromProduction(env, body.items);
+        return json(result);
+      }
+
+      if (route === 'restore-production' && req.method === 'POST') {
+        const body = await req.json().catch(() => ({}));
+        if (body.confirm !== 'RESTORE MAIN') return json({ error: 'Type RESTORE MAIN to confirm production restore.' }, 400);
+        const result = await restoreProduction(env, body.path, body);
         return json(result);
       }
 
