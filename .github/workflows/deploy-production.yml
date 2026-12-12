@@ -98,6 +98,9 @@ jobs:
       # that the newest version is not eligible for a secret edit. Deploy preserves
       # existing secret bindings, so verify presence instead of rotating values.
       - name: Verify existing production Worker secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "7ddb269f4cee00ff0b296fcb5c55c8f0"
         run: |
           set -euo pipefail
           secrets="$(npx wrangler secret list)"
