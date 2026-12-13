@@ -52,14 +52,5 @@
     "country": "Thailand",
     "job": "Actor",
     "bio": "Sample profile. Replace with a real, original biography you have written yourself."
-  },
-  {
-    "slug": "arjun-rao",
-    "name": "Arjun Rao",
-    "native": "",
-    "born": "1991-10-09",
-    "country": "India",
-    "job": "Actor",
-    "bio": "Sample profile. Replace with a real, original biography you have written yourself."
   }
 ]
