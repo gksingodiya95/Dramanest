@@ -1,35 +1,5 @@
 [
   {
-    "slug": "red-thread-promise",
-    "title": "Red Thread Promise",
-    "native": "红线之约",
-    "type": "Movie",
-    "country": "China",
-    "year": 2027,
-    "release": "2027-01-20",
-    "episodes": 1,
-    "network": "Cinemas",
-    "status": "Upcoming",
-    "genres": [
-      "Romance"
-    ],
-    "rating": null,
-    "hue": 355,
-    "poster": "",
-    "synopsis": "Synopsis not available yet. We’ll add a description when verified story details are available.",
-    "watch": "Cinemas",
-    "cast": [
-      {
-        "person": "zhao-mei",
-        "role": "Lead"
-      },
-      {
-        "person": "lin-wei",
-        "role": "Lead"
-      }
-    ]
-  },
-  {
     "slug": "xin-liao-zhai",
     "title": "Xin Liao Zhai",
     "native": "新聊斋",
