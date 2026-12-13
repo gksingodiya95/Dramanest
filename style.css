@@ -173,5 +173,5 @@ img.avatar{object-fit:cover;padding:0}
 
 /* Compact responsive logo served as a direct image. */
 .brand{min-width:0;min-height:0;align-items:center;gap:0}
-.brand-logo{display:block;width:168px;height:130px;object-fit:contain;object-position:center;background:transparent}
-@media(max-width:520px){.brand{min-width:0;min-height:0}.brand-logo{width:148px;height:114px}.top-in{gap:10px}}
+.brand-logo{display:block;width:168px;height:168px;object-fit:contain;object-position:center;background:transparent}
+@media(max-width:520px){.brand{min-width:0;min-height:0}.brand-logo{width:148px;height:148px}.top-in{gap:10px}}
