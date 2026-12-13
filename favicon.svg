@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="92" fill="#050505"/>
-<ellipse cx="256" cy="310" rx="224" ry="105" fill="none" stroke="#f00087" stroke-width="20" transform="rotate(-12 256 310)"/>
-<path d="M78 116 330 36Q349 30 358 48l22 48-276 88Z" fill="#fff"/>
-<path d="m135 98 46-15 37 38-46 15Zm94-30 47-15 38 38-47 15Z" fill="#050505"/>
-<path d="M88 166 117 126 139 141 108 183Z" fill="#fff"/>
-<text x="65" y="390" font-family="Arial,sans-serif" font-size="310" font-weight="900" font-style="italic" fill="#fff">D</text>
-<text x="244" y="390" font-family="Arial,sans-serif" font-size="310" font-weight="900" font-style="italic" fill="#f00087">U</text>
-<path d="M329 83 345 126 381 101 393 137 427 113 416 160 348 150Z" fill="#ffe000" stroke="#ffe000" stroke-width="8" stroke-linejoin="round"/>
-<path d="M35 402Q250 475 477 388" fill="none" stroke="#f00087" stroke-width="13" stroke-linecap="round"/>
+<rect width="512" height="512" rx="88" fill="#050505"/>
+<ellipse cx="256" cy="322" rx="215" ry="112" fill="none" stroke="#f00087" stroke-width="17" transform="rotate(-12 256 322)"/>
+<path d="M78 102 360 30Q378 26 387 44L403 81 94 160Z" fill="#fff"/>
+<path d="m144 85 48-13 37 39-48 13Zm100-26 48-13 37 39-48 13Z" fill="#050505"/>
+<text x="42" y="382" font-family="Arial,sans-serif" font-size="278" font-weight="900" font-style="italic" fill="#fff">D</text>
+<text x="238" y="382" font-family="Arial,sans-serif" font-size="278" font-weight="900" font-style="italic" fill="#f00087">U</text>
+<path d="M325 92 342 133 377 109 390 145 423 121 411 166 345 156Z" fill="#ffe000"/>
+<path d="M38 410Q250 473 474 398" fill="none" stroke="#f00087" stroke-width="12" stroke-linecap="round"/>
 </svg>
