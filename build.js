@@ -94,13 +94,18 @@ prose('terms.html', 'Terms of use', `<p>By using ${esc(site.name)}, you agree to
 
 /* ---------- SEO files ---------- */
 const isPlaceholder = value => /sample (?:profile|synopsis|article|list)|replace with (?:a real|real|your own)|fictional actor/i.test(String(value || ''));
-const urls = ['', 'browse.html', 'upcoming.html', 'news.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html',
+const urls = [...new Set(['', 'browse.html', 'upcoming.html', 'news.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html',
   ...titles.filter(t => !isPlaceholder(t.synopsis)).map(t => `titles/${t.slug}.html`),
   ...people.filter(p => !isPlaceholder(p.bio)).map(p => `people/${p.slug}.html`),
-  ...news.filter(n => !isPlaceholder(n.body) && !isPlaceholder(n.summary)).map(n => `news/${n.slug}.html`)];
+  ...news.filter(n => !isPlaceholder(n.body) && !isPlaceholder(n.summary)).map(n => `news/${n.slug}.html`)])];
 const base = site.url.replace(/\/$/, '');
 const canonicalPath = u => u ? u.replace(/\.html$/, '') : '';
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${base}/${canonicalPath(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+const xmlEsc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+const sitemapEntries = urls.map(u => {
+  const loc = `${base}/${canonicalPath(u)}`;
+  return `  <url>\n    <loc>${xmlEsc(loc)}</loc>\n  </url>`;
+});
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nDisallow: /admin.html\nDisallow: /admin\nDisallow: /api/\nSitemap: ${base}/sitemap.xml\n`);
 if (site.adsenseClient) write('ads.txt', `google.com, ${site.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
