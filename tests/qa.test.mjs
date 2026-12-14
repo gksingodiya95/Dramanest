@@ -164,8 +164,8 @@ test('an actor can be added and deleted while nothing points at them', async () 
 test('deleting an actor who is still in a cast is refused and nothing changes', async () => {
   await loggedIn();
   const state = await snapshotState();
-  const used = state.data.titles.flatMap(t => t.cast.map(c => c.person))[0];
-  assert.ok(used, 'the fixture has a title with cast');
+  const used = state.data.people[0].slug;
+  state.data.titles[0].cast = [{ person: used, role: 'QA reference' }];
   const before = S.mock.state().ref;
   state.data.people = state.data.people.filter(p => p.slug !== used);
   const r = await commitState(state);
