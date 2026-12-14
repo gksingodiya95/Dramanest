@@ -81,9 +81,10 @@ test('preview renders the real page template, including cast names from people.j
   const r = await S.api('preview', { type: 'titles', item });
   assert.equal(r.status, 200);
   assert.match(r.body, /Preview Headline Check/);
-  assert.match(r.body, /assets\/style\.css/);
-  assert.match(r.body, /9\.1/, 'rating is rendered');
-  assert.match(r.body, /class="cast"/);\n  assert.match(r.body, new RegExp(d['people.json'][0].name.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\assert.match(r.body, /class="cast"/);')));
+  assert.match(r.body, /assets\\/style\\.css/);
+  assert.match(r.body, /9\\.1/, 'rating is rendered');
+  assert.match(r.body, /class="cast"/);
+  assert.ok(r.body.includes(d['people.json'][0].name), 'the linked actor name is rendered');
 });
 
 test('a save with an impossible rating is rejected and nothing is written', async () => {
@@ -118,7 +119,7 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
   const csvText = [
     'title,slug,type,country,status,release,year,episodes,genres,cast,rating',
     'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama",`${actorSlug}: Lead`,8.4',
-    'Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,`${actorSlug}: Friend`,8.1',
+    `Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,\"${actorSlug}: Friend\",8.1`,
     'Bad Rating,bad-rating,Drama,KR,Upcoming,2027-04-01,2027,8,Drama,,44',
   ].join('\n');
   const csvBook = XLSX.read(csvText, { type: 'string' });
