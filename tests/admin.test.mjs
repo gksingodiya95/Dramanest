@@ -81,8 +81,8 @@ test('preview renders the real page template, including cast names from people.j
   const r = await S.api('preview', { type: 'titles', item });
   assert.equal(r.status, 200);
   assert.match(r.body, /Preview Headline Check/);
-  assert.match(r.body, /assets\\/style\\.css/);
-  assert.match(r.body, /9\\.1/, 'rating is rendered');
+  assert.ok(r.body.includes('assets/style.css'));
+  assert.ok(r.body.includes('9.1'), 'rating is rendered');
   assert.match(r.body, /class="cast"/);
   assert.ok(r.body.includes(d['people.json'][0].name), 'the linked actor name is rendered');
 });
