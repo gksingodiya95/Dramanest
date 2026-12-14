@@ -152,7 +152,7 @@ test('an actor can be added and deleted while nothing points at them', async () 
   start.data.people.push(extra);
   const added = await commitState(start);
   assert.equal(added.status, 200, JSON.stringify(added.body));
-  assert.equal(S.mock.json('people.json').length, 11);
+  assert.equal(S.mock.json('people.json').length, INITIAL_COUNTS.people + 1);
 
   const withActor = await snapshotState();
   withActor.data.people = withActor.data.people.filter(p => p.slug !== 'qa-temp-actor');
@@ -193,7 +193,7 @@ test('an unused photo can be uploaded and deleted', async () => {
 test('deleting a photo a post still shows is refused', async () => {
   await loggedIn();
   const state = await snapshotState();
-  const used = state.data.news.find(n => n.image)?.image;
+  const used = state.data.news.find(n => typeof n.image === 'string' && n.image.startsWith('images/'))?.image;
   assert.ok(used, 'a news post has an uploaded image');
   const before = S.mock.state().ref;
   const r = await S.api('commit', { head: state.head, files: commitFiles(state), deletes: [used] });
