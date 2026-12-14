@@ -423,9 +423,6 @@ async function deleteSelectedFromProduction(env, selections) {
       throw Object.assign(new Error('One or more selected posts were not found on the Main Website. Nothing was deleted.'), { status: 404 });
     }
     const remaining = current.filter(item => !slugs.has(item.slug));
-    if (!remaining.length) {
-      throw Object.assign(new Error('This would delete the entire ' + type + ' collection. Use a separately reviewed full-collection restore/delete process.'), { status: 409 });
-    }
     remainingLists[type] = remaining;
     deleted.push(...found.map(item => ({ type, slug: item.slug })));
     entries.push({ path: file, mode: '100644', type: 'blob', content: JSON.stringify(remaining, null, 2) + '\n' });
@@ -437,6 +434,11 @@ async function deleteSelectedFromProduction(env, selections) {
   for (const title of titles) for (const cast of (Array.isArray(title.cast) ? title.cast : [])) {
     if (cast?.person && !peopleSlugs.has(cast.person)) {
       throw Object.assign(new Error('Cannot delete actor ' + cast.person + ': a production drama still references this actor. Remove the cast reference or update that drama first.'), { status: 409 });
+    }
+  }
+  for (const [type, remaining] of Object.entries(remainingLists)) {
+    if (!remaining.length) {
+      throw Object.assign(new Error('This would delete the entire ' + type + ' collection. Use a separately reviewed full-collection restore/delete process.'), { status: 409 });
     }
   }
 
