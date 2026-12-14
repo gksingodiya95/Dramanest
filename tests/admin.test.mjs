@@ -77,13 +77,13 @@ test('/api/data returns every data file plus the commit head', async () => {
 test('preview renders the real page template, including cast names from people.json', async () => {
   await loggedIn();
   const d = (await S.api('data')).body;
-  const item = { ...d['titles.json'][0], title: 'Preview Headline Check', slug: 'preview-headline-check', rating: 9.1 };
+  const item = { ...d['titles.json'][0], title: 'Preview Headline Check', slug: 'preview-headline-check', rating: 9.1, castDetails: [], cast: [{ person: d['people.json'][0].slug, role: 'Lead' }] };
   const r = await S.api('preview', { type: 'titles', item });
   assert.equal(r.status, 200);
   assert.match(r.body, /Preview Headline Check/);
   assert.match(r.body, /assets\/style\.css/);
   assert.match(r.body, /9\.1/, 'rating is rendered');
-  assert.match(r.body, /class="cast"/);
+  assert.match(r.body, /class="cast"/);\n  assert.match(r.body, new RegExp(d['people.json'][0].name.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\assert.match(r.body, /class="cast"/);')));
 });
 
 test('a save with an impossible rating is rejected and nothing is written', async () => {
@@ -113,12 +113,12 @@ test('cross-site POSTs are refused', async () => {
 test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async () => {
   await loggedIn();
   const state = await snapshotState();
-  const existing = state.data.titles.map(t => t.slug);
+  const existing = state.data.titles.map(t => t.slug);\n  const actorSlug = state.data.people[0].slug;
 
   const csvText = [
     'title,slug,type,country,status,release,year,episodes,genres,cast,rating',
-    'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama","han-seo-yun: Lead",8.4',
-    'Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,"han-seo-yun: Friend",8.1',
+    'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama",`${actorSlug}: Lead`,8.4',
+    'Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,`${actorSlug}: Friend`,8.1',
     'Bad Rating,bad-rating,Drama,KR,Upcoming,2027-04-01,2027,8,Drama,,44',
   ].join('\n');
   const csvBook = XLSX.read(csvText, { type: 'string' });
@@ -127,8 +127,8 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
 
   const sheet = XLSX.utils.aoa_to_sheet([
     ['title','slug','type','country','status','release','year','episodes','genres','cast','rating'],
-    ['Paper Moon','paper-moon','Drama','KR','Completed',new Date('2026-12-01T00:00:00Z'),2026,12,'Romance','han-seo-yun: Lead',8.2],
-    ['Night Ferry','night-ferry','Movie','KR','Completed',new Date('2026-11-01T00:00:00Z'),2026,1,'Thriller','han-seo-yun: Guest',7.9],
+    ['Paper Moon','paper-moon','Drama','KR','Completed',new Date('2026-12-01T00:00:00Z'),2026,12,'Romance',`${actorSlug}: Lead`,8.2],
+    ['Night Ferry','night-ferry','Movie','KR','Completed',new Date('2026-11-01T00:00:00Z'),2026,1,'Thriller',`${actorSlug}: Guest`,7.9],
     ['', 'missing-title','Drama','KR','Upcoming',new Date('2027-01-01T00:00:00Z'),2027,8,'Drama','',8],
   ]);
   const xlsxRows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: true });
