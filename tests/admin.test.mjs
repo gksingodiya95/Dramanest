@@ -114,7 +114,8 @@ test('cross-site POSTs are refused', async () => {
 test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async () => {
   await loggedIn();
   const state = await snapshotState();
-  const existing = state.data.titles.map(t => t.slug);\n  const actorSlug = state.data.people[0].slug;
+  const existing = state.data.titles.map(t => t.slug);
+  const actorSlug = state.data.people[0].slug;
 
   const csvText = [
     'title,slug,type,country,status,release,year,episodes,genres,cast,rating',
