@@ -169,7 +169,7 @@ test('deleting an actor who is still in a cast is refused and nothing changes', 
   const before = S.mock.state().ref;
   state.data.people = state.data.people.filter(p => p.slug !== used);
   const r = await commitState(state);
-  assert.equal(r.status, 400);
+  assert.equal(r.status, 409);
   assert.equal(r.body.code, 'DANGLING_CAST');
   assert.match(r.body.error, new RegExp(used));
   assert.equal(S.mock.state().ref, before, 'a refused save writes nothing');
