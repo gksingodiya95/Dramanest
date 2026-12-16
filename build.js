@@ -79,6 +79,16 @@ for (const t of titles) write(`titles/${t.slug}.html`, titlePage(t));
 for (const p of people) write(`people/${p.slug}.html`, personPage(p));
 for (const n of news) write(`news/${n.slug}.html`, newsPage(n));
 
+/* ---------- ratings index ---------- */
+const ratedTitles = titles.filter(t => t.rating != null).sort((a, b) => Number(b.rating) - Number(a.rating) || byDateDesc(a, b));
+write('ratings.html', page({
+  rel: 'ratings.html', title: 'Top rated dramas & movies', desc: 'Browse Asian dramas and movies ranked by their editorial ratings.', nav: 'ratings',
+  body: `<h1 class="page-title">Top Rated</h1>
+<p class="lede">Dramas and movies ranked by our editorial scores, from highest to lowest.</p>
+<div class="grid">${ratedTitles.map(t => card(t, '')).join('')}</div>
+${ratedTitles.length ? '' : '<p class="empty">No ratings available yet.</p>'}${ad()}`
+}));
+
 /* ---------- news index ---------- */
 write('news.html', page({
   rel: 'news.html', title: 'Drama & movie news', desc: 'Latest Asian drama and movie news: casting, ratings, release dates and lists.', nav: 'news',
@@ -94,7 +104,7 @@ prose('terms.html', 'Terms of use', `<p>By using ${esc(site.name)}, you agree to
 
 /* ---------- SEO files ---------- */
 const isPlaceholder = value => /sample (?:profile|synopsis|article|list)|replace with (?:a real|real|your own)|fictional actor/i.test(String(value || ''));
-const urls = [...new Set(['', 'browse.html', 'upcoming.html', 'news.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html',
+const urls = [...new Set(['', 'browse.html', 'upcoming.html', 'ratings.html', 'news.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html',
   ...titles.filter(t => !isPlaceholder(t.synopsis)).map(t => `titles/${t.slug}.html`),
   ...people.filter(p => !isPlaceholder(p.bio)).map(p => `people/${p.slug}.html`),
   ...news.filter(n => !isPlaceholder(n.body) && !isPlaceholder(n.summary)).map(n => `news/${n.slug}.html`)])];
