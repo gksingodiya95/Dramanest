@@ -211,6 +211,7 @@ const el = (tag, props = {}, ...kids) => {
 
 const TABS = [
   { id: 'titles', label: 'Dramas & Movies' },
+  { id: 'ratings', label: 'Ratings' },
   { id: 'people', label: 'Actors' },
   { id: 'news', label: 'News' },
   { id: 'images', label: 'Images' },
@@ -220,7 +221,7 @@ const TABS = [
 
 const S = {
   head: '', branch: 'main', site: {}, data: { titles: [], people: [], news: [] }, loaded: {},
-  tab: 'titles', sel: -1, dirty: false, checked: new Set(),
+  tab: 'titles', ratingMode: false, sel: -1, dirty: false, checked: new Set(),
   pending: {}, removed: new Set(), q: '', status: '', busy: false, previewItem: null,
 };
 
@@ -294,13 +295,15 @@ function renderTabs() {
   for (const t of TABS) {
     const count = TYPES[t.id] ? S.data[t.id].filter(x => x._draft).length : 0;
     tabs.append(el('button', {
-      class: 'btn' + (S.tab === t.id ? '' : ' btn-ghost'), type: 'button',
+      class: 'btn' + ((S.tab === t.id || (t.id === 'ratings' && S.ratingMode)) ? '' : ' btn-ghost'), type: 'button',
       onclick: () => switchTab(t.id),
     }, t.label, count ? el('span', { class: 'badge draft', style: 'margin-left:6px' }, count + (count === 1 ? ' draft' : ' drafts')) : null));
   }
 }
 function switchTab(id) {
-  S.tab = id; S.sel = -1; S.checked.clear();
+  S.ratingMode = id === 'ratings';
+  S.tab = S.ratingMode ? 'titles' : id;
+  S.sel = -1; S.checked.clear();
   renderAll();
 }
 function renderAll() {
@@ -324,13 +327,15 @@ function statusOf(it) {
 }
 function visibleItems() {
   const q = S.q.trim().toLowerCase();
-  return S.data[S.tab].filter(it => {
+  const items = S.data[S.tab].filter(it => {
     const st = statusOf(it);
     if (S.status && st.key !== S.status && !(S.status === 'draft' && st.key === 'sched')) return false;
     if (!q) return true;
     const hay = [it.title, it.name, it.native, it.slug, it.category, it.country].filter(Boolean).join(' ').toLowerCase();
     return hay.includes(q);
   });
+  if (S.ratingMode) items.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || String(a.title || '').localeCompare(String(b.title || '')));
+  return items;
 }
 function renderList() {
   const box = $('list'), items = visibleItems(), type = S.tab;
@@ -341,7 +346,7 @@ function renderList() {
     const meta = [];
     meta.push(el('span', { class: 'badge ' + st.key }, st.label));
     if (st.key === 'sched') meta.push(el('span', { text: new Date(it.publishAt).toLocaleString() }));
-    else if (type === 'titles') meta.push(el('span', { text: [it.status, it.year].filter(Boolean).join(' · ') }));
+    else if (type === 'titles') meta.push(el('span', { text: [it.status, it.year, S.ratingMode ? (it.rating == null ? 'Not rated' : '★ ' + Number(it.rating).toFixed(1) + '/10') : ''].filter(Boolean).join(' · ') }));
     else if (type === 'news') meta.push(el('span', { text: it.date || '' }));
     else meta.push(el('span', { text: it.job || '' }));
     const cb = el('input', { type: 'checkbox', 'aria-label': 'Select post', onclick: e => e.stopPropagation(), onchange: e => { if (e.target.checked) S.checked.add(it); else S.checked.delete(it); renderBulk(); } });
@@ -355,7 +360,9 @@ function renderList() {
       el('button', { class: 'btn btn-ghost', type: 'button', style: 'padding:5px 9px;font-size:12px;flex:none', onclick: e => { e.stopPropagation(); S.sel = idx; renderList(); renderForm(); $('formPane').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 'Edit')));
   });
   if (!items.length) box.append(el('p', { class: 'note', text: 'No posts here yet.' }));
-  $('countNote').textContent = `${items.length} of ${S.data[type].length} shown · ${S.data[type].filter(x => x._draft).length} draft(s)`;
+  $('countNote').textContent = S.ratingMode
+    ? `${items.length} titles · ${items.filter(x => x.rating != null).length} rated · ${items.filter(x => x.rating == null).length} awaiting rating`
+    : `${items.length} of ${S.data[type].length} shown · ${S.data[type].filter(x => x._draft).length} draft(s)`;
   renderBulk();
 }
 
