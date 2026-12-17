@@ -86,11 +86,18 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
         };
       })()`);
       assert.equal(app.over, 0, 'no sideways scroll at ' + w + 'px');
-      assert.equal(app.tabs, 6, 'all six tabs are present');
+      assert.equal(app.tabs, 7, 'all seven tabs are present, including Ratings');
       assert.equal(app.rows, expectedTitleCount, 'all titles are listed at ' + w + 'px');
       assert.notEqual(app.primaryBg, app.ghostBg, 'secondary buttons must look different from the primary one');
       assert.equal(app.hiddenImages, 0, 'the Images panel stays hidden on another tab');
       assert.equal(app.hiddenImport, 0, 'the Import panel stays hidden on another tab');
+
+      await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).click()`);
+      await sleep(300);
+      const ratings = await evaluate(`(() => ({ active: [...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).classList.contains('btn-ghost') === false, count: document.querySelectorAll('.rowline').length, ratingField: [...document.querySelectorAll('#formPane label')].some(l => l.textContent.includes('Rating 0-10')) }))()`);
+      assert.ok(ratings.active, 'Ratings tab is selected');
+      assert.equal(ratings.count, expectedTitleCount, 'Ratings lists all titles so unrated titles can be scored');
+      assert.ok(ratings.ratingField, 'Ratings tab exposes the editable 0–10 rating field');
 
       await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /Settings/.test(b.textContent)).click()`);
       await sleep(1800);
