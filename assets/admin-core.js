@@ -35,6 +35,15 @@ export const TYPES = {
       { key: 'slug', label: 'URL name', kind: 'text' },
     ],
   },
+  ratings: {
+    file: 'ratings.json', label: 'title', photo: 'image', noun: 'ratings report',
+    fields: [
+      { key: 'title', label: 'Report title', kind: 'text', required: true, wide: true },
+      { key: 'date', label: 'Date', kind: 'date', required: true },
+      { key: 'summary', label: 'Ratings report paragraph', kind: 'textarea', wide: true },
+      { key: 'slug', label: 'URL name', kind: 'text' },
+    ],
+  },
   news: {
     file: 'news.json', label: 'title', photo: 'image', noun: 'news post',
     fields: [
@@ -66,6 +75,7 @@ export function blank(type) {
     titles: { slug: '', title: '', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', release: t, year: +t.slice(0, 4), episodes: 16, network: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
     people: { slug: '', name: '', native: '', job: 'Actor', country: 'South Korea', born: '', bio: '', photo: '', gallery: [] },
     news: { slug: '', title: '', date: t, category: 'News', summary: '', related: [], body: '', image: '', gallery: [] },
+    ratings: { slug: '', title: '', date: t, summary: '', episodes: [{ episode: 'Episode 1', nationwide: '', seoul: '' }], image: '' },
   }[type];
 }
 
@@ -97,6 +107,13 @@ export function validateItem(type, x) {
   if (type === 'people') {
     if (!String(x.name || '').trim()) errs.push('name is required');
     if (x.photo && !IMAGE.test(x.photo)) errs.push('photo path is not allowed');
+  }
+  if (type === 'ratings') {
+    if (!String(x.title || '').trim()) errs.push('report title is required');
+    if (!realDate(x.date || '')) errs.push('date must be a real date');
+    if (typeof x.summary !== 'string') errs.push('report paragraph must be text');
+    if (!Array.isArray(x.episodes) || !x.episodes.length || x.episodes.some(e => !e || !String(e.episode || '').trim() || !String(e.nationwide ?? '').trim() || !String(e.seoul ?? '').trim())) errs.push('each episode needs episode number, nationwide and Seoul ratings');
+    if (x.image && !IMAGE.test(x.image)) errs.push('image path is not allowed');
   }
   if (type === 'news') {
     if (!String(x.title || '').trim()) errs.push('headline is required');
@@ -268,6 +285,7 @@ export function csvTemplate(type) {
   const sample = {
     titles: { title: 'Example Drama', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', release: '2027-03-01', year: '2027', episodes: '16', network: 'tvN', rating: '', director: '', genres: 'Romance, Comedy', watch: 'Netflix', cast: 'han-seo-yun: Lead; park-ji-hoon: Second lead', synopsis: 'One or two sentences in your own words.', seoTitle: '', seoDesc: '', slug: '' },
     people: { name: 'Example Actor', native: '', job: 'Actor', country: 'South Korea', born: '1995-04-12', bio: 'Short original biography.', seoTitle: '', seoDesc: '', slug: '' },
+    ratings: { title: 'Example ratings report', date: today(), summary: 'Ratings summary paragraph.', slug: '', episodes: [] },
     news: { title: 'Example headline', date: today(), category: 'News', summary: 'One line summary', related: 'example-drama', body: 'First paragraph.\n\nSecond paragraph.', seoTitle: '', seoDesc: '', slug: '' },
   }[type];
   const esc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
