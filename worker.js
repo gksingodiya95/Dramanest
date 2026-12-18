@@ -743,7 +743,7 @@ export default {
         const raw = await gh(env, `contents/${which}?ref=${head}`, undefined, undefined, true);
         const snap = JSON.parse(raw);
         const entries = [];
-        for (const f of ['site.json', 'titles.json', 'people.json', 'news.json']) {
+        for (const f of ['site.json', 'titles.json', 'people.json', 'news.json', 'ratings.json']) {
           const content = JSON.stringify(snap.files?.[f], null, 2) + '\n';
           const errs = validateFile(f, content);
           if (errs.length) return json({ error: `Backup is not valid (${f}): ${errs.join(', ')}` }, 400);
