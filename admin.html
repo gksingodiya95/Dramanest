@@ -193,7 +193,7 @@
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" defer></script>
 <script type="module">
-import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core.js';
+import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core.js?v=ratings-v3';
 
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -220,7 +220,7 @@ const TABS = [
 ];
 
 const S = {
-  head: '', branch: 'main', site: {}, data: { titles: [], people: [], news: [] }, loaded: {},
+  head: '', branch: 'main', site: {}, data: { titles: [], people: [], news: [], ratings: [] }, loaded: {},
   tab: 'titles', ratingMode: false, sel: -1, dirty: false, checked: new Set(),
   pending: {}, removed: new Set(), q: '', status: '', busy: false, previewItem: null,
 };
@@ -293,7 +293,7 @@ async function load() {
 function renderTabs() {
   const tabs = $('tabs'); tabs.replaceChildren();
   for (const t of TABS) {
-    const count = TYPES[t.id] ? S.data[t.id].filter(x => x._draft).length : 0;
+    const count = TYPES[t.id] ? (S.data[t.id] || []).filter(x => x._draft).length : 0;
     tabs.append(el('button', {
       class: 'btn' + ((S.tab === t.id || (t.id === 'ratings' && S.ratingMode)) ? '' : ' btn-ghost'), type: 'button',
       onclick: () => switchTab(t.id),
@@ -327,7 +327,7 @@ function statusOf(it) {
 }
 function visibleItems() {
   const q = S.q.trim().toLowerCase();
-  const items = S.data[S.tab].filter(it => {
+  const items = (S.data[S.tab] || []).filter(it => {
     const st = statusOf(it);
     if (S.status && st.key !== S.status && !(S.status === 'draft' && st.key === 'sched')) return false;
     if (!q) return true;
