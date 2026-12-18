@@ -10,9 +10,9 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(ROOT,
 const DATA = fs.existsSync(path.join(ROOT, 'data', 'site.json')) ? path.join(ROOT, 'data') : ROOT;
 const ASSETS = fs.existsSync(path.join(ROOT, 'assets', 'style.css')) ? path.join(ROOT, 'assets') : ROOT;
 const read = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-const site = read('site.json'), titles = read('titles.json'), people = read('people.json'), news = read('news.json');
+const site = read('site.json'), titles = read('titles.json'), people = read('people.json'), news = read('news.json'), ratings = fs.existsSync(path.join(DATA, 'ratings.json')) ? read('ratings.json') : [];
 
-const { poster, card, ad, page, rating, newsItem, titlePage, personPage, newsPage, byDateDesc, P } = makeRenderer({ site, titles, people, news });
+const { poster, card, ad, page, rating, newsItem, titlePage, personPage, newsPage, byDateDesc, P } = makeRenderer({ site, titles, people, news, ratings });
 
 fs.rmSync(OUT, { recursive: true, force: true });
 function write(rel, html) { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html); }
@@ -78,15 +78,16 @@ write('upcoming.html', page({
 for (const t of titles) write(`titles/${t.slug}.html`, titlePage(t));
 for (const p of people) write(`people/${p.slug}.html`, personPage(p));
 for (const n of news) write(`news/${n.slug}.html`, newsPage(n));
+for (const r of ratings) write(`ratings/${r.slug}.html`, makeRenderer({ site, titles, people, news, ratings }).ratingPage(r));
 
 /* ---------- ratings index ---------- */
-const ratedTitles = titles.filter(t => t.rating != null).sort((a, b) => Number(b.rating) - Number(a.rating) || byDateDesc(a, b));
+const ratingReports = [...ratings].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 write('ratings.html', page({
-  rel: 'ratings.html', title: 'Top rated dramas & movies', desc: 'Browse Asian dramas and movies ranked by their editorial ratings.', nav: 'ratings',
-  body: `<h1 class="page-title">Top Rated</h1>
-<p class="lede">Dramas and movies ranked by our editorial scores, from highest to lowest.</p>
-<div class="grid">${ratedTitles.map(t => card(t, '')).join('')}</div>
-${ratedTitles.length ? '' : '<p class="empty">No ratings available yet.</p>'}${ad()}`
+  rel: 'ratings.html', title: 'TV drama episode ratings', desc: 'Episode-by-episode nationwide and Seoul television ratings reports.', nav: 'ratings',
+  body: `<h1 class="page-title">Drama Ratings</h1>
+<p class="lede">Episode ratings by Nationwide and Seoul audience measurements.</p>
+<div class="news-list news-wide">${ratingReports.map(r => `<article class="article"><p class="eyebrow">${fmtDate(r.date)}</p><h2>${esc(r.title)}</h2>${r.summary ? `<p class="lede">${esc(r.summary)}</p>` : ''}<div style="overflow-x:auto"><table class="films"><thead><tr><th>Drama</th><th>Episode</th><th>Nationwide Rating</th><th>Seoul Rating</th></tr></thead><tbody>${(r.episodes || []).map(e => `<tr><td>${esc(e.drama || r.title)}</td><td>${esc(e.episode)}</td><td>${esc(e.nationwide)}%</td><td>${esc(e.seoul)}%</td></tr>`).join('')}</tbody></table></div>${r.image ? `<img class="article-img" src="${esc(r.image)}" alt="${esc(r.title)} ratings chart" loading="lazy">` : ''}</article>`).join('')}</div>
+${ratingReports.length ? '' : '<p class="empty">No ratings reports published yet.</p>'}${ad()}`
 }));
 
 /* ---------- news index ---------- */
@@ -107,7 +108,8 @@ const isPlaceholder = value => /sample (?:profile|synopsis|article|list)|replace
 const urls = [...new Set(['', 'browse.html', 'upcoming.html', 'ratings.html', 'news.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html',
   ...titles.filter(t => !isPlaceholder(t.synopsis)).map(t => `titles/${t.slug}.html`),
   ...people.filter(p => !isPlaceholder(p.bio)).map(p => `people/${p.slug}.html`),
-  ...news.filter(n => !isPlaceholder(n.body) && !isPlaceholder(n.summary)).map(n => `news/${n.slug}.html`)])];
+  ...news.filter(n => !isPlaceholder(n.body) && !isPlaceholder(n.summary)).map(n => `news/${n.slug}.html`),
+  ...ratings.map(r => `ratings/${r.slug}.html`)])];
 const base = site.url.replace(/\/$/, '');
 const canonicalPath = u => u ? u.replace(/\.html$/, '') : '';
 const xmlEsc = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
