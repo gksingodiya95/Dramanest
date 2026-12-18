@@ -75,7 +75,7 @@ export function blank(type) {
     titles: { slug: '', title: '', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', release: t, year: +t.slice(0, 4), episodes: 16, network: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
     people: { slug: '', name: '', native: '', job: 'Actor', country: 'South Korea', born: '', bio: '', photo: '', gallery: [] },
     news: { slug: '', title: '', date: t, category: 'News', summary: '', related: [], body: '', image: '', gallery: [] },
-    ratings: { slug: '', title: '', date: t, summary: '', episodes: [{ episode: 'Episode 1', nationwide: '', seoul: '' }], image: '' },
+    ratings: { slug: '', title: '', date: t, summary: '', episodes: [{ drama: '', episode: 'Episode 1', nationwide: '', seoul: '' }], image: '' },
   }[type];
 }
 
@@ -112,7 +112,7 @@ export function validateItem(type, x) {
     if (!String(x.title || '').trim()) errs.push('report title is required');
     if (!realDate(x.date || '')) errs.push('date must be a real date');
     if (typeof x.summary !== 'string') errs.push('report paragraph must be text');
-    if (!Array.isArray(x.episodes) || !x.episodes.length || x.episodes.some(e => !e || !String(e.episode || '').trim() || !String(e.nationwide ?? '').trim() || !String(e.seoul ?? '').trim())) errs.push('each episode needs episode number, nationwide and Seoul ratings');
+    if (!Array.isArray(x.episodes) || !x.episodes.length || x.episodes.some(e => !e || !String(e.drama || '').trim() || !String(e.episode || '').trim() || !String(e.nationwide ?? '').trim() || !String(e.seoul ?? '').trim())) errs.push('each episode needs episode number, nationwide and Seoul ratings');
     if (x.image && !IMAGE.test(x.image)) errs.push('image path is not allowed');
   }
   if (type === 'news') {
