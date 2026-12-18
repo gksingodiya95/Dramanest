@@ -538,14 +538,17 @@ function ratingsEpisodesBlock(it) {
   const draw = () => {
     grid.replaceChildren();
     it.episodes.forEach((ep, i) => {
+      const drama = el('input', { type: 'text', placeholder: 'Drama name' }); drama.value = ep.drama || '';
       const episode = el('input', { type: 'text', placeholder: 'Episode number / range' }); episode.value = ep.episode || '';
+      drama.oninput = () => { ep.drama = drama.value; markDirty(); };
       const nationwide = el('input', { type: 'text', placeholder: 'e.g. 4.2%' }); nationwide.value = ep.nationwide ?? '';
       const seoul = el('input', { type: 'text', placeholder: 'e.g. 4.2%' }); seoul.value = ep.seoul ?? '';
       episode.oninput = () => { ep.episode = episode.value; markDirty(); };
       nationwide.oninput = () => { ep.nationwide = nationwide.value; markDirty(); };
       seoul.oninput = () => { ep.seoul = seoul.value; markDirty(); };
       const row = el('div', { class: 'fgrid', style: 'grid-template-columns:1fr 1fr' },
-        el('label', {}, 'Episode', episode),
+        el('label', { class: 'wide' }, 'Drama Name', drama),
+        el('label', { class: 'wide' }, 'Episode', episode),
         el('span', { style: 'grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px' },
           el('label', {}, 'Nationwide Rating', nationwide),
           el('label', {}, 'Seoul Rating', seoul)));
@@ -554,7 +557,7 @@ function ratingsEpisodesBlock(it) {
     });
   };
   draw();
-  box.append(grid, el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it.episodes.push({ episode: '', nationwide: '', seoul: '' }); markDirty(); draw(); } }, '+ Add Episode'));
+  box.append(grid, el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it.episodes.push({ drama: '', episode: '', nationwide: '', seoul: '' }); markDirty(); draw(); } }, '+ Add Episode'));
   return box;
 }
 
