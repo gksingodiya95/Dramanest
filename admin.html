@@ -301,8 +301,8 @@ function renderTabs() {
   }
 }
 function switchTab(id) {
-  S.ratingMode = id === 'ratings';
-  S.tab = S.ratingMode ? 'titles' : id;
+  S.ratingMode = false;
+  S.tab = id;
   S.sel = -1; S.checked.clear();
   renderAll();
 }
@@ -334,7 +334,7 @@ function visibleItems() {
     const hay = [it.title, it.name, it.native, it.slug, it.category, it.country].filter(Boolean).join(' ').toLowerCase();
     return hay.includes(q);
   });
-  if (S.ratingMode) items.sort((a, b) => (b.rating ?? -1) - (a.rating ?? -1) || String(a.title || '').localeCompare(String(b.title || '')));
+  if (S.ratingMode) items.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   return items;
 }
 function renderList() {
@@ -346,7 +346,8 @@ function renderList() {
     const meta = [];
     meta.push(el('span', { class: 'badge ' + st.key }, st.label));
     if (st.key === 'sched') meta.push(el('span', { text: new Date(it.publishAt).toLocaleString() }));
-    else if (type === 'titles') meta.push(el('span', { text: [it.status, it.year, S.ratingMode ? (it.rating == null ? 'Not rated' : '★ ' + Number(it.rating).toFixed(1) + '/10') : ''].filter(Boolean).join(' · ') }));
+    else if (type === 'titles') meta.push(el('span', { text: [it.status, it.year].filter(Boolean).join(' · ') }));
+    else if (type === 'ratings') meta.push(el('span', { text: `${it.date || ''} · ${(it.episodes || []).length} episode rating(s)` }));
     else if (type === 'news') meta.push(el('span', { text: it.date || '' }));
     else meta.push(el('span', { text: it.job || '' }));
     const cb = el('input', { type: 'checkbox', 'aria-label': 'Select post', onclick: e => e.stopPropagation(), onchange: e => { if (e.target.checked) S.checked.add(it); else S.checked.delete(it); renderBulk(); } });
@@ -360,9 +361,7 @@ function renderList() {
       el('button', { class: 'btn btn-ghost', type: 'button', style: 'padding:5px 9px;font-size:12px;flex:none', onclick: e => { e.stopPropagation(); S.sel = idx; renderList(); renderForm(); $('formPane').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, 'Edit')));
   });
   if (!items.length) box.append(el('p', { class: 'note', text: 'No posts here yet.' }));
-  $('countNote').textContent = S.ratingMode
-    ? `${items.length} titles · ${items.filter(x => x.rating != null).length} rated · ${items.filter(x => x.rating == null).length} awaiting rating`
-    : `${items.length} of ${S.data[type].length} shown · ${S.data[type].filter(x => x._draft).length} draft(s)`;
+  $('countNote').textContent = `${items.length} of ${S.data[type].length} shown · ${S.data[type].filter(x => x._draft).length} draft(s)`;
   renderBulk();
 }
 
@@ -464,6 +463,7 @@ function renderForm() {
 
   pane.append(photoBlock(it, type));
   pane.append(fieldsBlock(it, type));
+  if (type === 'ratings') pane.append(ratingsEpisodesBlock(it));
   pane.append(publishBlock(it, type));
   pane.append(el('div', { class: 'schedbox' },
     el('button', { class: 'btn', type: 'button', onclick: save }, 'Save changes'),
@@ -527,6 +527,35 @@ function fieldsBlock(it, type) {
   const wrap = el('div', { style: 'display:flex;flex-direction:column;gap:10px' }, g);
   if (type === 'titles') wrap.append(el('p', { class: 'note', text: 'Cast: add the actor in the Actors tab first, then write their slug here.' }));
   return wrap;
+}
+
+
+function ratingsEpisodesBlock(it) {
+  const box = el('div', { class: 'card' });
+  box.append(el('h3', { text: 'Episode Ratings' }), el('p', { class: 'note', text: 'Nationwide rating on the left and Seoul rating on the right.' }));
+  it.episodes ||= [];
+  const grid = el('div', { style: 'display:flex;flex-direction:column;gap:10px' });
+  const draw = () => {
+    grid.replaceChildren();
+    it.episodes.forEach((ep, i) => {
+      const episode = el('input', { type: 'text', placeholder: 'Episode number / range' }); episode.value = ep.episode || '';
+      const nationwide = el('input', { type: 'text', placeholder: 'e.g. 4.2%' }); nationwide.value = ep.nationwide ?? '';
+      const seoul = el('input', { type: 'text', placeholder: 'e.g. 4.2%' }); seoul.value = ep.seoul ?? '';
+      episode.oninput = () => { ep.episode = episode.value; markDirty(); };
+      nationwide.oninput = () => { ep.nationwide = nationwide.value; markDirty(); };
+      seoul.oninput = () => { ep.seoul = seoul.value; markDirty(); };
+      const row = el('div', { class: 'fgrid', style: 'grid-template-columns:1fr 1fr' },
+        el('label', {}, 'Episode', episode),
+        el('span', { style: 'grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px' },
+          el('label', {}, 'Nationwide Rating', nationwide),
+          el('label', {}, 'Seoul Rating', seoul)));
+      grid.append(el('div', { class: 'photo-block' }, row,
+        el('button', { class: 'btn btn-danger', type: 'button', onclick: () => { it.episodes.splice(i,1); markDirty(); draw(); } }, 'Remove episode')));
+    });
+  };
+  draw();
+  box.append(grid, el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it.episodes.push({ episode: '', nationwide: '', seoul: '' }); markDirty(); draw(); } }, '+ Add Episode'));
+  return box;
 }
 
 function publishBlock(it, type) {
