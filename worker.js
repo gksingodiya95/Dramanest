@@ -3,8 +3,8 @@
 // All GitHub access happens here, server-side: the browser never sees a token.
 import { makeRenderer } from './lib/render.mjs';
 
-const DATA = ['site.json', 'titles.json', 'people.json', 'news.json', 'drafts.json'];
-const TYPES = { titles: 'titles.json', people: 'people.json', news: 'news.json' };
+const DATA = ['site.json', 'titles.json', 'people.json', 'news.json', 'ratings.json', 'drafts.json'];
+const TYPES = { titles: 'titles.json', people: 'people.json', news: 'news.json', ratings: 'ratings.json' };
 const STATUSES = ['Airing', 'Completed', 'Upcoming'];
 const KINDS = ['Drama', 'Movie'];
 const MAX_FILES = 40;
@@ -18,7 +18,7 @@ const confirmWordOk = b => String(b && b.confirmText || '').trim() === CONFIRM_W
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 // Image fields per collection, used to keep a save from deleting a photo a post still shows.
-const IMG_KEYS = { titles: ['poster', 'thumb', 'gallery'], people: ['photo', 'gallery'], news: ['image', 'gallery'] };
+const IMG_KEYS = { titles: ['poster', 'thumb', 'gallery'], people: ['photo', 'gallery'], news: ['image', 'gallery'], ratings: ['image'] };
 
 const enc = new TextEncoder();
 const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
@@ -172,6 +172,13 @@ function validateItem(type, x, draft = false) {
     if (x.born !== undefined && x.born !== null && x.born !== '' && !realDate(x.born)) errs.push('date of birth must be a real date (YYYY-MM-DD)');
     if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
     if (!optStr(x.bio, 4000)) errs.push('bio too long');
+  }
+  if (type === 'ratings') {
+    if (!str(x.title, 200)) errs.push('report title is required');
+    if (!realDate(x.date)) errs.push('date must be a real date (YYYY-MM-DD)');
+    if (typeof x.summary !== 'string' || x.summary.length > 12000) errs.push('summary must be text');
+    if (!Array.isArray(x.episodes) || !x.episodes.length || x.episodes.length > 100 || !x.episodes.every(e => e && str(e.episode, 80) && optStr(e.nationwide, 40) && optStr(e.seoul, 40) && str(e.nationwide,40) && str(e.seoul,40))) errs.push('episodes need episode, Nationwide and Seoul ratings');
+    if (!imageRef(x.image)) errs.push('image path is not allowed');
   }
   if (type === 'news') {
     if (!str(x.title, 200)) errs.push('headline is required');
@@ -454,7 +461,7 @@ async function siteData(env) {
   if (cache.data && Date.now() - cache.at < 30000) return cache.data;
   const head = await headOf(env);
   const data = { site: await readFile(env, 'site.json', head) };
-  for (const f of ['titles', 'people', 'news']) data[f] = await readFile(env, f + '.json', head).catch(e => { if (e.status === 404) return []; throw e; });
+  for (const f of ['titles', 'people', 'news', 'ratings']) data[f] = await readFile(env, f + '.json', head).catch(e => { if (e.status === 404) return []; throw e; });
   cache = { at: Date.now(), data };
   return data;
 }
@@ -471,7 +478,7 @@ async function restoreProduction(env, which, body) {
   catch (e) { if (e.status === 404) throw Object.assign(new Error('Production backup was not found.'), { status: 404 }); throw e; }
   if (!snap || !snap.files || typeof snap.files !== 'object') throw Object.assign(new Error('Backup file is malformed.'), { status: 400 });
   const entries = [];
-  for (const f of ['site.json', 'titles.json', 'people.json', 'news.json']) {
+  for (const f of ['site.json', 'titles.json', 'people.json', 'news.json', 'ratings.json']) {
     if (!Object.prototype.hasOwnProperty.call(snap.files, f) || snap.files[f] == null) {
       throw Object.assign(new Error('Backup is missing required file: ' + f), { status: 400 });
     }
@@ -480,7 +487,7 @@ async function restoreProduction(env, which, body) {
     if (errs.length) throw Object.assign(new Error(`Backup is not valid (${f}): ${errs.join(', ')}`), { status: 400 });
     entries.push({ path: f, mode: '100644', type: 'blob', content });
   }
-  const drafts = snap.files['drafts.json'] ?? { titles: [], people: [], news: [] };
+  const drafts = snap.files['drafts.json'] ?? { titles: [], people: [], news: [], ratings: [] };
   const draftsContent = JSON.stringify(drafts, null, 2) + '\n';
   const draftErrs = validateFile('drafts.json', draftsContent);
   if (draftErrs.length) throw Object.assign(new Error('Backup is not valid (drafts.json): ' + draftErrs.join(', ')), { status: 400 });
@@ -552,7 +559,7 @@ export default {
         const out = { head, branch: branchOf(env) };
         for (const f of DATA) {
           try { out[f] = await readFile(env, f, head); }
-          catch (e) { if (f === 'drafts.json' && e.status === 404) out[f] = { titles: [], people: [], news: [] }; else throw e; }
+          catch (e) { if (f === 'drafts.json' && e.status === 404) out[f] = { titles: [], people: [], news: [], ratings: [] }; else throw e; }
         }
         return json(out);
       }
@@ -587,12 +594,12 @@ export default {
         if (!TYPES[type] || !item) return json({ error: 'Preview needs a type and an item' }, 400);
         const src = await siteData(env);
         // Copy the lists: a preview must never write its draft back into the shared cache.
-        const data = { site: src.site, titles: [...src.titles], people: [...src.people], news: [...src.news] };
+        const data = { site: src.site, titles: [...src.titles], people: [...src.people], news: [...src.news], ratings: [...(src.ratings || [])] };
         const safe = { ...item, slug: item.slug || 'preview' };
-        for (const k of ['titles', 'people', 'news']) data[k] = data[k].filter(x => x.slug !== safe.slug);
+        for (const k of ['titles', 'people', 'news', 'ratings']) data[k] = data[k].filter(x => x.slug !== safe.slug);
         data[type] = [safe, ...data[type]];
         const R = makeRenderer(data);
-        const html = type === 'titles' ? R.titlePage(safe) : type === 'people' ? R.personPage(safe) : R.newsPage(safe);
+        const html = type === 'titles' ? R.titlePage(safe) : type === 'people' ? R.personPage(safe) : type === 'ratings' ? R.ratingPage(safe) : R.newsPage(safe);
         return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
       }
 
@@ -653,6 +660,7 @@ export default {
           titles: via(await lists('titles.json'), draftsAfter?.titles),
           people: via(await lists('people.json'), draftsAfter?.people),
           news: via(await lists('news.json'), draftsAfter?.news),
+          ratings: via(await lists('ratings.json'), draftsAfter?.ratings),
         };
         const peopleSlugs = new Set(sets.people.filter(p => p && typeof p.slug === 'string').map(p => p.slug));
         const danglingCast = [];
@@ -741,7 +749,7 @@ export default {
           if (errs.length) return json({ error: `Backup is not valid (${f}): ${errs.join(', ')}` }, 400);
           entries.push({ path: f, mode: '100644', type: 'blob', content });
         }
-        const drafts = snap.files?.['drafts.json'] || { titles: [], people: [], news: [] };
+        const drafts = snap.files?.['drafts.json'] || { titles: [], people: [], news: [], ratings: [] };
         const draftsContent = JSON.stringify(drafts, null, 2) + '\n';
         const draftErrs = validateFile('drafts.json', draftsContent);
         if (draftErrs.length) return json({ error: `Backup is not valid (drafts.json): ${draftErrs.join(', ')}` }, 400);
