@@ -68,10 +68,24 @@ write('browse.html', page({
 }));
 
 /* ---------- upcoming ---------- */
+const upcomingGroup = t => {
+  if (t.type === 'Movie') return 'Others';
+  const explicit = String(t.upcomingCategory || '').toLowerCase();
+  if (explicit.includes('k-drama') || explicit === 'k') return 'K-Drama';
+  if (explicit.includes('c-drama') || explicit === 'c') return 'C-Drama';
+  if (explicit === 'others' || explicit === 'other') return 'Others';
+  const country = String(t.country || '').toLowerCase();
+  if (country.includes('korea')) return 'K-Drama';
+  if (country.includes('china')) return 'C-Drama';
+  return 'Others';
+};
+const upcomingSections = ['K-Drama', 'C-Drama', 'Others'].map(group => {
+  const items = upcoming.filter(t => upcomingGroup(t) === group);
+  return `<section class="sec"><div class="sec-head"><h2>${group === 'Others' ? 'Other Upcoming Dramas' : 'Upcoming ' + group + 's'}</h2><span class="meta">${items.length} titles</span></div>${items.length ? `<div class="up-grid">${items.map(t => `<a class="up-card" href="titles/${t.slug}.html">${poster(t, '')}<div><time datetime="${t.release}">${fmtDate(t.release)}</time><h3>${esc(t.title)}</h3><p class="meta">${esc(t.country)} · ${t.type} · ${esc(t.network)}</p><span class="countdown" data-date="${t.release}"></span></div></a>`).join('')}</div>` : '<p class="empty">No upcoming titles yet.</p>'}</section>`;
+}).join('');
 write('upcoming.html', page({
-  rel: 'upcoming.html', title: 'Upcoming dramas & movies', desc: 'Release calendar for upcoming Asian dramas and movies, with countdowns.', nav: 'upcoming',
-  body: `<h1 class="page-title">Upcoming releases</h1>
-<div class="up-grid">${upcoming.map(t => `<a class="up-card" href="titles/${t.slug}.html">${poster(t, '')}<div><time datetime="${t.release}">${fmtDate(t.release)}</time><h3>${esc(t.title)}</h3><p class="meta">${esc(t.country)} · ${t.type} · ${esc(t.network)}</p><span class="countdown" data-date="${t.release}"></span></div></a>`).join('')}</div>${ad()}`
+  rel: 'upcoming.html', title: 'Upcoming dramas & movies', desc: 'Upcoming Korean, Chinese and other Asian dramas and movies, grouped by category.', nav: 'upcoming',
+  body: `<h1 class="page-title">Upcoming Releases</h1><p class="lede">Explore upcoming Korean dramas, Chinese dramas and other releases.</p>${upcomingSections}${ad()}`
 }));
 
 /* ---------- title / person / news pages (shared renderer) ---------- */
