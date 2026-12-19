@@ -375,3 +375,52 @@ body{
   .poster{background:var(--surface)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important}
   .article-img{box-shadow:0 8px 22px rgba(0,0,0,.3)!important}
 }
+
+
+/* Balanced lightweight 3D polish: CSS-only, no layout shifts or JS animation. */
+:root{
+  --du-depth-shadow:0 10px 24px rgba(20,32,48,.10),0 2px 5px rgba(20,32,48,.06);
+  --du-depth-shadow-hover:0 16px 30px rgba(20,32,48,.14),0 5px 10px rgba(20,32,48,.08);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --du-depth-shadow:0 12px 26px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.18);
+    --du-depth-shadow-hover:0 18px 34px rgba(0,0,0,.38),0 5px 12px rgba(0,0,0,.22);
+  }
+}
+.card,.up-card,.person,.news-item,.article-img,.detail>.poster,.hero{
+  box-shadow:var(--du-depth-shadow);
+}
+.card,.up-card,.person,.news-item,.nav a,.detail>.poster,.hero .poster{
+  transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease;
+}
+.poster{
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .card{transform-style:preserve-3d;perspective:900px}
+  .card:hover{transform:translateY(-3px) rotateX(1deg);box-shadow:var(--du-depth-shadow-hover)}
+  .card:hover .poster{transform:translateZ(8px);box-shadow:var(--du-depth-shadow-hover)}
+  .up-card:hover,.person:hover{transform:translateY(-2px);box-shadow:var(--du-depth-shadow-hover)}
+  .news-item:hover{transform:translateY(-1px);box-shadow:var(--du-depth-shadow-hover)}
+  .hero .poster:hover,.detail>.poster:hover{transform:perspective(900px) rotateY(-2deg) translateY(-2px)}
+  .nav a:hover{transform:translateY(-1px)}
+}
+.hero,.up-card,.person,.filters,.facts div,.unit-cast-row{
+  border:1px solid var(--line);
+}
+.news-item.has-img img,.article-img{
+  box-shadow:var(--du-depth-shadow);
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+  .card,.up-card,.person,.news-item,.nav a,.detail>.poster,.hero .poster{
+    transition:none!important;
+  }
+  .card:hover,.up-card:hover,.person:hover,.news-item:hover,.nav a:hover{
+    transform:none!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
