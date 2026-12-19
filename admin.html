@@ -544,6 +544,22 @@ function fieldsBlock(it, type) {
 
 function castManagerBlock(it) {
   it.cast ||= [];
+  // One-time migration: preserve older castDetails entries and create actor profiles when needed.
+  if (!it.cast.length && Array.isArray(it.castDetails) && it.castDetails.length) {
+    it.cast = it.castDetails.map(c => {
+      const name = String(c.name || '').trim();
+      let actor = S.data.people.find(p => String(p.name || '').trim().toLowerCase() === name.toLowerCase());
+      if (!actor && name) {
+        let slug = slugify(name), n = 2;
+        while (S.data.people.some(p => p.slug === slug)) slug = slugify(name) + '-' + n++;
+        actor = { slug, name, native: '', job: 'Actor', country: '', born: '', bio: '', photo: c.photo || '', gallery: [] };
+        S.data.people.push(actor);
+      }
+      return { person: actor?.slug || '', role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: c.character || '', photo: c.photo || '' };
+    });
+    delete it.castDetails;
+    markDirty();
+  }
   it.cast = it.cast.map(c => ({ ...c, role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: c.character || '', photo: c.photo || '' }));
   const box = el('div', { class: 'card' });
   box.append(el('h3', { text: 'Cast Management' }), el('p', { class: 'note', text: 'Select actors from the Actors tab. Add a character name and an optional drama-specific photo for each actor.' }));
