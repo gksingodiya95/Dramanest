@@ -1110,6 +1110,15 @@ async function save() {
     toast('Not saved: ' + missing.join(', ') + ' did not load from the site. Reload the page, then try again.', 9000);
     return;
   }
+  // Ignore only untouched, newly-added rows with no required name. They must not block saving other posts.
+  let skippedEmpty = 0;
+  for (const type of Object.keys(TYPES)) {
+    const key = TYPES[type].label;
+    const before = S.data[type].length;
+    S.data[type] = S.data[type].filter(it => !(it._new && !String(it[key] || '').trim()));
+    skippedEmpty += before - S.data[type].length;
+  }
+  if (S.sel >= 0 && !S.data[S.tab][S.sel]) S.sel = -1;
   for (const title of S.data.titles) title.cast = (title.cast || []).filter(c => c.person);
   const problems = [];
   for (const type of Object.keys(TYPES)) {
@@ -1150,7 +1159,7 @@ async function save() {
     }
     S.head = r.head; S.pending = {}; S.removed.clear(); S.dirty = false;
     await load();
-    toast('Saved. The site updates in 1–2 minutes.' + (r.backup ? ' Backup: ' + r.backup.replace('backups/', '') : ''), 6000);
+    toast('Saved. The site updates in 1–2 minutes.' + (skippedEmpty ? ` Skipped ${skippedEmpty} empty new item(s).` : '') + (r.backup ? ' Backup: ' + r.backup.replace('backups/', '') : ''), 7000);
   } catch (e) {
     toast('Not saved: ' + e.message + ' Your edits are still here.', 9000);
   } finally {
