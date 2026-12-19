@@ -92,12 +92,19 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
       assert.equal(app.hiddenImages, 0, 'the Images panel stays hidden on another tab');
       assert.equal(app.hiddenImport, 0, 'the Import panel stays hidden on another tab');
 
+      // The 0–10 editor belongs to a drama/movie record; the separate Ratings tab
+      // manages episode-rating reports with Nationwide and Seoul fields.
+      await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /Dramas & Movies/.test(b.textContent)).click()`);
+      await sleep(150);
+      await evaluate(`document.querySelector('.rowline button').click()`);
+      await sleep(150);
+      const titleRating = await evaluate(`[...document.querySelectorAll('#formPane label')].some(l => l.textContent.includes('Rating 0-10'))`);
+      assert.ok(titleRating, 'Dramas & Movies editor exposes the editable 0–10 score');
       await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).click()`);
-      await sleep(300);
-      const ratings = await evaluate(`(() => ({ active: [...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).classList.contains('btn-ghost') === false, count: document.querySelectorAll('.rowline').length, ratingField: [...document.querySelectorAll('#formPane label')].some(l => l.textContent.includes('Rating 0-10')) }))()`);
+      await sleep(250);
+      const ratings = await evaluate(`(() => ({ active: [...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).classList.contains('btn-ghost') === false, reportForm: document.querySelector('#formPane')?.textContent.includes('Episode Ratings') }))()`);
       assert.ok(ratings.active, 'Ratings tab is selected');
-      assert.equal(ratings.count, expectedTitleCount, 'Ratings lists all titles so unrated titles can be scored');
-      assert.ok(ratings.ratingField, 'Ratings tab exposes the editable 0–10 rating field');
+      assert.ok(ratings.reportForm, 'Ratings tab exposes the episode ratings report editor');
 
       await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /Settings/.test(b.textContent)).click()`);
       await sleep(1800);
