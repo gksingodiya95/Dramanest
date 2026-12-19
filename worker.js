@@ -673,7 +673,7 @@ export default {
           return json({
             error: 'Not saved: these posts name a cast member who is not in the actors list. Add the actor, or remove them from those posts first: ' + [...new Set(danglingCast)].slice(0, 4).join(' | '),
             code: 'DANGLING_CAST',
-          }, 400);
+          }, 409);
         }
         const removedImages = [...deletes, ...files.filter(f => f && f.delete).map(f => f.path)];
         if (removedImages.length) {
