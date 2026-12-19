@@ -88,7 +88,7 @@ const ratingReports = [...ratings].sort((a, b) => (b.date || '').localeCompare(a
 write('ratings.html', page({
   rel: 'ratings.html', title: 'TV drama episode ratings', desc: 'Episode-by-episode nationwide and Seoul television ratings reports.', nav: 'ratings',
   body: `<h1 class="page-title">Drama Ratings</h1>
-<p class="lede">Episode ratings by Nationwide and Seoul audience measurements.</p>
+
 <div class="news-list news-wide">${ratingReports.map(r => `<article class="article"><p class="eyebrow">${fmtDate(r.date)}</p><h2><a href="ratings/${esc(r.slug)}">${esc(r.title)}</a></h2>${r.image ? `<a href="ratings/${esc(r.slug)}"><img class="article-img" src="${esc(r.image)}" alt="${esc(r.title)} ratings chart" loading="lazy"></a>` : ''}<div style="overflow-x:auto"><table class="films"><thead><tr><th>Drama</th><th>Episode</th><th>Nationwide Rating</th><th>Seoul Rating</th></tr></thead><tbody>${(r.episodes || []).map(e => `<tr><td>${esc(e.drama)}</td><td>${esc(e.episode)}</td><td>${esc(e.nationwide)}%</td><td>${esc(e.seoul)}%</td></tr>`).join('')}</tbody></table></div>${r.summary ? `<p class="lede">${esc(r.summary)}</p>` : ''}</article>`).join('')}</div>
 ${ratingReports.length ? '' : '<p class="empty">No ratings reports published yet.</p>'}${ad()}`
 }));
