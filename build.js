@@ -47,24 +47,13 @@ ${ad()}
 </section>`
 }));
 
-/* ---------- browse (client-side filter over all titles) ---------- */
-const countries = [...new Set(titles.map(t => t.country))].sort();
-const genres = [...new Set(titles.flatMap(t => t.genres))].sort();
-const opt = (v, l = v) => `<option value="${esc(v)}">${esc(l)}</option>`;
+/* ---------- browse: clean title grid; the global header search stays available ---------- */
 write('browse.html', page({
-  rel: 'browse.html', title: 'Browse dramas & movies', desc: 'Browse and filter Asian dramas and movies by country, genre, status and rating.', nav: 'browse',
+  rel: 'browse.html', title: 'Browse dramas & movies', desc: 'Browse Asian dramas and movies.', nav: 'browse',
   body: `<h1 class="page-title">Browse</h1>
-<form class="filters" id="filters">
-  <label>Search<input id="f-q" name="q" type="search" placeholder="Title or actor"></label>
-  <label>Type<select id="f-type" name="type">${opt('', 'All')}${opt('Drama')}${opt('Movie')}</select></label>
-  <label>Country<select id="f-country" name="country">${opt('', 'All')}${countries.map(c => opt(c)).join('')}</select></label>
-  <label>Genre<select id="f-genre" name="genre">${opt('', 'All')}${genres.map(g => opt(g)).join('')}</select></label>
-  <label>Status<select id="f-status" name="status">${opt('', 'All')}${opt('Airing')}${opt('Completed')}${opt('Upcoming')}</select></label>
-  <label>Sort<select id="f-sort" name="sort">${opt('new', 'Newest')}${opt('rating', 'Highest rated')}${opt('az', 'A to Z')}</select></label>
-</form>
-<p class="count" id="count"></p>
-<div class="grid" id="results">${[...titles].sort(byDateDesc).map(t => `<div data-item='${esc(JSON.stringify({ title: t.title, native: t.native, type: t.type, country: t.country, genres: t.genres, status: t.status, rating: t.rating, release: t.release, cast: t.cast.map(c => P[c.person]?.name || '') }))}'>${card(t, '')}</div>`).join('')}</div>
-<p class="empty" id="empty" hidden>No titles match these filters. Clear a filter to see more.</p>`
+<p class="lede">Explore dramas and movies.</p>
+<div class="grid">${[...titles].sort(byDateDesc).map(t => card(t, '')).join('')}</div>
+${titles.length ? '' : '<p class="empty">No titles available yet.</p>'}${ad()}`
 }));
 
 /* ---------- upcoming ---------- */
