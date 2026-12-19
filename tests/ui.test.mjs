@@ -101,7 +101,9 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
       const titleRating = await evaluate(`[...document.querySelectorAll('#formPane label')].some(l => l.textContent.includes('Rating 0-10'))`);
       assert.ok(titleRating, 'Dramas & Movies editor exposes the editable 0–10 score');
       await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).click()`);
-      await sleep(250);
+      await sleep(150);
+      await evaluate(`document.querySelector('.rowline button').click()`);
+      await sleep(150);
       const ratings = await evaluate(`(() => ({ active: [...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).classList.contains('btn-ghost') === false, reportForm: document.querySelector('#formPane')?.textContent.includes('Episode Ratings') }))()`);
       assert.ok(ratings.active, 'Ratings tab is selected');
       assert.ok(ratings.reportForm, 'Ratings tab exposes the episode ratings report editor');
