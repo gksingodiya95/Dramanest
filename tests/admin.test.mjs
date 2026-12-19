@@ -119,7 +119,7 @@ test('CSV + XLSX + JSON imports are saved, as drafts and as live posts', async (
 
   const csvText = [
     'title,slug,type,country,status,release,year,episodes,genres,cast,rating',
-    'Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama",`${actorSlug}: Lead`,8.4',
+    `Winter Letters,winter-letters,Drama,KR,Upcoming,2027-02-14,2027,12,"Romance, Drama",${actorSlug}: Lead,8.4`,
     `Spring Signal,spring-signal,Drama,KR,Upcoming,2027-03-01,2027,8,Romance,\"${actorSlug}: Friend\",8.1`,
     'Bad Rating,bad-rating,Drama,KR,Upcoming,2027-04-01,2027,8,Drama,,44',
   ].join('\n');
