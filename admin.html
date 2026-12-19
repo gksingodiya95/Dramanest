@@ -478,6 +478,7 @@ function renderForm() {
 
   pane.append(photoBlock(it, type));
   pane.append(fieldsBlock(it, type));
+  if (type === 'titles') pane.append(castManagerBlock(it));
   if (type === 'ratings') pane.append(ratingsEpisodesBlock(it));
   pane.append(publishBlock(it, type));
   pane.append(el('div', { class: 'schedbox' },
@@ -530,20 +531,67 @@ function fieldsBlock(it, type) {
     } else if (f.kind === 'date') input = el('input', { type: 'date' });
     else if (f.kind === 'num') input = el('input', { type: 'number', step: 'any', inputmode: 'decimal' });
     else input = el('input', { type: 'text' });
-    input.value = f.kind === 'list' ? (it[f.key] || []).join(', ')
-      : f.kind === 'cast' ? (it[f.key] || []).map(c => c.person + ': ' + c.role).join('\n')
-        : (it[f.key] ?? '');
+    input.value = f.kind === 'list' ? (it[f.key] || []).join(', ') : (it[f.key] ?? '');
     input.oninput = () => setField(it, type, f, input);
     const label = el('label', { class: f.wide || f.kind === 'textarea' ? 'wide' : '' }, f.label, input);
-    if (f.key === 'cast') label.append(el('span', { class: 'hint', text: 'Actor slugs are in the Actors tab, e.g. han-seo-yun: Lead' }));
     if (f.key === 'slug') label.append(el('span', { class: 'hint', text: 'Used in the page URL. Changing it changes the link.' }));
     g.append(label);
   }
   const wrap = el('div', { style: 'display:flex;flex-direction:column;gap:10px' }, g);
-  if (type === 'titles') wrap.append(el('p', { class: 'note', text: 'Cast: add the actor in the Actors tab first, then write their slug here.' }));
   return wrap;
 }
 
+
+function castManagerBlock(it) {
+  it.cast ||= [];
+  // One-time migration: preserve older castDetails entries and create actor profiles when needed.
+  if (!it.cast.length && Array.isArray(it.castDetails) && it.castDetails.length) {
+    it.cast = it.castDetails.map(c => {
+      const name = String(c.name || '').trim();
+      let actor = S.data.people.find(p => String(p.name || '').trim().toLowerCase() === name.toLowerCase());
+      if (!actor && name) {
+        let slug = slugify(name), n = 2;
+        while (S.data.people.some(p => p.slug === slug)) slug = slugify(name) + '-' + n++;
+        actor = { slug, name, native: '', job: 'Actor', country: '', born: '', bio: '', photo: c.photo || '', gallery: [] };
+        S.data.people.push(actor);
+      }
+      return { person: actor?.slug || '', role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: c.character || '', photo: c.photo || '' };
+    });
+    delete it.castDetails;
+    markDirty();
+  }
+  it.cast = it.cast.map(c => ({ ...c, role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: c.character || '', photo: c.photo || '' }));
+  const box = el('div', { class: 'card' });
+  box.append(el('h3', { text: 'Cast Management' }), el('p', { class: 'note', text: 'Select actors from the Actors tab. Add a character name and an optional drama-specific photo for each actor.' }));
+  const groups = el('div', { style: 'display:flex;flex-direction:column;gap:18px' });
+  const draw = () => {
+    groups.replaceChildren();
+    for (const role of ['Main', 'Supporting']) {
+      const section = el('section', { class: 'card', style: 'display:flex;flex-direction:column;gap:12px' });
+      section.append(el('h3', { text: role === 'Main' ? 'Main Cast' : 'Supporting Cast' }), el('p', { class: 'note', text: role === 'Main' ? 'Add the lead actors of this drama.' : 'Add the supporting actors of this drama.' }));
+      const entries = it.cast.filter(c => c.role === role);
+      entries.forEach(entry => {
+        const row = el('div', { class: 'photo-block', style: 'display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start' });
+        const actor = S.data.people.find(p => p.slug === entry.person);
+        const pic = entry.photo || actor?.photo;
+        row.append(pic ? el('img', { src: imgUrl(pic), alt: actor?.name || '', style: 'width:76px;height:96px;object-fit:cover;border-radius:9px' }) : el('div', { class: 'empty', style: 'width:76px;height:96px;display:grid;place-items:center', text: 'No photo' }));
+        const fields = el('div', { style: 'display:flex;flex-direction:column;gap:8px;min-width:0' });
+        const select = el('select', {}); select.append(el('option', { value: '', text: 'Select actor from Actors tab' }));
+        S.data.people.forEach(p => select.append(el('option', { value: p.slug, text: p.name }))); select.value = entry.person || '';
+        select.onchange = () => { entry.person = select.value; markDirty(); draw(); };
+        const character = el('input', { type: 'text', placeholder: 'Character name (e.g. Kang Tae-moo)' }); character.value = entry.character || '';
+        character.oninput = () => { entry.character = character.value; markDirty(); };
+        const actions = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' });
+        const upload = el('label', { class: 'btn btn-ghost' }, entry.photo ? 'Change cast photo' : 'Upload cast photo', el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => { const file=e.target.files?.[0]; e.target.value=''; if(!file)return; try { entry.photo=await addImageFile(file,'cast',(it.slug||'drama')+'-'+(entry.person||'actor'),900); markDirty(); draw(); toast('Cast photo ready — press Save changes.'); } catch(err) { toast('Photo not added: '+err.message,6000); } }}));
+        const remove = el('button', { class: 'btn btn-danger', type: 'button', onclick: () => { it.cast.splice(it.cast.indexOf(entry),1); markDirty(); draw(); } }, 'Remove');
+        actions.append(upload,remove); fields.append(el('label', {}, 'Select Actor',select),el('label', {}, 'Character Name',character),actions); row.append(fields); section.append(row);
+      });
+      section.append(el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it.cast.push({person:'',role,character:'',photo:''}); markDirty(); draw(); } }, '+ Add More ' + (role === 'Main' ? 'Main Cast' : 'Supporting Cast')));
+      groups.append(section);
+    }
+  };
+  draw(); box.append(groups); return box;
+}
 
 function ratingsEpisodesBlock(it) {
   const box = el('div', { class: 'card' });
@@ -1062,6 +1110,7 @@ async function save() {
     toast('Not saved: ' + missing.join(', ') + ' did not load from the site. Reload the page, then try again.', 9000);
     return;
   }
+  for (const title of S.data.titles) title.cast = (title.cast || []).filter(c => c.person);
   const problems = [];
   for (const type of Object.keys(TYPES)) {
     const seen = new Map();

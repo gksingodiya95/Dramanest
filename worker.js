@@ -159,7 +159,7 @@ function validateItem(type, x, draft = false) {
     if (!numOrEmpty(x.episodes, 0, 20000)) errs.push('episodes must be a number');
     if (!numOrEmpty(x.hue, 0, 359)) errs.push('hue must be a number');
     if (!strList(x.genres, 20)) errs.push('genres must be a list of names');
-    if (!Array.isArray(x.cast) || x.cast.length > 60 || !x.cast.every(c => c && typeof c.person === 'string' && SLUG.test(c.person) && typeof c.role === 'string' && c.role.length <= 120)) errs.push('cast must be a list of person slug + role');
+    if (!Array.isArray(x.cast) || x.cast.length > 60 || !x.cast.every(c => c && typeof c.person === 'string' && SLUG.test(c.person) && typeof c.role === 'string' && c.role.length <= 120 && (c.character === undefined || (typeof c.character === 'string' && c.character.length <= 160)) && (c.photo === undefined || imageRef(c.photo)))) errs.push('cast must be a list of actor, role, character and optional photo');
     if (!imageRef(x.poster)) errs.push('poster path is not allowed');
     if (!imageRef(x.thumb)) errs.push('thumb path is not allowed');
     if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
