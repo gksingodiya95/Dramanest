@@ -83,7 +83,7 @@ test('preview renders the real page template, including cast names from people.j
   assert.match(r.body, /Preview Headline Check/);
   assert.ok(r.body.includes('assets/style.css'));
   assert.ok(r.body.includes('9.1'), 'rating is rendered');
-  assert.match(r.body, /class="cast"/);
+  assert.match(r.body, /class="cast(?:\\s|")/);
   assert.ok(r.body.includes(d['people.json'][0].name), 'the linked actor name is rendered');
 });
 
