@@ -29,7 +29,7 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
     const d = (await S.api('data')).body;
     const data = {};
     expectedTitleCount = d['titles.json'].length;
-    for (const type of ['titles', 'people', 'news']) data[type] = [...(d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true })), ...d[`${type}.json`]];
+    for (const type of ['titles', 'people', 'news', 'ratings']) data[type] = [...(d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true })), ...d[`${type}.json`]];
     assert.equal((await S.api('commit', { head: d.head, files: commitFiles({ head: d.head, site: d['site.json'], data }) })).status, 200, 'a backup exists so the tools tab has a table');
   }
   const port = 9301 + Math.floor(Math.random() * 80);
