@@ -10,6 +10,7 @@ export const TYPES = {
       { key: 'type', label: 'Type', kind: 'sel', options: ['Drama', 'Movie'] },
       { key: 'country', label: 'Country', kind: 'text' },
       { key: 'status', label: 'Status', kind: 'sel', options: ['Airing', 'Completed', 'Upcoming'] },
+      { key: 'upcomingCategory', label: 'Upcoming category', kind: 'sel', options: ['K-Drama', 'C-Drama', 'Others'], wide: true },
       { key: 'release', label: 'Release date', kind: 'date', required: true },
       { key: 'year', label: 'Year', kind: 'num' },
       { key: 'episodes', label: 'Episodes (1 for a movie)', kind: 'num' },
@@ -72,7 +73,7 @@ export const today = () => new Date().toISOString().slice(0, 10);
 export function blank(type) {
   const t = today();
   return {
-    titles: { slug: '', title: '', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', release: t, year: +t.slice(0, 4), episodes: 16, network: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
+    titles: { slug: '', title: '', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', upcomingCategory: 'K-Drama', release: t, year: +t.slice(0, 4), episodes: 16, network: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
     people: { slug: '', name: '', native: '', job: 'Actor', country: 'South Korea', born: '', bio: '', photo: '', gallery: [] },
     news: { slug: '', title: '', date: t, category: 'News', summary: '', related: [], body: '', image: '', gallery: [] },
     ratings: { slug: '', title: '', date: t, summary: '', episodes: [{ drama: '', episode: 'Episode 1', nationwide: '', seoul: '' }], image: '' },
