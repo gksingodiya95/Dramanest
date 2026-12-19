@@ -17,6 +17,7 @@ export async function startMockGitHub({ root = process.cwd(), branch = 'main', t
     'titles.json': fs.readFileSync(path.join(root, 'titles.json'), 'utf8'),
     'people.json': fs.readFileSync(path.join(root, 'people.json'), 'utf8'),
     'news.json': fs.readFileSync(path.join(root, 'news.json'), 'utf8'),
+    'ratings.json': fs.readFileSync(path.join(root, 'ratings.json'), 'utf8'),
     'drafts.json': fs.readFileSync(path.join(root, 'drafts.json'), 'utf8'),
     'images/seed.jpg': 'seed-image-bytes',
   };
