@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-16T11:04:50.927Z",
-  "head": "06c9f3fc81a913e446da9f65a6046a1f8791bcb3",
+  "createdAt": "2026-12-19T16:00:17.869Z",
+  "head": "1f6ca26da8d8887de08ce227534bb2cadc9cc76d",
   "note": "Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.",
   "files": {
     "site.json": {
@@ -42,7 +42,7 @@
           "Demon Hunter",
           "Ghost Stories"
         ],
-        "rating": null,
+        "rating": 8.7,
         "hue": 258,
         "poster": "https://cdn.creativeclaw.co/u/e2c352e2/images/55ce24fa-dcdf-4415-a0b8-ab0c2305cee1.png",
         "synopsis": "Strange and eerie events unfold in everyday streets and alleys, where humans, demons, gods and ghosts cross paths, and even flowers, trees, birds and beasts possess spirits. Inspired by classic Chinese supernatural tales, the series explores the many sides of human nature and the shifting boundaries between good and evil.",
@@ -101,6 +101,22 @@
     ],
     "people.json": [
       {
+        "slug": "lee-jung-jae",
+        "name": "LEE JUNG-JAE (이정재)",
+        "native": "LEE JUNG-JAE",
+        "job": "Actor",
+        "country": "South Korea",
+        "born": "1972-12-15",
+        "bio": "LEE JUNG-JAE (이정재): FROM KOREAN STAR TO GLOBAL ICON\n\nLee Jung-jae is a renowned South Korean actor, director, screenwriter and producer whose career spans more than three decades. From fashion modelling to international stardom, he has become one of the most recognised faces in Korean entertainment.\n\n1. Personal Information\n\n- Full Name: Lee Jung-jae (이정재)\n- Date of Birth: December 15, 1972\n- Age: 54 (as of December 17, 2026)\n- Birthplace: Seoul, South Korea\n- Nationality: South Korean\n- Profession: Actor, Director, Screenwriter and Producer\n- Education: Dongguk University\n- Agency: Artist Company\n\n2. Education & Early Career\n\nLee began his career as a fashion model in 1993 before making his television debut in Dinosaur Teacher. He made his film debut with The Young Man (1994). His breakthrough came through the popular 1995 drama Sandglass, where he portrayed Baek Jae-hee. His early success earned him several Best New Actor awards.\n\n3. Korean Drama Filmography\n\nHis notable television projects include:\n\n1. Dinosaur Teacher (1993)\n2. Sandglass (1995)\n3. Air City (2007)\n4. Triple (2009)\n5. Chief of Staff (2019)\n6. Chief of Staff 2 (2019)\n7. Squid Game (2021)\n8. Star Wars: The Acolyte (2024)\n9. Squid Game Season 2 (2024)\n10. Squid Game Season 3 (2025)\n11. Nice to Not Meet You (2025)\n\n4. Movie Filmography\n\nHis recognised films include The Young Man (1994), An Affair (1998), Il Mare (2000), The Housemaid (2010), The Thieves (2012), New World (2013), The Face Reader (2013), Assassination (2015), Along with the Gods (2017–2018), Deliver Us from Evil (2020), Hunt (2022) and Revolver (2024).\n\n5. International Breakthrough\n\nLee achieved worldwide fame through Netflix's Squid Game, portraying Seong Gi-hun (Player 456). His powerful performance earned international acclaim. He also entered the Star Wars universe as Master Sol in The Acolyte (2024).\n\n6. Director & Producer Career\n\nLee made his directorial debut with Hunt (2022), serving as director, screenwriter, executive producer and lead actor. The film premiered at the Cannes Film Festival and starred his longtime friend Jung Woo-sung.\n\n7. Awards & Achievements\n\nHis major honours include:\n\n1. 1995 – Baeksang Arts Awards: Best New Actor.\n2. 1995 – Blue Dragon Film Awards: Best New Actor.\n3. 1995 – Grand Bell Awards: Best New Actor.\n4. 2022 – Screen Actors Guild Awards: Outstanding Performance by a Male Actor in a Drama Series.\n5. 2022 – Critics' Choice Television Awards: Best Actor in a Drama Series.\n6. 2022 – Primetime Emmy Awards: Outstanding Lead Actor in a Drama Series.\n\nHe became the first Korean actor to win the Primetime Emmy for Outstanding Lead Actor in a Drama Series.\n\n8. Legacy & Career Impact\n\nFrom Sandglass to Squid Game, Lee Jung-jae has continuously reinvented himself through memorable performances and filmmaking achievements. His international success has strengthened the global presence of South Korean entertainment.\n\n#LeeJungJae #이정재  #KoreanActor #KDrama #KoreanEntertainment\n\n\n\n",
+        "photo": "images/people-lee-jung-jae-mxrtyr730.jpg",
+        "gallery": [
+          "images/people-lee-jung-jae-g-mxrtz4w71.jpg",
+          "images/people-lee-jung-jae-g-mxrtz4z12.jpg",
+          "images/people-lee-jung-jae-g-mxrtz51k3.jpg",
+          "images/people-lee-jung-jae-g-mxrtz53p4.jpg"
+        ]
+      },
+      {
         "slug": "nattapong-srisuk",
         "name": "Nattapong Srisuk",
         "native": "ณัฐพงศ์ ศรีสุข",
@@ -111,6 +127,166 @@
       }
     ],
     "news.json": [
+      {
+        "slug": "cheng-lei-wang-churan-just-close-co-stars-with-true-best-friend-energy",
+        "title": "🤝✨ CHENG LEI & WANG CHURAN: JUST CLOSE CO-STARS WITH TRUE BEST-FRIEND ENERGY!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Recent dating speculation surrounding #ChengLei and #WangChuran has sparked plenty of online discussion. However, no confirmed evidence establishes a romantic relationship between the two. Entertainment bloggers and industry sources reportedly clarified on December 8 that they developed a close friendship while working together.\n\n🔍 WHY THE RUMORS WERE CLARIFIED\n\nReports also claimed that paparazzi #LiuDachui spotted Cheng Lei returning directly to his agency after arriving in Beijing, without any reported private meeting. Both actors have also been described as single and focused on their careers.\n\n🎤 THEIR MEMORABLE SCREAM NIGHT MOMENTS\n\nAt the December 5 Scream Night, the pair celebrated winning Asia-Pacific Audience Favorite Actors of the Year for #HowDareYou?! They also performed a duet of \"One Life, One Thought\".\n\nFans loved Cheng Lei's thoughtful gestures, including helping Wang Churan with her chair and gown. Their hilarious livestream conversation about a funny incident during a flight also showed their comfortable friendship.\n\n💞 WHAT ABOUT FAN CLUES?\n\nInstagram follows, promotional posts, and livestream appearances have fueled fan discussions, but these moments are not proof of dating.\n\nSometimes, great chemistry simply means genuine friendship! \n\n#ChengLei #WangChuran #HowDareYou #ScreamNight #CDramaUpdates #CEent",
+        "image": "images/news-cheng-lei-wang-churan-just-close-co-stars-with-true-best-friend-energy-mxulms1q0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "pursuitofjade-scores-five-major-wins-at-the-2026-tencent-video-golden-penguin-a",
+        "title": "🏆🎉 #PursuitOfJade SCORES FIVE MAJOR WINS AT THE 2026 TENCENT VIDEO GOLDEN PENGUIN AWARDS!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "\nA huge congratulations to the entire team behind #PursuitOfJade for this incredible achievement! ❤️👏 The drama earned five prestigious honours, celebrating its popularity, creative excellence, and outstanding production across multiple categories.\n\n🏆 HERE ARE ITS FIVE MAJOR WINS:\n\n1. Hit Drama of the Year – #PursuitOfJade\n2. Director of the Year – Zeng Qingjie\n3. Producer of the Year – Liu Tao\n4. Best Original Music of the Year – Chen Xi & Dong Dongdong\n5. Best Cinematography of the Year – Li Decheng\n\n✨ From direction and production to music and cinematography, these awards highlight the dedication and creativity behind this successful series.\n\nCongratulations to the cast, crew, and everyone who made this achievement possible! 👏❤️\n\n#TencentVideo #GoldenPenguinAwards #ChineseDrama #CDramaAwards #CDramaUpdates",
+        "image": "images/news-pursuitofjade-scores-five-major-wins-at-the-2026-tencent-video-golden-penguin-a-mxulkzi0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "song-kang-kim-so-hyun-reunite-for-upcoming-romance-drama-white-scandal-on-mbc-a",
+        "title": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! ",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! ",
+        "related": [],
+        "body": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! \n\nExciting news for K-drama fans! #SongKang and #KimSoHyun are officially heading toward another on-screen reunion with their upcoming romance drama White Scandal, which will air on MBC in South Korea, while Disney+ will handle its international distribution, according to The Korea Times.\n\nBased on a popular webtoon of the same name, the story follows Dan Yi-hyeok (Song Kang), a top actor and third-generation chaebol heir who wants to escape his family's succession battle.\n\nMeanwhile, Ji Eun-seol (Kim So-hyun) is a former child star whose promising career collapsed following an unfortunate incident. Their lives become unexpectedly connected when they enter a fake relationship to deceive the public. However, what begins as a carefully planned arrangement gradually develops into something deeper as hidden secrets and painful pasts resurface. 🥹✨\n\nThe project is particularly exciting because it reunites Song Kang and Kim So-hyun five years after their previous collaboration in Netflix's #LoveAlarm!\n\nDirected by Kim Cheol-gyu and written by Kim Ga-eun, White Scandal is among MBC's anticipated upcoming drama projects for 2027.\n\nWith a fake relationship, a complicated romance, buried secrets and two beloved stars sharing the screen again, this drama already has plenty of reasons to attract attention!\n\nAre you excited to see Song Kang and Kim So-hyun reunite? 😍🔥\n\n#WhiteScandal #SongKang #KimSoHyun #MBCDrama #DisneyPlus #KDrama2027",
+        "image": "images/news-song-kang-kim-so-hyun-reunite-for-upcoming-romance-drama-white-scandal-on-mbc-a-mxu0py85.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "2026-a-year-of-unexpected-celebrity-breakups-in-the-korean-entertainment-indust",
+        "title": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!",
+        "related": [],
+        "body": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!\n\n2026 has brought several heartbreaking relationship updates, as a number of beloved celebrity couples reportedly decided to go their separate ways. From relationships lasting over a decade to romances spanning several years, these announcements have left many fans surprised! 😢\n\n⭐ SIX CELEBRITY COUPLES WHO PARTED WAYS IN 2026:\n\n1. Sooyoung (Girls’ Generation) & Jung Kyung-ho – Reportedly ended their relationship in June after approximately 14 years together.\n\n2. IU & Lee Jong-suk – Reportedly parted ways in July after nearly four years of dating.\n\n3. Yoo Seung-ho & Lim Se-joo – Their reported breakup became known in October after approximately six years together.\n\n4. Lee Do-hyun & Lim Ji-yeon – Reportedly ended their three-year relationship in November.\n\n5. Kim Woo-seok & Kang Na-eon – Their agencies confirmed their breakup on December 17 after two years of dating.\n\n6. Jung Eun-chae & Kim Chung-jae – Their separation was confirmed on December 18 after three years together.\n\nFrom long-lasting relationships to relatively recent romances, each announcement brought its own share of surprise and emotional reactions from fans.\n\nAlthough relationships sometimes come to an end, we hope everyone involved finds happiness, peace and success in their next chapters. ❤️\n\nWhich breakup surprised you the most this year? 👀\n\n#KoreanCelebrities #CelebrityBreakups #IU #LeeJongSuk #KDrama #KEntertainment",
+        "image": "images/news-2026-a-year-of-unexpected-celebrity-breakups-in-the-korean-entertainment-indust-mxu0kd2t.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "top-10-highest-rated-netflix-k-dramas-of-2026-according-to-mydramalist-users",
+        "title": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️\n\nKorean dramas have delivered another incredible year of entertainment, and #100DaysOfDeception has claimed the ultimate No. 1 position with an outstanding 9.2 rating! Starring #KimYooJung and #ParkJinYoung, the series has become the highest-rated Netflix K-drama of 2026 on MyDramaList's list! 👏✨\n\n⭐️ TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026:\n\n1. 100 Days of Deception – 9.2\n2. Teach You a Lesson – 9.0\n3. Bloodhounds Season 2 – 8.7\n4. Four Hands, Two Sonatas – 8.7\n5. Agent Kim Reactivated – 8.6\n6. We Are All Trying Here – 8.5\n7. The WONDERfools – 8.5\n8. Doctor X: Mafia in White – 8.4\n9. The East Palace – 8.4\n10. Can This Love Be Translated? – 8.4\n\nThese rankings are based on MyDramaList user ratings, celebrating the Korean series that received the strongest audience scores throughout the year.\n\nFrom gripping thrillers and emotional stories to unforgettable performances, this year's lineup showcases the incredible diversity of K-drama entertainment!\n\nCongratulations to all the talented casts and production teams! ❤️🎊\n\nWhich drama deserves the No. 1 spot in your opinion?\n\n#MyDramaList #NetflixKDrama #KDramaRankings ",
+        "image": "images/news-top-10-highest-rated-netflix-k-dramas-of-2026-according-to-mydramalist-users-mxu0hb8n0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jung-eun-chae-and-kim-chung-jae-reportedly-end-their-three-year-relationship",
+        "title": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!",
+        "related": [],
+        "body": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!\n\nSad news for fans as actress #JungEunChae and product designer and television personality #KimChungJae have reportedly gone their separate ways after three years of dating. 💔\n\nOn December 18, Jung Eun-chae’s agency, PROJECT HOSOO, confirmed the breakup, stating, “It’s true that they have broken up. They have agreed to root for one another’s futures.”\n\nThe couple began dating in 2023 and publicly acknowledged their relationship in March 2024.\n\nJung Eun-chae is known for her performances in The King: Eternal Monarch, #Pachinko, Anna and #FlexXCop2. Meanwhile, Kim Chung-jae gained recognition through his appearances on the popular variety show I Live Alone.\n\nAlthough their relationship has come to an end, we hope both find happiness and success in their future journeys. ❤️🫶\n\nWishing them both the very best!\n\n#JungEunChae #KimChungJae #KDrama #KoreanEntertainment #CelebrityNews #Pachinko",
+        "image": "images/news-jung-eun-chae-and-kim-chung-jae-reportedly-end-their-three-year-relationship-mxsi5ljk0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "100-days-of-deception-crowned-the-no-1-best-netflix-k-drama-of-2026-on-mydramal",
+        "title": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️\n\ntvN’s #100DaysOfDeception has achieved another remarkable milestone, securing the top position on MyDramaList’s Best Netflix K-Dramas of 2026 list with an outstanding 9.2 rating! 👏✨\n\nSet in the 1930s during the Japanese occupation, the 16-episode series captivated viewers with its powerful combination of romance, espionage, suspense and emotional storytelling. Its compelling narrative, beautifully developed characters and unforgettable moments made it a standout drama of the year.\n\n#KimYooJung delivered an exceptional performance as Lee Ga-gyeong, also known as Geum Seo-hee, portraying a complex character filled with courage, strength and emotion. Meanwhile, #ParkJinYoung impressed audiences as Kim Tae-woong, bringing remarkable sincerity and depth to his role.\n\nTheir outstanding performances and captivating on-screen chemistry played a significant part in making the series so memorable. ❤️\n\nFrom its gripping storyline and emotional journey to its talented cast and unforgettable finale, the drama has clearly left a lasting impression on viewers.\n\n⭐ MYDRAMALIST RATING: 9.2/10\n\nThis No. 1 achievement is another wonderful recognition of the show's incredible success and the hard work of everyone involved.\n\nCongratulations to the entire cast, writer and production team! Truly well deserved! 🥹🏆🎉\n\n#100DaysOfDeception #KimYooJung #ParkJinYoung #MyDramaList #KDrama #NetflixKDrama",
+        "image": "images/news-100-days-of-deception-crowned-the-no-1-best-netflix-k-drama-of-2026-on-mydramal-mxsi42ly.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se",
+        "title": "📊 K-Drama Ratings Update: Nine To Six Drops, Happy Anding Ends & What A Boss Wants Sees Finale Boost! 🔥📉",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "📊 K-Drama Ratings Update: Nine To Six Drops, Happy Anding Ends & What A Boss Wants Sees Finale Boost! 🔥📉",
+        "related": [],
+        "body": "📊 K-Drama Ratings Update: Nine To Six Drops, Happy Anding Ends & What A Boss Wants Sees Finale Boost! 🔥📉\n\nDecember 17 delivered mixed results for three Korean dramas! Here’s the latest Nielsen Korea ratings breakdown. 📺✨\n\n1. #NineToSix 📉\nEpisode 8 dropped to 3.3% nationwide and 2.9% in Seoul, falling 0.9 percentage points from its previous episode’s 4.2% peak.\n\n2. #HappyAnding 🏁\nThe tvN drama concluded with 1.2% nationwide and 1.3% in Seoul, finishing with a 1.3% average in both regions.\n\n3. #WhatABossWants 🎉\nThe MBN drama ended on a positive note, reaching 1.0% nationwide, up 0.2 percentage points.\n\nThree finales and updates, three different rating stories! 🔥\n\n#KDramaRatings #NielsenKorea #NineToSix #HappyAnding #WhatABossWants #KDramaUpdates\n\n\n\n",
+        "image": "images/news-k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se-mxsdhn0u.jpg",
+        "gallery": [
+          "images/news-k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se-mxsdhtjy.jpg",
+          "images/news-k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se-mxsdhtnt.jpg"
+        ]
+      },
+      {
+        "slug": "k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding",
+        "title": "🔥📊 K-Drama Ratings Update: Nine to Six, What a Boss Wants And Happy Anding 🏆📉",
+        "date": "2026-12-17",
+        "category": "Ratings ",
+        "summary": "🔥📊 K-Drama Ratings Update: Nine to Six, What a Boss Wants And Happy Anding 🏆📉",
+        "related": [],
+        "body": "🔥📊 K-Drama Ratings Update: Nine to Six Hits a New High, While What a Boss Wants Slips Further! 🏆📉\n\nDecember 16 brought mixed ratings results for three ongoing K-dramas, according to Nielsen Korea! ✨\n\n🏆 Nine to Six emerged as the biggest winner, achieving a personal best of 4.2% nationwide and in Seoul with Episode 7, attracting approximately 761,000 viewers! 📈🔥\n\n📉 What a Boss Wants struggled with another decline, recording 0.8% nationwide with Episode 11, ahead of its highly anticipated finale.\n\n💫 Meanwhile, Happy Anding maintained stability with Episode 11, securing 1.2% nationwide and in Seoul, with approximately 255,000 viewers.\n\nThree dramas, three different ratings journeys! 👀🔥\n\n#NineToSix #WhatABossWants #HappyAnding #KDramaRatings #NielsenKorea #KDramaUpdates",
+        "image": "images/news-k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding-mxqzc1qz0.jpg",
+        "gallery": [
+          "images/news-k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding-g-mxqzc9gc1.jpg",
+          "images/news-k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding-g-mxqzc9k42.jpg"
+        ]
+      },
+      {
+        "slug": "top-10-most-viewed-korean-male-actors-on-wikipedia-in-2026",
+        "title": "🔥 TOP 10 MOST-VIEWED KOREAN MALE ACTORS ON WIKIPEDIA IN 2026! 👀🏆",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🔥 TOP 10 MOST-VIEWED KOREAN MALE ACTORS ON WIKIPEDIA IN 2026! 👀🏆",
+        "related": [],
+        "body": "🔥 TOP 10 MOST-VIEWED KOREAN MALE ACTORS ON WIKIPEDIA IN 2026! 👀🏆\n\nWhich Korean actor attracted the most public curiosity this year? Wikipedia page views offer an interesting glimpse into the stars audiences have been searching for, especially following their popular dramas, films and variety appearances! ❤️\n\n⭐️ TOP 10 RANKINGS\n\n1. Park Jin-young – 176,834 views\n2. Byeon Woo-seok – 175,149 views\n3. Park Ji-hoon – 130,901 views\n4. Heo Nam-jun – 121,239 views\n5. So Ji-woon – 100,585 views\n6. Lee Seo-jin – 100,240 views\n7. Park Bo-gum – 93,473 views\n8. Jeong Ji-hoon – 88,138 views\n9. Jung Hae-in – 87,866 views\n10. Kim Moo-yeol – 76,628 views\n\nPark Jin-young takes the crown, narrowly beating Byeon Woo-seok by just 1,685 views! 🔥\n\nIs this the ranking you expected? Which actor impressed you the most in 2026? ❤️\n\n#KDrama #ParkJinYoung #ByeonWooSeok #ParkJiHoon #KoreanActors #Wikipedia",
+        "image": "images/news-top-10-most-viewed-korean-male-actors-on-wikipedia-in-2026-mxqoqqv80.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "gallup-korea-s-2026-talent-of-the-year-the-complete-top-10-who-defined-korean-e",
+        "title": "Gallup Korea’s 2026 Talent of the Year: The Complete Top 10 Who Defined Korean Entertainment 🏆🔥",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "Gallup Korea’s 2026 Talent of the Year: The Complete Top 10 Who Defined Korean Entertainment 🏆🔥",
+        "related": [],
+        "body": "Gallup Korea’s 2026 Talent of the Year: The Complete Top 10 Who Defined Korean Entertainment 🏆🔥\n\nIn one of the most closely watched and respected annual rankings in the Korean entertainment industry, Gallup Korea has officially released the results of its 2026 “Talents Who Shined This Year” survey. Conducted from November 12 to December 2 among 1,753 respondents aged 13 and older across the nation (excluding Jeju Island), the open-ended poll invited participants to name up to two television actors who left the strongest impression throughout the year.\n\nThe results once again reaffirm a powerful truth about Korean audiences: they reward not only breakout performances and high-profile dramas, but also enduring star power, consistency, and the emotional connection that lasts long after the final episode airs. This year’s list features a compelling mix of record-breaking veterans, actresses in peak form, and exciting new entrants into the Top 10.\n\nHere is the complete ranking, along with the full story behind every name that shone brightest in 2026:\n\n1. Park Bo-gum – 11.6% 👑\n\nPark Bo-gum has once again written his name into the history books. Securing first place with 11.6%, he claims his third No. 1 victory in Gallup Korea’s Talent of the Year survey (2016, 2025, and 2026) — the most first-place finishes by any actor in the poll’s 20-year history. Even more remarkably, this marks his second consecutive year at the top.\n\nWhat makes this achievement truly extraordinary is the fact that Park Bo-gum released no new drama or film in 2026. The lasting emotional impact of his deeply loved performance in Netflix’s When Life Gives You Tangerines (폭싹 속았수다), combined with his warm, approachable presence on the variety show The Village Barber (and its continuation), proved more than enough to keep him at the forefront of public affection. From his unforgettable roles in Reply 1988 and Love in the Moonlight to his continued cultural influence, Park Bo-gum remains a rare kind of star who transcends trends and generations.\n\n2. Kim Ji-won – 10.1% 🌟\n\nKim Ji-won delivers her highest-ever ranking and emerges as the top actress of 2026. With 10.1% of the votes, she not only claims second place overall but also becomes the highest-ranked female talent on the list. Her consistency is nothing short of remarkable: she has now secured a position in the Top 3 for three consecutive years (3rd in 2024 with 8.9%, 3rd in 2025 with 4.4%, and 2nd in 2026 with 10.1%).\n\nThis year’s recognition was fueled by her powerful and nuanced portrayal of surgeon Gye Su-jeong in SBS’s medical thriller Doctor X: The Age of the White Mafia. Kim once again demonstrated her exceptional ability to convey strength, vulnerability, and quiet intensity, further cementing her reputation as one of Korea’s most reliable and captivating leading actresses. From the global phenomenon of Queen of Tears to her latest success, her upward trajectory shows no signs of slowing down.\n\n3. Kim Yoo-jung – 8.6% ❤️\n\nKim Yoo-jung continues her inspiring evolution from beloved child star to one of the most compelling leading actresses of her generation. Securing third place with 8.6%, she stands as one of the strongest performers of the year. Ten years after making history in 2016 — when, at just 17 years old, she ranked 4th for her role in Love in the Moonlight and became the first teenage actor to enter the Top 10 — she has climbed even higher.\n\nIn 2026, her dual impact was undeniable. Her intense transformation in Dear X and her compelling turn as a spy in 100 Days of Deception showcased her expanding range and emotional depth. Particularly impressive were her results among younger audiences: she ranked joint-first among respondents aged 13–18 (13%) and second among those aged 19–29 (16%) — the highest figures achieved by any actress in the overall Top 10 across both age groups. Kim Yoo-jung’s journey is a powerful story of growth, versatility, and lasting connection with viewers.\n\n4. Byeon Woo-seok – 7.3% 🔥\n\nByeon Woo-seok continues his impressive rise and solidifies his place among Korea’s most popular male stars. Earning 7.3% of the votes, he secures a strong fourth-place finish and returns to the Top 5. His Gallup journey reflects both meteoric success and resilience: he ranked 4th in 2024 (5.5%) on the back of the global phenomenon Lovely Runner, slipped to 7th in 2025 (2.9%), and has now climbed back with a notable increase in support.\n\nHis chemistry with IU in MBC’s romantic fantasy Perfect Crown, where he played Grand Prince Yi-an, kept him highly visible throughout the year and reinforced the devoted fanbase he has built since his breakout. Byeon Woo-seok’s ability to maintain strong public recognition speaks to both his on-screen charm and his growing stature in the industry.\n\n 5. IU (Lee Ji-eun) – 6.4% ❤️\nIU secures her second consecutive Top 5 finish, ranking fifth with 6.4%. After an exceptional second-place result in 2025 (11.3%) driven by her dual role in When Life Gives You Tangerines, she remains firmly among the most recognized television talents of the year. In 2026, her performance as the determined and layered Seong Hui-ju in Perfect Crown opposite Byeon Woo-seok once again highlighted her natural acting ability and emotional authenticity.\n\nFew artists move as seamlessly between music and acting while maintaining such deep and consistent public affection. IU’s continued presence in the upper ranks is a testament to her unique position in Korean entertainment.\n\n6. So Ji-sub – 6.3% 💪\n\nVeteran actor So Ji-sub continues to command both respect and popularity, securing sixth place with 6.3%. His performance in the SBS drama Manager Kim delivered the steady charisma, quiet intensity, and screen authority that fans have long admired. In an industry that often prioritizes the newest faces, So Ji-sub’s strong showing proves that experience, presence, and genuine connection with audiences still carry significant weight.\n\n7. Shin Min-a – 4.8% 👏\n\nShin Min-a’s elegant screen presence and thoughtful role choices once again earned her a well-deserved place among the year’s most recognized talents. Ranking seventh with 4.8%, she was particularly noted for her work in The Remarried Empress, where her refined performance and emotional depth resonated with viewers. Shin Min-a consistently brings grace and substance to her projects, and her inclusion in the Top 10 reflects the steady admiration she continues to receive.\n\n8. Park Ji-hoon – 4.2% 🌟\n\nPark Ji-hoon makes a notable first appearance in the Gallup Korea Top 10, ranking eighth with 4.2%. Successfully transitioning from his idol roots into more substantial acting roles, he earned recognition for his energetic and committed performance in The Legend of Kitchen Soldier. This milestone marks an important step in his acting career and signals growing public appreciation for his versatility and dedication.\n\n9. Go Youn-jung – 3.4% 💖\nGo Youn-jung also enters the Top 10 for the first time, securing ninth place with 3.4%. Her luminous presence and steadily expanding filmography continue to capture attention. Appearances in projects such as Can This Love Be Translated? have helped solidify her rising status as one of the most promising and visually striking actresses of her generation. Her inclusion reflects both current momentum and strong future potential.\n\n10. Ju Ji-hoon – 2.6% \n\nJu Ji-hoon rounds out the Top 10 with 2.6%. Known for his intense screen presence and impressive range, he delivered another memorable performance in The Remarried Empress. Whether in high-stakes thrillers or character-driven dramas, Ju Ji-hoon consistently leaves a lasting impression, and his place on this year’s list reaffirms his status as a reliable and compelling force in Korean television and film.\n\nFrom Park Bo-gum’s historic third No. 1 finish and Kim Ji-won’s career-best ranking, to Kim Yoo-jung’s decade-spanning growth and the exciting first-time entries of Park Ji-hoon and Go Youn-jung, the 2026 Gallup Korea Talent of the Year list offers a rich portrait of the current Korean entertainment landscape.\n\nIt celebrates consistency and longevity alongside fresh breakthroughs, proving that true connection with audiences remains the most powerful measure of success. These ten talents did more than appear on screen in 2026 — they left an imprint that the public clearly remembered, appreciated, and celebrated.\n\nWho left the strongest impression on you this year? Share your favorite in the comments. 👀❤️\n\n#GallupKorea2026 #TalentOfTheYear #ParkBoGum #KimJiWon #KimYooJung #KDramaStars",
+        "image": "images/news-gallup-korea-s-2026-talent-of-the-year-the-complete-top-10-who-defined-korean-e-mxq2di7i.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "iu-secures-her-second-consecutive-top-5-finish-in-gallup-korea-s-2026-talent-of",
+        "title": "🏆🔥 IU SECURES HER SECOND CONSECUTIVE TOP 5 FINISH IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆🔥 IU SECURES HER SECOND CONSECUTIVE TOP 5 FINISH IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 IU SECURES HER SECOND CONSECUTIVE TOP 5 FINISH IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️\n\n#IU continues to shine among South Korea’s most recognized television talents, securing 5th place with 6.4% of the votes in Gallup Korea’s 2026 annual survey! 👏✨\n\nThis year, she earned recognition for her performance as Seong Hui-ju in MBC’s romantic fantasy drama #PerfectCrown, starring alongside #ByeonWooSeok. Her portrayal of a determined heiress showcased another memorable side of her acting talent and further strengthened her presence on television.\n\nLooking back, IU achieved an even higher position in 2025, ranking 2nd with an impressive 11.3% of the votes following her widely praised dual portrayal of Oh Ae-sun and Yang Geum-myeong in Netflix’s #WhenLifeGivesYouTangerines.\n\n⭐ **HER GALLUP KOREA JOURNEY :\n\n🏆 2025 – 2nd place (11.3%)\n\n🏆 2026 – 5th place (6.4%)\n\nAlthough her ranking has shifted this year, maintaining a position in the prestigious Top 5 for two consecutive years is an impressive achievement!\n\nFrom her unforgettable performances to her continued recognition, IU has once again demonstrated her lasting popularity and versatility as an actress.\n\nHer journey proves that her connection with audiences remains incredibly strong! ❤️\n\nTwo consecutive years in the Top 5! Congratulations, IU! Wishing you even more success ahead! 🥹🎉\n\n#IU #LeeJiEun #GallupKorea2026 #TalentOfTheYear #KDrama #PerfectCrown\n\n",
+        "image": "images/news-iu-secures-her-second-consecutive-top-5-finish-in-gallup-korea-s-2026-talent-of-mxq1j0uj.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "byeon-woo-seok-secures-4th-place-in-gallup-korea-s-2026-talent-of-the-year-surv",
+        "title": "🏆🔥 BYEON WOO-SEOK SECURES 4TH PLACE IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆🔥 BYEON WOO-SEOK SECURES 4TH PLACE IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 BYEON WOO-SEOK SECURES 4TH PLACE IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️\n\n#ByeonWooSeok continues his impressive rise, earning 7.3% of the votes and securing a spot among South Korea’s five most recognized television talents of 2026! 👏\n\nHis latest achievement highlights his growing popularity and remarkable connection with audiences. Looking back at his journey, Woo-seok ranked 4th with 5.5% in 2024, following the massive success of tvN’s #LovelyRunner, where he captured hearts as the unforgettable Ryu Sun-jae.\n\nIn 2025, he secured 7th place with 2.9% of the votes, before making another impressive comeback this year!\n\nHis 2026 recognition further strengthens his position among Korea’s most popular television stars. His latest drama, #PerfectCrown, featuring IU alongside him as Grand Prince Yi-an, has also brought renewed attention to his acting career and growing on-screen presence. ❤️\n\n⭐ HIS GALLUP KOREA RANKING JOURNEY:\n\n🏆 2024 – 4th place (5.5%)\n\n🏆 2025 – 7th place (2.9%)\n\n🏆 2026 – 4th place (7.3%)\n\nClimbing back into the Top 5 with an impressive increase in votes is another major milestone!\n\nFrom the unforgettable Ryu Sun-jae to his latest projects, Byeon Woo-seok continues to win hearts and strengthen his place in the Korean entertainment industry.\n\nCongratulations, Woo-seok! Another well-deserved achievement! 🎉\n\n#ByeonWooSeok #GallupKorea2026 #TalentOfTheYear #KDrama #LovelyRunner #PerfectCrown\n",
+        "image": "images/news-byeon-woo-seok-secures-4th-place-in-gallup-korea-s-2026-talent-of-the-year-surv-mxq0y682.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-yoo-jung-makes-history-again-ranking-3rd-in-gallup-korea-s-2026-talent-of-t",
+        "title": "🏆😍 KIM YOO-JUNG MAKES HISTORY AGAIN, RANKING 3RD IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆😍 KIM YOO-JUNG MAKES HISTORY AGAIN, RANKING 3RD IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥",
+        "related": [],
+        "body": "\n🏆😍 KIM YOO-JUNG MAKES HISTORY AGAIN, RANKING 3RD IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥\n\n#KimYooJung has achieved another incredible milestone, securing 3rd place overall with 8.6% of the votes and becoming the youngest actress in this year's Top 10! \n\nWhat makes this achievement even more special is her remarkable journey over the past decade. Back in 2016, at just 17 years old, she ranked 4th with 8.2% for her performance as Hong Ra-on in #LoveInTheMoonlight, becoming the first teenage actor to enter Gallup Korea’s Talent of the Year Top 10.\n\nTen years later, she has climbed even higher, earning recognition for her outstanding performances in #DearX as Baek Ah-jin and #100DaysOfDeception as Lee Ga-gyeong. Two contrasting characters, two memorable transformations, and another major career milestone! ❤️\n\nHer popularity among younger audiences is equally impressive!\n\n⭐ AGE-GROUP RESULTS :\n- Ages 13–18: 13%, tied for 1st place.\n- Ages 19–29: 16%, ranking 2nd.\n\nThese are the highest figures achieved by any actress in the overall Top 10 across both age groups!\n\nFrom a teenage sensation in 2016 to a Top 3 star in 2026, Kim Yoo-jung's journey reflects her incredible growth, versatility and lasting connection with audiences.\n\n**Ten years of talent, unforgettable performances and continued success!**\n\nCongratulations, Yoo-jung! You deserve every bit of this recognition! 🏆🎉\n\n#KimYooJung #GallupKorea2026 #TalentOfTheYear #KDrama #LoveInTheMoonlight #DearX\n\n",
+        "image": "images/news-kim-yoo-jung-makes-history-again-ranking-3rd-in-gallup-korea-s-2026-talent-of-t-mxq0wtqr.jpg",
+        "gallery": []
+      },
       {
         "slug": "kim-ji-won-makes-history-with-her-highest-ever-ranking-in-gallup-korea-s-2026-t",
         "title": "🏆😍 KIM JI-WON MAKES HISTORY WITH HER HIGHEST-EVER RANKING IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥",
@@ -131,17 +307,6 @@
         "related": [],
         "body": "🏆🔥 PARK BO-GUM MAKES HISTORY WITH HIS THIRD NO. 1 VICTORY IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️\n\n#ParkBoGum has once again captured the hearts of Korean audiences, securing 1st place with an impressive 11.6% of the votes in Gallup Korea’s annual survey! 👏✨\n\nThis marks his third No. 1 victory, following his previous wins in 2016 and 2025. Even more remarkably, he has now entered the Top 5 seven times, demonstrating his extraordinary popularity and lasting influence.\n\n⭐ HIS IMPRESSIVE ACHIEVEMENT :\n\n🏆 2016 – No. 1\n\n🏆 2025 – No. 1\n\n🏆 2026 – No. 1\n\nHis latest victory is particularly special because he is the only actor in this year's Top 10 without a drama released in 2026!\n\nDespite having no new drama this year, Park Bo-gum continues to enjoy tremendous public recognition through his variety show The Village Barber and the lasting impact of his previous projects, especially #WhenLifeGivesYouTangerines.\n\nFrom his unforgettable performances in #Reply1988 and #LoveInTheMoonlight to his continued success, he has built an incredible connection with viewers across generations.\n\nThree No. 1 victories, seven Top 5 appearances, and another remarkable achievement! His popularity speaks for itself. \n\nCongratulations, Park Bo-gum! Truly well deserved! 🥹🏆🎉\n\n#ParkBoGum #GallupKorea2026 #TalentOfTheYear #KDrama #Reply1988 #WhenLifeGivesYouTangerines\n",
         "image": "images/news-park-bo-gum-makes-history-with-his-third-no-1-victory-in-gallup-korea-s-2026-ta-mxq0gyv2.jpg",
-        "gallery": []
-      },
-      {
-        "slug": "gallup-korea-s-2026-talent-of-the-year-survey-list-top-10",
-        "title": "Gallup Korea’s 2026 Talent of the Year Survey List – Top 10 ",
-        "date": "2026-12-16",
-        "category": "News",
-        "summary": "Gallup Korea’s 2026 Talent of the Year Survey List – Top 10 ",
-        "related": [],
-        "body": "Gallup Korea’s 2026 Talent of the Year Survey List – Top 10 🌟🏆\n\nGallup Korea has once again captured the pulse of the nation with its highly anticipated 2026 “Talents Who Shined in 2026” survey. This annual ranking celebrates the entertainers who left the deepest mark on Korean audiences through drama, film, music, and pure star power. Park Bo-gum claims the crown with 11.6%, closely followed by Kim Ji-won and Kim Yoo-jung, proving that exceptional storytelling and magnetic performances continue to dominate public affection.\n\nHere is the complete Top 10 ranking that is currently circulating widely across social media and fan communities:\n\n1. Park Bo-gum – 11.6% \n2. Kim Ji-won – 10.1% \n3. Kim Yoo-jung – 8.6% \n4. Byeon Woo-seok – 7.3% \n5. IU (Lee Ji-eun) – 6.4% \n6. So Ji-sub – 6.3% \n7. Shin Min-a – 4.8% \n8. Park Ji-hoon – 4.2% \n9. Go Youn-jung – 3.4% \n10. Ju Ji-hoon – 2.6% \n\nSpotlight on Every Talent Who Shined\n\n\n1. Park Bo-gum (11.6%)\nThe perennial favorite returns to the top. Known for his warm screen presence and refined acting, Park Bo-gum once again proved why audiences trust him with both emotional depth and quiet strength. His consistent excellence across projects solidifies his status as one of Korea’s most beloved leading men.\n\n2. Kim Ji-won (10.1%)\nKim Ji-won’s sharp rise reflects the power of nuanced, layered performances. Whether portraying complex emotional journeys or commanding every frame with quiet intensity, she continues to expand her range and capture hearts across generations.\n\n3. Kim Yoo-jung (8.6%)\nFrom child star to one of the most compelling actresses of her generation, Kim Yoo-jung’s placement is a testament to her remarkable growth. Her ability to balance vulnerability with strength has made her a standout force in recent years.\n\n4. Byeon Woo-seok (7.3%) \nByeon Woo-seok’s meteoric rise continues. After capturing global attention, he has sustained momentum through charismatic roles and genuine connection with fans, earning a solid spot among the year’s brightest talents.\n\n5. IU (6.4%) \nThe multi-talented IU once again demonstrates that excellence in music and acting can coexist at the highest level. Her artistic integrity and emotional authenticity keep her firmly in the public’s top tier year after year.\n\n6. So Ji-sub (6.3%)\nA veteran who never fades, So Ji-sub remains a powerful presence. His mature performances and enduring appeal prove that true star power only deepens with time and experience.\n\n7. Shin Min-a (4.8%)\nShin Min-a’s elegant screen presence and thoughtful role choices continue to resonate. She brings grace and substance to every project, earning steady admiration from viewers.\n\n8. Park Ji-hoon (4.2%) \nPark Ji-hoon balances idol roots with serious acting ambitions. His energetic performances and growing versatility have earned him a well-deserved place in the Top 10.\n\n9. Go Youn-jung (3.4%)\nGo Youn-jung’s luminous presence and rising trajectory make her one of the most watched young actresses. Her elegant charm and expanding filmography signal even greater heights ahead.\n\n10. Ju Ji-hoon (2.6%)\nJu Ji-hoon rounds out the list with his signature intensity and range. Whether in high-stakes thrillers or character-driven dramas, he consistently delivers memorable performances that leave a lasting impression.\n\n\n\nWhy This List Matters\n\nGallup Korea’s annual survey remains one of the most respected barometers of public sentiment in the Korean entertainment industry. Unlike award-show voting or critic lists, this ranking reflects broader audience recognition — the people who truly “shined” in the collective memory of viewers throughout the year.\n\nThe 2026 results highlight a healthy mix of established stars and rising forces, showing that both consistency and breakout moments are rewarded. Park Bo-gum’s lead, the strong showing of actresses in the top three, and the continued relevance of veterans like So Ji-sub and IU paint a vibrant picture of Korea’s current entertainment landscape.\n\nSimilar annual surveys have long tracked the shifting tides of popularity, often foreshadowing future award-season frontrunners and international breakthroughs. This year’s list is already sparking conversations across fan communities and media platforms, underlining the enduring cultural impact of these talents.\n\nAs 2026 draws to a close, these ten names stand as the faces who defined the year’s most memorable moments on screen. Their success is not just measured in percentages — it is felt in the emotional connection they forge with audiences worldwide. 🎬❤️\n\n#GallupKorea2026 #TalentOfTheYear #ParkBoGum #KimJiWon #KimYooJung #KDramaStars",
-        "image": "images/news-gallup-korea-s-2026-talent-of-the-year-survey-list-top-10-mxpytxhm0.jpg",
         "gallery": []
       },
       {
@@ -401,10 +566,28 @@
         "body": "This is a sample article. Replace it with your own reporting."
       }
     ],
+    "ratings.json": [
+      {
+        "slug": "good-partner-2-episode-9-ratings-nationwide-and-seoul",
+        "episodes": [
+          {
+            "drama": "Good Partner Season 2",
+            "episode": "9",
+            "nationwide": "14.2%",
+            "seoul": "13.6%"
+          }
+        ],
+        "summary": "📊🔥 #GoodPartner2 Remains No. 1 Despite a Ratings Drop!\n\nSBS’s legal drama recorded 14.2% nationwide and 13.6% in Seoul with Episode 9, aired December 18, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 14.2% (peak: 15.6%)\n📈 Seoul : 13.6%\n👥 2049 Rating : 4.7% (peak: 5.78%)\n\nAlthough ratings fell from Episode 8’s season highs, the drama maintained No. 1 across all channels in its time slot and among weekly dramas! 🏆\n\n#GoodPartnerSeason2Ratings \n#KDramaRatings #NielsenKorea ",
+        "title": "Good Partner 2 Episode 9 Ratings Nationwide and seoul ",
+        "image": "images/ratings-good-partner-2-episode-9-ratings-nationwide-and-seoul-mxtxs0j60.jpg",
+        "date": "2026-12-19"
+      }
+    ],
     "drafts.json": {
       "titles": [],
       "people": [],
-      "news": []
+      "news": [],
+      "ratings": []
     }
   }
 }
