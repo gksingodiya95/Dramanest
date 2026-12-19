@@ -26,7 +26,7 @@ function readWorkbook(file) {
 async function snapshotState() {
   const d = (await S.api('data')).body;
   const data = {};
-  for (const type of ['titles', 'people', 'news']) {
+  for (const type of ['titles', 'people', 'news', 'ratings']) {
     data[type] = [
       ...(d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true })),
       ...d[`${type}.json`],
@@ -70,7 +70,7 @@ test('/api/data returns every data file plus the commit head', async () => {
   assert.equal(r.status, 200);
   assert.equal(r.body['titles.json'].length, INITIAL_COUNTS.titles);
   assert.equal(r.body['news.json'].length, INITIAL_COUNTS.news);
-  assert.deepEqual(r.body['drafts.json'], { titles: [], people: [], news: [] });
+  assert.deepEqual(r.body['drafts.json'], { titles: [], people: [], news: [], ratings: [] });
   assert.match(r.body.head, /^[0-9a-f]{40}$/);
 });
 
