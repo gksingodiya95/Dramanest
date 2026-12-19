@@ -23,7 +23,7 @@ const loggedIn = async () => { if (!S.jar.cookie) await S.login(); };
 async function snapshotState() {
   const d = (await S.api('data')).body;
   const data = {};
-  for (const type of ['titles', 'people', 'news']) {
+  for (const type of ['titles', 'people', 'news', 'ratings']) {
     data[type] = [...(d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true })), ...d[`${type}.json`]];
   }
   return { head: d.head, site: d['site.json'], data };
@@ -363,5 +363,5 @@ test('the fixture ends at its original title, people and news counts', async () 
   assert.equal(d['titles.json'].length, INITIAL_COUNTS.titles);
   assert.equal(d['people.json'].length, INITIAL_COUNTS.people);
   assert.equal(d['news.json'].length, INITIAL_COUNTS.news);
-  assert.deepEqual(d['drafts.json'], { titles: [], people: [], news: [] });
+  assert.deepEqual(d['drafts.json'], { titles: [], people: [], news: [], ratings: [] });
 });
