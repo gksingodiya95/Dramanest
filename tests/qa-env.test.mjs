@@ -11,7 +11,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 async function snapshot(S) {
   const d = (await S.api('data')).body;
   const data = {};
-  for (const type of ['titles', 'people', 'news']) {
+  for (const type of ['titles', 'people', 'news', 'ratings']) {
     data[type] = [...(d['drafts.json']?.[type] || []).map(x => ({ ...x, _draft: true })), ...d[`${type}.json`]];
   }
   return { head: d.head, site: d['site.json'], data };
@@ -45,6 +45,7 @@ test('a due draft that cannot be published stays queued instead of vanishing', {
     'titles.json': read('titles.json'),
     'people.json': read('people.json'),
     'news.json': read('news.json'),
+    'ratings.json': read('ratings.json'),
     'drafts.json': JSON.stringify(drafts, null, 2) + '\n',
     'images/seed.jpg': 'seed-image-bytes',
   };
