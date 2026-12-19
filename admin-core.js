@@ -18,7 +18,6 @@ export const TYPES = {
       { key: 'director', label: 'Director', kind: 'text' },
       { key: 'genres', label: 'Genres (comma separated)', kind: 'list' },
       { key: 'watch', label: 'Where to watch', kind: 'text' },
-      { key: 'cast', label: 'Cast: one per line, actor-slug: Role', kind: 'cast', wide: true },
       { key: 'synopsis', label: 'Synopsis (your own words)', kind: 'textarea', wide: true },
       { key: 'slug', label: 'URL name', kind: 'text' },
     ],
