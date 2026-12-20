@@ -523,6 +523,8 @@ function photoBlock(it, type) {
 function fieldsBlock(it, type) {
   const g = el('div', { class: 'fgrid' });
   for (const f of fieldsFor(type)) {
+    // Keep the legacy cast field definition for CSV/XLSX imports, but edit cast only in Cast Management.
+    if (type === 'titles' && f.key === 'cast') continue;
     let input;
     if (f.kind === 'textarea') input = el('textarea', { rows: 6 });
     else if (f.kind === 'sel') {
