@@ -3,7 +3,9 @@
   // Countdown to release dates
   var today = new Date(); today.setHours(0, 0, 0, 0);
   document.querySelectorAll('.countdown[data-date]').forEach(function (el) {
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(el.dataset.date)) return;
     var d = new Date(el.dataset.date + 'T00:00:00');
+    if (isNaN(d)) return;
     var days = Math.round((d - today) / 864e5);
     el.textContent = days > 1 ? 'in ' + days + ' days' : days === 1 ? 'tomorrow' : days === 0 ? 'out today' : '';
   });
