@@ -70,7 +70,7 @@ const upcomingGroup = t => {
 };
 const upcomingSections = ['K-Drama', 'C-Drama', 'Others'].map(group => {
   const items = upcoming.filter(t => upcomingGroup(t) === group);
-  return `<section class="sec"><div class="sec-head"><h2>${group === 'Others' ? 'Other Upcoming Dramas' : 'Upcoming ' + group + 's'}</h2><span class="meta">${items.length} titles</span></div>${items.length ? `<div class="up-grid">${items.map(t => `<a class="up-card" href="titles/${t.slug}.html">${poster(t, '')}<div><span>${fmtDate(t.release)}</span><h3>${esc(t.title)}</h3><p class="meta">${esc(t.country)} · ${t.type} · ${esc(t.network)}</p><span class="countdown" data-date="${t.release}"></span></div></a>`).join('')}</div>` : '<p class="empty">No upcoming titles yet.</p>'}</section>`;
+  return `<section class="sec"><div class="sec-head"><h2>${group === 'Others' ? 'Other Upcoming Dramas' : 'Upcoming ' + group + 's'}</h2><span class="meta">${items.length} titles</span></div>${items.length ? `<div class="up-grid">${items.map(t => `<a class="up-card" href="titles/${t.slug}.html">${poster(t, '')}<div><span>${fmtDate(t.release)}</span><h3>${esc(t.title)}</h3><p class="meta">${esc(t.country)} · ${t.type} · ${esc(t.network)}</p>${isISODate(t.release) ? `<span class="countdown" data-date="${esc(t.release)}"></span>` : ""}</div></a>`).join('')}</div>` : '<p class="empty">No upcoming titles yet.</p>'}</section>`;
 }).join('');
 write('upcoming.html', page({
   rel: 'upcoming.html', title: 'Upcoming dramas & movies', desc: 'Upcoming Korean, Chinese and other Asian dramas and movies, grouped by category.', nav: 'upcoming',
