@@ -196,7 +196,7 @@ export function toISODate(v) {
   if (!s) return '';
   if (/^\d{4}-\d{2}-\d{2}/.test(s)) { const d0 = s.slice(0, 10); return realDate(d0) ? d0 : ''; }
   const dmy = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
-  if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+  if (dmy) { const iso = `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`; return realDate(iso) ? iso : ''; }
   const d = new Date(s);
   return isNaN(d) ? '' : d.toISOString().slice(0, 10);
 }
@@ -244,6 +244,17 @@ export function normaliseRows(type, rows, existingSlugs = []) {
           const d = toISODate(raw);
           if (!d) { problems.push(`${f.label} is not a date`); break; }
           item[f.key] = d; break;
+        }
+        case 'text': {
+          if (type === 'titles' && f.key === 'release') {
+            const value = String(raw).trim();
+            if (raw instanceof Date || typeof raw === 'number' || /^\\d{4}-\\d{2}-\\d{2}/.test(value) || /^\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{4}$/.test(value)) {
+              const d = toISODate(raw);
+              if (!d) { problems.push(`${f.label} is not a valid calendar date`); break; }
+              item[f.key] = d;
+            } else item[f.key] = value;
+          } else item[f.key] = String(raw).trim();
+          break;
         }
         case 'sel': {
           const v = String(raw).trim();
