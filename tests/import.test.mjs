@@ -126,7 +126,7 @@ function readWorkbook2(csv) {
 test('a row with an impossible calendar date is rejected instead of saved as 31 February', () => {
   const { items, errors } = normaliseRows('titles', [{ title: 'Bad Date', release: '2026-02-31', status: 'Airing', type: 'Drama', genres: 'Drama' }], []);
   assert.equal(items.length, 0);
-  assert.match(errors[0], /not a date/i);
+  assert.match(errors[0], /not a valid calendar date/i);
   const people = normaliseRows('people', [{ name: 'Bad Born', born: '2026-02-31' }], []);
   assert.equal(people.items.length, 0);
   assert.match(people.errors[0], /date of birth/i);
