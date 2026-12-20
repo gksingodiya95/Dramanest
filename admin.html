@@ -531,6 +531,7 @@ function fieldsBlock(it, type) {
     } else if (f.kind === 'date') input = el('input', { type: 'date' });
     else if (f.kind === 'num') input = el('input', { type: 'number', step: 'any', inputmode: 'decimal' });
     else input = el('input', { type: 'text' });
+    if (f.placeholder) input.placeholder = f.placeholder;
     input.value = f.kind === 'list' ? (it[f.key] || []).join(', ') : (it[f.key] ?? '');
     input.oninput = () => setField(it, type, f, input);
     const label = el('label', { class: f.wide || f.kind === 'textarea' ? 'wide' : '' }, f.label, input);
@@ -665,7 +666,6 @@ function setField(it, type, f, input) {
     const slugInput = [...document.querySelectorAll('.fgrid label')].find(l => l.textContent.startsWith('URL name'))?.querySelector('input');
     if (slugInput) slugInput.value = it.slug;
   }
-  if (f.key === 'release' && v) { it.year = +v.slice(0, 4); }
   markDirty();
   if (f.key === TYPES[type].label) {
     const head = document.querySelector('.form-head h2');
