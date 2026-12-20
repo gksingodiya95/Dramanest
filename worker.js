@@ -178,6 +178,10 @@ function validateItem(type, x, draft = false) {
     if (!realDate(x.date)) errs.push('date must be a real date (YYYY-MM-DD)');
     if (typeof x.summary !== 'string' || x.summary.length > 12000) errs.push('summary must be text');
     if (!Array.isArray(x.episodes) || !x.episodes.length || x.episodes.length > 100 || !x.episodes.every(e => e && str(e.drama, 200) && str(e.episode, 80) && optStr(e.nationwide, 40) && optStr(e.seoul, 40) && str(e.nationwide,40) && str(e.seoul,40))) errs.push('episodes need episode, Nationwide and Seoul ratings');
+    if (Array.isArray(x.episodes)) {
+      const keys = x.episodes.map(e => String(e?.drama || '').trim().toLocaleLowerCase() + '::' + String(e?.episode || '').trim().toLocaleLowerCase());
+      if (new Set(keys).size !== keys.length) errs.push('episode ratings contain duplicate drama/episode rows');
+    }
     if (!imageRef(x.image)) errs.push('image path is not allowed');
   }
   if (type === 'news') {

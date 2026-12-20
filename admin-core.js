@@ -19,7 +19,6 @@ export const TYPES = {
       { key: 'director', label: 'Director', kind: 'text' },
       { key: 'genres', label: 'Genres (comma separated)', kind: 'list' },
       { key: 'watch', label: 'Where to watch', kind: 'text' },
-      { key: 'cast', label: 'Cast: one per line, actor-slug: Role', kind: 'cast', wide: true },
       { key: 'synopsis', label: 'Synopsis (your own words)', kind: 'textarea', wide: true },
       { key: 'slug', label: 'URL name', kind: 'text' },
     ],
@@ -113,6 +112,10 @@ export function validateItem(type, x) {
     if (!String(x.title || '').trim()) errs.push('report title is required');
     if (!realDate(x.date || '')) errs.push('date must be a real date');
     if (typeof x.summary !== 'string') errs.push('report paragraph must be text');
+    if (Array.isArray(x.episodes)) {
+      const episodeKeys = x.episodes.map(e => `${String(e?.drama || '').trim().toLocaleLowerCase()}::${String(e?.episode || '').trim().toLocaleLowerCase()}`);
+      if (new Set(episodeKeys).size !== episodeKeys.length) errs.push('episode ratings contain duplicate drama/episode rows');
+    }
     if (!Array.isArray(x.episodes) || !x.episodes.length || x.episodes.some(e => !e || !String(e.drama || '').trim() || !String(e.episode || '').trim() || !String(e.nationwide ?? '').trim() || !String(e.seoul ?? '').trim())) errs.push('each episode needs episode number, nationwide and Seoul ratings');
     if (x.image && !IMAGE.test(x.image)) errs.push('image path is not allowed');
   }

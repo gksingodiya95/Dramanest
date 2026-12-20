@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeRenderer, esc, fmtDate, isISODate } from './lib/render.mjs';
+import { makeRenderer, esc, fmtDate, isISODate, ratingSummary, uniqueEpisodes } from './lib/render.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(ROOT, 'dist');
 // Works with files in data/ and assets/ folders, or with every file side by side in one folder (easy phone upload).
@@ -89,7 +89,7 @@ write('ratings.html', page({
   rel: 'ratings.html', title: 'TV drama episode ratings', desc: 'Episode-by-episode nationwide and Seoul television ratings reports.', nav: 'ratings',
   body: `<h1 class="page-title">Drama Ratings</h1>
 
-<div class="news-list news-wide">${ratingReports.map(r => `<article class="article"><p class="eyebrow">${fmtDate(r.date)}</p><h2><a href="ratings/${esc(r.slug)}">${esc(r.title)}</a></h2>${r.image ? `<a href="ratings/${esc(r.slug)}"><img class="article-img" src="${esc(r.image)}" alt="${esc(r.title)} ratings chart" loading="lazy"></a>` : ''}<div style="overflow-x:auto"><table class="films"><thead><tr><th>Drama</th><th>Episode</th><th>Nationwide Rating</th><th>Seoul Rating</th></tr></thead><tbody>${(r.episodes || []).map(e => `<tr><td>${esc(e.drama)}</td><td>${esc(e.episode)}</td><td>${esc(e.nationwide)}%</td><td>${esc(e.seoul)}%</td></tr>`).join('')}</tbody></table></div>${r.summary ? `<p class="lede">${esc(r.summary)}</p>` : ''}</article>`).join('')}</div>
+<div class="news-list news-wide">${ratingReports.map(r => `<article class="article"><p class="eyebrow">${fmtDate(r.date)}</p><h2><a href="ratings/${esc(r.slug)}">${esc(r.title)}</a></h2>${r.image ? `<a href="ratings/${esc(r.slug)}"><img class="article-img" src="${esc(r.image)}" alt="${esc(r.title)} ratings chart" loading="lazy"></a>` : ''}<div style="overflow-x:auto"><table class="films"><thead><tr><th>Drama</th><th>Episode</th><th>Nationwide Rating</th><th>Seoul Rating</th></tr></thead><tbody>${uniqueEpisodes(r.episodes).map(e => `<tr><td>${esc(e.drama)}</td><td>${esc(e.episode)}</td><td>${esc(e.nationwide)}%</td><td>${esc(e.seoul)}%</td></tr>`).join('')}</tbody></table></div>${ratingSummary(r.summary)}</article>`).join('')}</div>
 ${ratingReports.length ? '' : '<p class="empty">No ratings reports published yet.</p>'}${ad()}`
 }));
 

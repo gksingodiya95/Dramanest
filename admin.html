@@ -193,7 +193,7 @@
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" defer></script>
 <script type="module">
-import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core.js?v=upcoming-v1';
+import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core.js?v=ratings-cast-v2';
 
 // Defensive fallback for older cached core modules: keep the independent Ratings editor available.
 if (!TYPES.ratings) {
@@ -594,10 +594,24 @@ function castManagerBlock(it) {
   draw(); box.append(groups); return box;
 }
 
+function uniqueEpisodeRows(rows) {
+  const seen = new Set();
+  return (Array.isArray(rows) ? rows : []).filter(ep => {
+    const drama = String(ep?.drama || '').trim(), episode = String(ep?.episode || '').trim();
+    if (!drama || !episode) return true;
+    const key = drama.toLocaleLowerCase() + '::' + episode.toLocaleLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key); ep.drama = drama; ep.episode = episode; return true;
+  });
+}
+
 function ratingsEpisodesBlock(it) {
   const box = el('div', { class: 'card' });
   box.append(el('h3', { text: 'Episode Ratings' }), el('p', { class: 'note', text: 'Nationwide rating on the left and Seoul rating on the right.' }));
   it.episodes ||= [];
+  const beforeDedupe = it.episodes.length;
+  it.episodes = uniqueEpisodeRows(it.episodes);
+  if (it.episodes.length !== beforeDedupe) markDirty();
   const grid = el('div', { style: 'display:flex;flex-direction:column;gap:10px' });
   const draw = () => {
     grid.replaceChildren();
@@ -1119,6 +1133,12 @@ async function save() {
     skippedEmpty += before - S.data[type].length;
   }
   if (S.sel >= 0 && !S.data[S.tab][S.sel]) S.sel = -1;
+  let skippedDuplicateEpisodes = 0;
+  for (const report of S.data.ratings) {
+    const before = (report.episodes || []).length;
+    report.episodes = uniqueEpisodeRows(report.episodes);
+    skippedDuplicateEpisodes += before - report.episodes.length;
+  }
   for (const title of S.data.titles) title.cast = (title.cast || []).filter(c => c.person);
   const problems = [];
   for (const type of Object.keys(TYPES)) {
@@ -1159,7 +1179,7 @@ async function save() {
     }
     S.head = r.head; S.pending = {}; S.removed.clear(); S.dirty = false;
     await load();
-    toast('Saved. The site updates in 1–2 minutes.' + (skippedEmpty ? ` Skipped ${skippedEmpty} empty new item(s).` : '') + (r.backup ? ' Backup: ' + r.backup.replace('backups/', '') : ''), 7000);
+    toast('Saved. The site updates in 1–2 minutes.' + (skippedEmpty ? ` Skipped ${skippedEmpty} empty new item(s).` : '') + (skippedDuplicateEpisodes ? ` Removed ${skippedDuplicateEpisodes} duplicate episode row(s).` : '') + (r.backup ? ' Backup: ' + r.backup.replace('backups/', '') : ''), 7000);
   } catch (e) {
     toast('Not saved: ' + e.message + ' Your edits are still here.', 9000);
   } finally {
