@@ -47,13 +47,29 @@ ${ad()}
 </section>`
 }));
 
-/* ---------- browse: clean title grid; the global header search stays available ---------- */
+/* ---------- browse: searchable, filterable catalogue ---------- */
+const values = key => [...new Set(titles.flatMap(t => key === 'genre' ? (t.genres || []) : [t[key]]).filter(Boolean))].sort((a,b) => String(a).localeCompare(String(b)));
+const optionList = (items, label) => `<option value="">All ${label}</option>${items.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('')}`;
+const browseItems = [...titles].sort(byDateDesc);
 write('browse.html', page({
-  rel: 'browse.html', title: 'Browse dramas & movies', desc: 'Browse Asian dramas and movies.', nav: 'browse',
-  body: `<h1 class="page-title">Browse</h1>
-<p class="lede">Explore dramas and movies.</p>
-<div class="grid">${[...titles].sort(byDateDesc).map(t => card(t, '')).join('')}</div>
-${titles.length ? '' : '<p class="empty">No titles available yet.</p>'}${ad()}`
+  rel: 'browse.html', title: 'Browse dramas & movies', desc: 'Explore and filter Asian dramas and movies by title, country, genre, format, status and rating.', nav: 'browse',
+  body: `<h1 class="page-title">Explore Dramas &amp; Movies</h1>
+<p class="lede">Find titles by name, country, genre, type or release status.</p>
+<form class="filters" id="filters" role="search">
+<label>Search<input id="f-q" type="search" placeholder="Title, actor or keyword" autocomplete="off"></label>
+<label>Type<select id="f-type">${optionList(values('type'),'types')}</select></label>
+<label>Country<select id="f-country">${optionList(values('country'),'countries')}</select></label>
+<label>Genre<select id="f-genre">${optionList(values('genre'),'genres')}</select></label>
+<label>Status<select id="f-status">${optionList(values('status'),'statuses')}</select></label>
+<label>Sort<select id="f-sort"><option value="newest">Newest</option><option value="rating">Highest rated</option><option value="az">A–Z</option></select></label>
+</form>
+<p class="count" id="count" aria-live="polite">${browseItems.length} titles</p>
+<div class="grid" id="results">${browseItems.map(t => {
+  const searchable = [t.title,t.native,...(t.alsoKnownAs||[]),...(t.cast||[]).flatMap(c=>[c.name,c.character]),...(t.castDetails||[]).flatMap(c=>[c.name,c.character])].filter(Boolean).join(' ');
+  const data = {title:t.title,native:t.native||'',searchable,country:t.country,type:t.type,status:t.status,genres:t.genres||[],rating:t.rating,release:t.release||''};
+  return `<div data-item="${esc(JSON.stringify(data))}">${card(t,'')}</div>`;
+}).join('')}</div>
+<p class="empty" id="empty" hidden>No titles match these filters. Try changing your search.</p>${ad()}`
 }));
 
 /* ---------- upcoming ---------- */
@@ -77,7 +93,14 @@ write('upcoming.html', page({
   body: `<h1 class="page-title">Upcoming Releases</h1><p class="lede">Explore upcoming Korean dramas, Chinese dramas and other releases.</p>${upcomingSections}${ad()}`
 }));
 
-/* ---------- title / person / news pages (shared renderer) ---------- */
+/* ---------- people directory ---------- */
+const peopleSorted = [...people].sort((a,b) => a.name.localeCompare(b.name));
+write('people.html', page({
+  rel: 'people.html', title: 'Actors & People', desc: 'Explore Asian drama and movie actors and entertainment professionals.', nav: 'people',
+  body: `<h1 class="page-title">Actors &amp; People</h1><p class="lede">Browse cast members and their available profiles.</p>
+<div class="cast cast-photo-grid">${peopleSorted.map(p => `<a class="person person-photo" href="people/${esc(p.slug)}.html">${makeRenderer({site,titles,people,news,ratings}).avatar(p,'') }<span><b>${esc(p.name)}</b><small>${esc(p.job||'Cast & crew')} · ${esc(p.country||'')}</small></span></a>`).join('')}</div>
+${people.length ? '' : '<p class="empty">People profiles will appear here as the database grows.</p>'}`
+}));\n\n/* ---------- title / person / news pages (shared renderer) ---------- */
 for (const t of titles) write(`titles/${t.slug}.html`, titlePage(t));
 for (const p of people) write(`people/${p.slug}.html`, personPage(p));
 for (const n of news) write(`news/${n.slug}.html`, newsPage(n));
