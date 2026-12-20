@@ -153,7 +153,7 @@ function validateItem(type, x, draft = false) {
     if (!str(x.title, 200)) errs.push('title is required');
     if (!KINDS.includes(x.type)) errs.push('type must be Drama or Movie');
     if (!STATUSES.includes(x.status)) errs.push('status must be Airing, Completed or Upcoming');
-    if (!realDate(x.release)) errs.push('release must be a real date (YYYY-MM-DD)');
+    if (!str(x.release, 120)) errs.push('release must be non-empty text up to 120 characters');
     if (x.rating !== null && x.rating !== undefined && (typeof x.rating !== 'number' || !Number.isFinite(x.rating) || x.rating < 0 || x.rating > 10)) errs.push('rating must be 0-10 or empty');
     if (!numOrEmpty(x.year, 1800, 2200)) errs.push('year must be a number');
     if (!numOrEmpty(x.episodes, 0, 20000)) errs.push('episodes must be a number');
