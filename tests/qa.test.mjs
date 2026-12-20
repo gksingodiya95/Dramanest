@@ -320,13 +320,12 @@ test('a preview never leaks into the next preview', async () => {
 });
 
 /* ---------------- area 1/4: data that would be injected unescaped ---------------- */
-test('numeric fields and impossible dates are refused before they reach a page', async () => {
+test('numeric fields are validated and release date accepts free-form text', async () => {
   await loggedIn();
   const cases = [
     ['year', '<img src=x onerror=alert(1)>', /year must be a number/],
     ['episodes', 'sixteen', /episodes must be a number/],
     ['hue', '0;background:url(x)', /hue must be a number/],
-    ['release', '2026-02-31', /real date/],
   ];
   for (const [key, value, msg] of cases) {
     const state = await snapshotState();
@@ -337,6 +336,13 @@ test('numeric fields and impossible dates are refused before they reach a page',
     assert.match(r.body.error, msg);
     assert.equal(S.mock.state().ref, before, 'nothing written for ' + key);
   }
+  const releaseText = await snapshotState();
+  releaseText.data.titles[0].release = 'January 2027 ✨ / जनवरी 2027';
+  const originalYear = releaseText.data.titles[0].year;
+  assert.equal((await commitState(releaseText)).status, 200, 'free-form bilingual release text is accepted');
+  const savedRelease = await S.api('data');
+  assert.equal(savedRelease.body['titles.json'][0].release, 'January 2027 ✨ / जनवरी 2027');
+  assert.equal(savedRelease.body['titles.json'][0].year, originalYear, 'Year is not auto-changed by Release date text');
   const news = await snapshotState();
   news.data.news[0].date = '2026-02-31';
   assert.equal((await commitState(news)).status, 400);
