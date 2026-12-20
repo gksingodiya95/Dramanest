@@ -100,7 +100,9 @@ write('people.html', page({
   body: `<h1 class="page-title">Actors &amp; People</h1><p class="lede">Browse cast members and their available profiles.</p>
 <div class="cast cast-photo-grid">${peopleSorted.map(p => `<a class="person person-photo" href="people/${esc(p.slug)}.html">${makeRenderer({site,titles,people,news,ratings}).avatar(p,'') }<span><b>${esc(p.name)}</b><small>${esc(p.job||'Cast & crew')} · ${esc(p.country||'')}</small></span></a>`).join('')}</div>
 ${people.length ? '' : '<p class="empty">People profiles will appear here as the database grows.</p>'}`
-}));\n\n/* ---------- title / person / news pages (shared renderer) ---------- */
+}));
+
+/* ---------- title / person / news pages (shared renderer) ---------- */
 for (const t of titles) write(`titles/${t.slug}.html`, titlePage(t));
 for (const p of people) write(`people/${p.slug}.html`, personPage(p));
 for (const n of news) write(`news/${n.slug}.html`, newsPage(n));
