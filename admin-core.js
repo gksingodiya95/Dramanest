@@ -248,7 +248,7 @@ export function normaliseRows(type, rows, existingSlugs = []) {
         case 'text': {
           if (type === 'titles' && f.key === 'release') {
             const value = String(raw).trim();
-            if (raw instanceof Date || typeof raw === 'number' || /^\\d{4}-\\d{2}-\\d{2}/.test(value) || /^\\d{1,2}[/.-]\\d{1,2}[/.-]\\d{4}$/.test(value)) {
+            if (raw instanceof Date || typeof raw === 'number' || /^\d{4}-\d{2}-\d{2}/.test(value) || /^\d{1,2}[/.-]\d{1,2}[/.-]\d{4}$/.test(value)) {
               const d = toISODate(raw);
               if (!d) { problems.push(`${f.label} is not a valid calendar date`); break; }
               item[f.key] = d;
