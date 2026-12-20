@@ -434,3 +434,12 @@ body{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* Discovery filters and people directory */
+.filters{grid-template-columns:minmax(190px,2fr) repeat(5,minmax(120px,1fr));align-items:end}
+.filters input,.filters select{min-height:42px}
+#results>[hidden]{display:none!important}
+#results .card{height:100%}
+#results .card .poster{width:100%}
+@media(max-width:900px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}.filters label:first-child{grid-column:1/-1}.count{margin:-22px 0 0}}
