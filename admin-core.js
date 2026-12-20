@@ -11,7 +11,7 @@ export const TYPES = {
       { key: 'country', label: 'Country', kind: 'text' },
       { key: 'status', label: 'Status', kind: 'sel', options: ['Airing', 'Completed', 'Upcoming'] },
       { key: 'upcomingCategory', label: 'Upcoming category', kind: 'sel', options: ['K-Drama', 'C-Drama', 'Others'], wide: true },
-      { key: 'release', label: 'Release date', kind: 'date', required: true },
+      { key: 'release', label: 'Release date (free text)', kind: 'text', required: true, wide: true, placeholder: 'e.g. January 2027 / जनवरी 2027 / TBA ✨' },
       { key: 'year', label: 'Year', kind: 'num' },
       { key: 'episodes', label: 'Episodes (1 for a movie)', kind: 'num' },
       { key: 'network', label: 'Channel / OTT', kind: 'text' },
@@ -98,7 +98,7 @@ export function validateItem(type, x) {
   if (!SLUG.test(x.slug || '')) errs.push('URL name must be lowercase letters, numbers and dashes');
   if (type === 'titles') {
     if (!String(x.title || '').trim()) errs.push('title is required');
-    if (!realDate(x.release || '')) errs.push('release date must be a real date');
+    if (!String(x.release || '').trim()) errs.push('release date text is required');
     if (!TYPES.titles.fields.find(f => f.key === 'status').options.includes(x.status)) errs.push('status must be Airing, Completed or Upcoming');
     if (x.rating !== null && x.rating !== '' && (typeof x.rating !== 'number' || x.rating < 0 || x.rating > 10)) errs.push('rating must be between 0 and 10');
     if (!Array.isArray(x.genres)) errs.push('genres must be a list');
@@ -270,7 +270,6 @@ export function normaliseRows(type, rows, existingSlugs = []) {
       if (!isNaN(d)) { item.publishAt = d.toISOString(); item._draft = true; }
     }
     item.slug = slugify(byHeader.slug || item[TYPES[type].label]);
-    if (type === 'titles' && item.release) item.year = +item.release.slice(0, 4);
     const errs = problems.length ? [...problems, ...validateItem(type, item)] : validateItem(type, item);
     if (!item[TYPES[type].label]) errs.unshift(`${TYPES[type].label} is empty`);
     if (seen.has(item.slug)) errs.push('a post with this URL name already exists');
@@ -284,7 +283,7 @@ export function normaliseRows(type, rows, existingSlugs = []) {
 export function csvTemplate(type) {
   const cols = fieldsFor(type).map(f => f.key).filter(k => k !== 'slug' || true);
   const sample = {
-    titles: { title: 'Example Drama', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', release: '2027-03-01', year: '2027', episodes: '16', network: 'tvN', rating: '', director: '', genres: 'Romance, Comedy', watch: 'Netflix', cast: 'han-seo-yun: Lead; park-ji-hoon: Second lead', synopsis: 'One or two sentences in your own words.', seoTitle: '', seoDesc: '', slug: '' },
+    titles: { title: 'Example Drama', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', release: 'January 2027', year: '2027', episodes: '16', network: 'tvN', rating: '', director: '', genres: 'Romance, Comedy', watch: 'Netflix', cast: 'han-seo-yun: Lead; park-ji-hoon: Second lead', synopsis: 'One or two sentences in your own words.', seoTitle: '', seoDesc: '', slug: '' },
     people: { name: 'Example Actor', native: '', job: 'Actor', country: 'South Korea', born: '1995-04-12', bio: 'Short original biography.', seoTitle: '', seoDesc: '', slug: '' },
     ratings: { title: 'Example ratings report', date: today(), summary: 'Ratings summary paragraph.', slug: '', episodes: [] },
     news: { title: 'Example headline', date: today(), category: 'News', summary: 'One line summary', related: 'example-drama', body: 'First paragraph.\n\nSecond paragraph.', seoTitle: '', seoDesc: '', slug: '' },
