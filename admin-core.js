@@ -11,7 +11,7 @@ export const TYPES = {
       { key: 'country', label: 'Country', kind: 'text' },
       { key: 'status', label: 'Status', kind: 'sel', options: ['Airing', 'Completed', 'Upcoming'] },
       { key: 'upcomingCategory', label: 'Upcoming category', kind: 'sel', options: ['K-Drama', 'C-Drama', 'Others'], wide: true },
-      { key: 'release', label: 'Release date (free text)', kind: 'text', required: true, wide: true, placeholder: 'e.g. January 2027 / जनवरी 2027 / TBA ✨' },
+      { key: 'release', label: 'Release date (free text)', kind: 'text', required: true, wide: true, placeholder: 'e.g. January 2027 / Jan 2027 se / जनवरी 2027 / TBA ✨' },
       { key: 'year', label: 'Year', kind: 'num' },
       { key: 'episodes', label: 'Episodes (1 for a movie)', kind: 'num' },
       { key: 'network', label: 'Channel / OTT', kind: 'text' },
