@@ -100,6 +100,10 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
       await sleep(150);
       const titleRating = await evaluate(`[...document.querySelectorAll('#formPane label')].some(l => l.textContent.includes('Rating 0-10'))`);
       assert.ok(titleRating, 'Dramas & Movies editor exposes the editable 0–10 score');
+      const releaseInput = await evaluate(`(() => { const l=[...document.querySelectorAll('#formPane label')].find(x=>x.textContent.includes('Release date')); const i=l?.querySelector('input'); return {type:i?.type, placeholder:i?.placeholder, year:[...document.querySelectorAll('#formPane label')].find(x=>x.textContent.trim().startsWith('Year'))?.querySelector('input')?.value}; })()`);
+      assert.equal(releaseInput.type, 'text', 'Release date is a manual text field, not a date picker');
+      assert.match(releaseInput.placeholder, /January 2027/);
+      assert.equal(releaseInput.year, '2026', 'Year remains a separate field');
       await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /^Ratings/.test(b.textContent)).click()`);
       await sleep(150);
       await evaluate(`document.querySelector('.rowline button').click()`);
