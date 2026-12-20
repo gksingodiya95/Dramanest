@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { makeRenderer, esc, fmtDate } from './lib/render.mjs';
+import { makeRenderer, esc, fmtDate, isISODate } from './lib/render.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(ROOT, 'dist');
 // Works with files in data/ and assets/ folders, or with every file side by side in one folder (easy phone upload).
@@ -41,7 +41,7 @@ ${ad()}
 <section class="sec"><div class="sec-head"><h2>Top rated</h2><a href="browse.html?sort=rating">See all</a></div>${row(topRated.slice(0, 8), '')}</section>
 <section class="split">
   <div class="sec"><div class="sec-head"><h2>Coming soon</h2><a href="upcoming.html">Full calendar</a></div>
-  <ol class="up-list">${upcoming.map(t => `<li><a href="titles/${t.slug}.html"><time class="up-date" datetime="${t.release}">${fmtDate(t.release)}</time><span class="up-title">${esc(t.title)}</span><span class="up-meta">${esc(t.country)} ${t.type}</span><span class="countdown" data-date="${t.release}"></span></a></li>`).join('')}</ol></div>
+  <ol class="up-list">${upcoming.map(t => `<li><a href="titles/${t.slug}.html"><span class="up-date">${fmtDate(t.release)}</span><span class="up-title">${esc(t.title)}</span><span class="up-meta">${esc(t.country)} ${t.type}</span>${isISODate(t.release) ? `<span class="countdown" data-date="${esc(t.release)}"></span>` : ""}</a></li>`).join('')}</ol></div>
   <div class="sec"><div class="sec-head"><h2>Latest news</h2><a href="news.html">All news</a></div>
   <div class="news-list">${latestNews.slice(0, 4).map(n => newsItem(n, '')).join('')}</div></div>
 </section>`
@@ -70,7 +70,7 @@ const upcomingGroup = t => {
 };
 const upcomingSections = ['K-Drama', 'C-Drama', 'Others'].map(group => {
   const items = upcoming.filter(t => upcomingGroup(t) === group);
-  return `<section class="sec"><div class="sec-head"><h2>${group === 'Others' ? 'Other Upcoming Dramas' : 'Upcoming ' + group + 's'}</h2><span class="meta">${items.length} titles</span></div>${items.length ? `<div class="up-grid">${items.map(t => `<a class="up-card" href="titles/${t.slug}.html">${poster(t, '')}<div><time datetime="${t.release}">${fmtDate(t.release)}</time><h3>${esc(t.title)}</h3><p class="meta">${esc(t.country)} · ${t.type} · ${esc(t.network)}</p><span class="countdown" data-date="${t.release}"></span></div></a>`).join('')}</div>` : '<p class="empty">No upcoming titles yet.</p>'}</section>`;
+  return `<section class="sec"><div class="sec-head"><h2>${group === 'Others' ? 'Other Upcoming Dramas' : 'Upcoming ' + group + 's'}</h2><span class="meta">${items.length} titles</span></div>${items.length ? `<div class="up-grid">${items.map(t => `<a class="up-card" href="titles/${t.slug}.html">${poster(t, '')}<div><span>${fmtDate(t.release)}</span><h3>${esc(t.title)}</h3><p class="meta">${esc(t.country)} · ${t.type} · ${esc(t.network)}</p><span class="countdown" data-date="${t.release}"></span></div></a>`).join('')}</div>` : '<p class="empty">No upcoming titles yet.</p>'}</section>`;
 }).join('');
 write('upcoming.html', page({
   rel: 'upcoming.html', title: 'Upcoming dramas & movies', desc: 'Upcoming Korean, Chinese and other Asian dramas and movies, grouped by category.', nav: 'upcoming',
