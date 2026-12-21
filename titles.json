@@ -1,5 +1,33 @@
 [
   {
+    "slug": "dash",
+    "title": "Dash",
+    "native": " 대시",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "2027 - ?",
+    "year": 2027,
+    "episodes": 12,
+    "network": "SBS",
+    "rating": null,
+    "director": "Kim Ji Yeon",
+    "genres": [
+      "Mystery",
+      "Law",
+      "Crime",
+      "Melodrama"
+    ],
+    "watch": "",
+    "cast": [],
+    "synopsis": " Driven by the mysterious death of her mother, Min Hwa Yeong, Chief Prosecutor of Special Investigation Division 1 at the Seoul Central District Prosecutors’ Office, dedicates her life to uncovering the truth and fighting corruption. Despite facing powerful enemies and constant pressure, she rises to one of the prosecution’s most influential positions and takes on a massive corruption investigation. But just when she gets closer to exposing the truth, everything takes an unexpected turn as her own husband becomes the prime suspect in a murder case. ",
+    "poster": "",
+    "gallery": [],
+    "thumb": "",
+    "hue": 214
+  },
+  {
     "slug": "virtual-love",
     "title": "Virtual Love",
     "native": "버츄얼 러브 (But Your Love)",
