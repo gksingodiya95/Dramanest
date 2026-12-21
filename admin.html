@@ -1178,8 +1178,20 @@ async function save() {
     report.episodes = uniqueEpisodeRows(report.episodes);
     skippedDuplicateEpisodes += before - report.episodes.length;
   }
-  for (const title of S.data.titles) title.cast = (title.cast || []).filter(c => c.person);
   const problems = [];
+  // Keep real cast entries intact. Only discard completely untouched "+ Add More" rows.
+  for (const title of S.data.titles) {
+    title.cast = (Array.isArray(title.cast) ? title.cast : []).filter(c =>
+      String(c?.person || '').trim() || String(c?.character || '').trim() || String(c?.photo || '').trim()
+    );
+    for (const entry of title.cast) {
+      if (!String(entry.person || '').trim()) {
+        problems.push(`${title.title || 'Untitled'}: Cast entry has a character/photo but no actor selected. Select an actor or remove that cast row.`);
+      } else if (!S.data.people.some(person => person.slug === entry.person)) {
+        problems.push(`${title.title || 'Untitled'}: Cast actor "${entry.person}" is missing from the Actors list. Add or select the actor again.`);
+      }
+    }
+  }
   for (const type of Object.keys(TYPES)) {
     const seen = new Map();
     for (const it of S.data[type]) {
