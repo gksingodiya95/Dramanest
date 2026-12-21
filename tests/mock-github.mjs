@@ -18,7 +18,9 @@ export async function startMockGitHub({ root = process.cwd(), branch = 'main', t
     'people.json': fs.readFileSync(path.join(root, 'people.json'), 'utf8'),
     'news.json': fs.readFileSync(path.join(root, 'news.json'), 'utf8'),
     'ratings.json': fs.readFileSync(path.join(root, 'ratings.json'), 'utf8'),
-    'drafts.json': fs.readFileSync(path.join(root, 'drafts.json'), 'utf8'),
+    // Tests start from a clean draft collection. The real drafts.json may contain
+    // the site's unpublished editorial work; never copy that into the test fixture.
+    'drafts.json': JSON.stringify({ titles: [], people: [], ratings: [], news: [] }, null, 2),
     'images/seed.jpg': 'seed-image-bytes',
   };
   const treeOf = m => {
