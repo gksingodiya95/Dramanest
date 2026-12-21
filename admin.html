@@ -563,7 +563,22 @@ function castManagerBlock(it) {
     delete it.castDetails;
     markDirty();
   }
-  it.cast = it.cast.map(c => ({ ...c, role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: c.character || '', photo: c.photo || '' }));
+  // Normalize legacy cast rows by actor name as well as slug. Character name is optional.
+  it.cast = it.cast.map(c => {
+    c = c && typeof c === 'object' ? c : {};
+    const actorName = String(c.name || c.actor || '').trim();
+    let actor = S.data.people.find(p => p.slug === c.person);
+    if (!actor && actorName) {
+      actor = S.data.people.find(p => String(p.name || '').trim().toLowerCase() === actorName.toLowerCase());
+      if (!actor) {
+        let base = slugify(actorName) || ('actor-' + Date.now().toString(36)), slug = base, n = 2;
+        while (S.data.people.some(p => p.slug === slug)) slug = base + '-' + n++;
+        actor = { slug, name: actorName, native: '', job: 'Actor', country: '', born: '', bio: '', photo: c.photo || '', gallery: [] };
+        S.data.people.push(actor);
+      }
+    }
+    return { ...c, person: actor?.slug || String(c.person || ''), role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: String(c.character || ''), photo: c.photo || '' };
+  });
   const box = el('div', { class: 'card' });
   box.append(el('h3', { text: 'Cast Management' }), el('p', { class: 'note', text: 'Select actors from the Actors tab. Add a character name and an optional drama-specific photo for each actor.' }));
   const groups = el('div', { style: 'display:flex;flex-direction:column;gap:18px' });
@@ -1182,7 +1197,7 @@ async function save() {
   // Keep real cast entries intact. Only discard completely untouched "+ Add More" rows.
   for (const title of S.data.titles) {
     title.cast = (Array.isArray(title.cast) ? title.cast : []).filter(c =>
-      String(c?.person || '').trim() || String(c?.character || '').trim() || String(c?.photo || '').trim()
+      String(c?.person || '').trim() || String(c?.name || '').trim() || String(c?.actor || '').trim() || String(c?.character || '').trim() || String(c?.photo || '').trim()
     );
     for (const entry of title.cast) {
       if (!String(entry.person || '').trim()) {
