@@ -547,101 +547,84 @@ function fieldsBlock(it, type) {
 
 function castManagerBlock(it) {
   it.cast ||= [];
-  // One-time migration: preserve older castDetails entries and create actor profiles when needed.
   if (!it.cast.length && Array.isArray(it.castDetails) && it.castDetails.length) {
-    it.cast = it.castDetails.map(c => {
-      const name = String(c.name || '').trim();
-      let actor = S.data.people.find(p => String(p.name || '').trim().toLowerCase() === name.toLowerCase());
-      if (!actor && name) {
-        let slug = slugify(name), n = 2;
-        while (S.data.people.some(p => p.slug === slug)) slug = slugify(name) + '-' + n++;
-        actor = { slug, name, native: '', job: 'Actor', country: '', born: '', bio: '', photo: c.photo || '', gallery: [] };
-        S.data.people.push(actor);
-      }
-      return { person: actor?.slug || '', role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: c.character || '', photo: c.photo || '' };
-    });
+    it.cast = it.castDetails.map(c => ({
+      person: '', name: String(c.name || '').trim(), native: String(c.native || c.originalName || '').trim(),
+      role: /support/i.test(c.role || '') ? 'Supporting' : 'Main',
+      character: String(c.character || ''), photo: c.photo || ''
+    }));
     delete it.castDetails;
     markDirty();
   }
-  // Normalize legacy cast rows by actor name as well as slug. Character name is optional.
-  it.cast = it.cast.map(c => {
-    c = c && typeof c === 'object' ? c : {};
-    const actorName = String(c.name || c.actor || '').trim();
-    let actor = S.data.people.find(p => p.slug === c.person);
-    if (!actor && actorName) {
-      actor = S.data.people.find(p => String(p.name || '').trim().toLowerCase() === actorName.toLowerCase());
-      if (!actor) {
-        let base = slugify(actorName) || ('actor-' + Date.now().toString(36)), slug = base, n = 2;
-        while (S.data.people.some(p => p.slug === slug)) slug = base + '-' + n++;
-        actor = { slug, name: actorName, native: '', job: 'Actor', country: '', born: '', bio: '', photo: c.photo || '', gallery: [] };
-        S.data.people.push(actor);
-      }
-    }
-    return { ...c, person: actor?.slug || String(c.person || ''), role: /support/i.test(c.role || '') ? 'Supporting' : 'Main', character: String(c.character || ''), photo: c.photo || '' };
-  });
+  it.cast = it.cast.map(c => ({
+    ...c,
+    role: /support/i.test(c.role || '') ? 'Supporting' : 'Main',
+    name: String(c.name || c.actorName || ''),
+    native: String(c.native || c.originalName || ''),
+    character: String(c.character || ''),
+    photo: c.photo || ''
+  }));
   const box = el('div', { class: 'card' });
-  box.append(el('h3', { text: 'Cast Management' }), el('p', { class: 'note', text: 'Select actors from the Actors tab. Add a character name and an optional drama-specific photo for each actor.' }));
+  box.append(el('h3', { text: 'Cast Management' }), el('p', { class: 'note', text: 'Actor Name is required. Original Name and Character Name are optional. You can select an existing actor or type a new actor name.' }));
   const groups = el('div', { style: 'display:flex;flex-direction:column;gap:18px' });
   const draw = () => {
     groups.replaceChildren();
     for (const role of ['Main', 'Supporting']) {
       const section = el('section', { class: 'card', style: 'display:flex;flex-direction:column;gap:12px' });
-      section.append(el('h3', { text: role === 'Main' ? 'Main Cast' : 'Supporting Cast' }), el('p', { class: 'note', text: role === 'Main' ? 'Add the lead actors of this drama.' : 'Add the supporting actors of this drama.' }));
-      const entries = it.cast.filter(c => c.role === role);
-      entries.forEach(entry => {
-        const row = el('div', { class: 'photo-block', style: 'display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start' });
+      section.append(el('h3', { text: role === 'Main' ? 'Main Cast' : 'Supporting Cast' }));
+      it.cast.filter(c => c.role === role).forEach(entry => {
+        const row = el('div', { class: 'photo-block', style: 'display:flex;flex-direction:column;gap:10px;min-width:0' });
         const actor = S.data.people.find(p => p.slug === entry.person);
-        const pic = entry.photo || actor?.photo;
-        row.append(pic ? el('img', { src: imgUrl(pic), alt: actor?.name || '', style: 'width:76px;height:96px;object-fit:cover;border-radius:9px' }) : el('div', { class: 'empty', style: 'width:76px;height:96px;display:grid;place-items:center', text: 'No photo' }));
-        const fields = el('div', { style: 'display:flex;flex-direction:column;gap:8px;min-width:0' });
-        const search = el('input', { type: 'search', placeholder: 'Search actors by name…', 'aria-label': 'Search actors' });
+        const name = el('input', { type: 'text', placeholder: 'Actor name (required)' });
+        name.value = entry.name || actor?.name || '';
+        name.oninput = () => { entry.name = name.value; if (entry.person && name.value.trim() !== String(actor?.name || '').trim()) entry.person = ''; markDirty(); };
+        const native = el('input', { type: 'text', placeholder: 'Original name (optional)' });
+        native.value = entry.native || actor?.native || '';
+        native.oninput = () => { entry.native = native.value; markDirty(); };
+        const character = el('input', { type: 'text', placeholder: 'Character name (optional)' });
+        character.value = entry.character || '';
+        character.oninput = () => { entry.character = character.value; markDirty(); };
+        const search = el('input', { type: 'search', placeholder: 'Search existing actors…' });
         const select = el('select', {});
         const fillActorOptions = () => {
-          const query = search.value.trim().toLocaleLowerCase();
-          const matches = S.data.people.filter(p => String(p.name || '').toLocaleLowerCase().includes(query) || String(p.native || '').toLocaleLowerCase().includes(query));
+          const q = search.value.trim().toLocaleLowerCase();
+          const matches = S.data.people.filter(p => String(p.name || '').toLocaleLowerCase().includes(q) || String(p.native || '').toLocaleLowerCase().includes(q));
           if (entry.person && !matches.some(p => p.slug === entry.person)) {
             const selected = S.data.people.find(p => p.slug === entry.person);
             if (selected) matches.unshift(selected);
           }
-          select.replaceChildren(el('option', { value: '', text: 'Select actor from Actors tab' }));
+          select.replaceChildren(el('option', { value: '', text: 'Choose existing actor (optional)' }));
           matches.forEach(p => select.append(el('option', { value: p.slug, text: p.name + (p.native ? ' (' + p.native + ')' : '') })));
           select.value = entry.person || '';
         };
         fillActorOptions();
         search.oninput = fillActorOptions;
-        select.onchange = () => { entry.person = select.value; markDirty(); draw(); };
-        const manualName = el('input', { type: 'text', placeholder: 'Enter actor name manually' });
-        const manualNative = el('input', { type: 'text', placeholder: 'Original name (optional)' });
-        const manualPhoto = el('input', { type: 'file', accept: 'image/*', hidden: true });
-        const manualPhotoLabel = el('label', { class: 'btn btn-ghost' }, 'Upload actor image (optional)', manualPhoto);
-        const manualAdd = el('button', { class: 'btn btn-ghost', type: 'button', onclick: async () => {
-          const name = manualName.value.trim();
-          if (!name) { toast('Enter the actor name first.'); manualName.focus(); return; }
-          let slug = slugify(name) || ('actor-' + Date.now().toString(36)), base = slug, n = 2;
-          while (S.data.people.some(p => p.slug === slug)) slug = base + '-' + n++;
-          let photo = '';
-          const file = manualPhoto.files?.[0];
-          if (file) {
-            try { photo = await addImageFile(file, 'people', slug, 900); }
-            catch (err) { toast('Actor image not added: ' + err.message, 6000); return; }
-          }
-          const actor = { slug, name, native: manualNative.value.trim(), job: 'Actor', country: '', born: '', bio: '', photo, gallery: [] };
-          S.data.people.push(actor);
-          entry.person = actor.slug; entry.photo = '';
+        select.onchange = () => {
+          entry.person = select.value;
+          const chosen = S.data.people.find(p => p.slug === entry.person);
+          entry.name = chosen?.name || '';
+          entry.native = chosen?.native || '';
           markDirty(); draw();
-          toast('Actor added to Actors list' + (photo ? ' with image' : '') + '. Press Save changes.');
-        } }, 'Add manual actor');
-        const manualBox = el('div', { class: 'photo-block', style: 'display:flex;flex-direction:column;gap:8px' },
-          el('b', { text: 'Or add actor manually' }),
-          manualName, manualNative, manualPhotoLabel, manualAdd);
-        const character = el('input', { type: 'text', placeholder: 'Character name (e.g. Kang Tae-moo)' }); character.value = entry.character || '';
-        character.oninput = () => { entry.character = character.value; markDirty(); };
-        const actions = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' });
-        const upload = el('label', { class: 'btn btn-ghost' }, entry.photo ? 'Change cast photo' : 'Upload cast photo', el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => { const file=e.target.files?.[0]; e.target.value=''; if(!file)return; try { entry.photo=await addImageFile(file,'cast',(it.slug||'drama')+'-'+(entry.person||'actor'),900); markDirty(); draw(); toast('Cast photo ready — press Save changes.'); } catch(err) { toast('Photo not added: '+err.message,6000); } }}));
-        const remove = el('button', { class: 'btn btn-danger', type: 'button', onclick: () => { it.cast.splice(it.cast.indexOf(entry),1); markDirty(); draw(); } }, 'Remove');
-        actions.append(upload,remove); fields.append(el('label', {}, 'Search actors',search),el('label', {}, 'Select Actor',select),manualBox,el('label', {}, 'Character Name',character),actions); row.append(fields); section.append(row);
+        };
+        const photoInput = el('input', { type: 'file', accept: 'image/*', hidden: true });
+        const photoLabel = el('label', { class: 'btn btn-ghost' }, entry.photo ? 'Change cast photo' : 'Upload cast photo (optional)', photoInput);
+        photoInput.onchange = async e => {
+          const file = e.target.files?.[0]; e.target.value = ''; if (!file) return;
+          try { entry.photo = await addImageFile(file, 'cast', (it.slug || 'drama') + '-' + slugify(entry.name || entry.person || 'actor'), 900); markDirty(); draw(); toast('Cast photo ready — press Save changes.'); }
+          catch (err) { toast('Photo not added: ' + err.message, 6000); }
+        };
+        const remove = el('button', { class: 'btn btn-danger', type: 'button', onclick: () => { it.cast.splice(it.cast.indexOf(entry), 1); markDirty(); draw(); } }, 'Remove');
+        row.append(
+          el('label', {}, 'Actor Name', name),
+          el('label', {}, 'Original Name', native),
+          el('label', {}, 'Character Name', character),
+          el('label', {}, 'Search existing actors', search),
+          el('label', {}, 'Select Actor', select),
+          photoLabel, remove
+        );
+        section.append(row);
       });
-      section.append(el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it.cast.push({person:'',role,character:'',photo:''}); markDirty(); draw(); } }, '+ Add More ' + (role === 'Main' ? 'Main Cast' : 'Supporting Cast')));
+      section.append(el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => { it.cast.push({ person: '', name: '', native: '', role, character: '', photo: '' }); markDirty(); draw(); } }, '+ Add More ' + (role === 'Main' ? 'Main Cast' : 'Supporting Cast')));
       groups.append(section);
     }
   };
@@ -1197,13 +1180,29 @@ async function save() {
   // Keep real cast entries intact. Only discard completely untouched "+ Add More" rows.
   for (const title of S.data.titles) {
     title.cast = (Array.isArray(title.cast) ? title.cast : []).filter(c =>
-      String(c?.person || '').trim() || String(c?.name || '').trim() || String(c?.actor || '').trim() || String(c?.character || '').trim() || String(c?.photo || '').trim()
+      String(c?.person || '').trim() || String(c?.name || c?.actor || '').trim() || String(c?.character || '').trim() || String(c?.photo || '').trim()
     );
     for (const entry of title.cast) {
-      if (!String(entry.person || '').trim()) {
-        problems.push(`${title.title || 'Untitled'}: Cast entry has a character/photo but no actor selected. Select an actor or remove that cast row.`);
-      } else if (!S.data.people.some(person => person.slug === entry.person)) {
-        problems.push(`${title.title || 'Untitled'}: Cast actor "${entry.person}" is missing from the Actors list. Add or select the actor again.`);
+      let actor = S.data.people.find(person => person.slug === entry.person);
+      const actorName = String(entry.name || entry.actor || '').trim();
+      if (!actor && actorName) {
+        actor = S.data.people.find(person => String(person.name || '').trim().toLowerCase() === actorName.toLowerCase());
+        if (!actor) {
+          const base = slugify(actorName) || ('actor-' + Date.now().toString(36));
+          let slug = base, n = 2;
+          while (S.data.people.some(person => person.slug === slug)) slug = base + '-' + n++;
+          actor = { slug, name: actorName, native: String(entry.native || '').trim(), job: 'Actor', country: '', born: '', bio: '', photo: '', gallery: [] };
+          S.data.people.push(actor);
+        } else if (String(entry.native || '').trim() && !String(actor.native || '').trim()) {
+          actor.native = String(entry.native).trim();
+        }
+        entry.person = actor.slug;
+      }
+      if (!actor) {
+        problems.push(`${title.title || 'Untitled'}: Enter an Actor Name or select an existing actor. Character Name is optional.`);
+      } else {
+        entry.person = actor.slug;
+        delete entry.name; delete entry.actor; delete entry.native; delete entry.originalName;
       }
     }
   }
