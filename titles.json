@@ -1,5 +1,33 @@
 [
   {
+    "slug": "virtual-love",
+    "title": "Virtual Love",
+    "native": "버츄얼 러브 (But Your Love)",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "2027 - ?",
+    "year": 2027,
+    "episodes": 12,
+    "network": "SBS ",
+    "rating": null,
+    "director": "Jang Yeong Seok",
+    "genres": [
+      "Music",
+      "Comedy",
+      "Romance",
+      "Life"
+    ],
+    "watch": "",
+    "cast": [],
+    "synopsis": "Imagine finding comfort in a virtual idol who makes your exhausting workdays brighter, only to discover that he is actually your strict and demanding boss! \n\nThis hilarious romantic comedy follows an ordinary office worker whose admiration for a virtual idol takes an unexpected turn when their boss secretly enters the virtual entertainment world. Struggling to balance corporate responsibilities and his hidden idol career, he finds himself caught in a series of amusing misunderstandings, workplace clashes, secret revelations, and surprising romantic moments. ",
+    "poster": "images/titles-virtual-love-mxxg3vz40.jpg",
+    "gallery": [],
+    "thumb": "",
+    "hue": 103
+  },
+  {
     "slug": "xin-liao-zhai",
     "title": "Xin Liao Zhai",
     "native": "新聊斋",
