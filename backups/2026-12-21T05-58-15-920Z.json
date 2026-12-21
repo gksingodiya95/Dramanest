@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-18T04:41:55.374Z",
-  "head": "59c4a3a96bb9a0e8768b67335758e6340510f5c4",
+  "createdAt": "2026-12-21T05:58:17.355Z",
+  "head": "bef7b4c89b62577e34ad0cb87ab7ae614baf8759",
   "note": "Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.",
   "files": {
     "site.json": {
@@ -10,7 +10,7 @@
       "contactEmail": "DramaUpdates.contact@gmail.com",
       "adsenseClient": "",
       "showAdPlaceholders": true,
-      "featured": "moonlight-over-hanok-street"
+      "featured": "xin-liao-zhai"
     },
     "titles.json": [
       {
@@ -42,7 +42,7 @@
           "Demon Hunter",
           "Ghost Stories"
         ],
-        "rating": null,
+        "rating": 8.7,
         "hue": 258,
         "poster": "https://cdn.creativeclaw.co/u/e2c352e2/images/55ce24fa-dcdf-4415-a0b8-ab0c2305cee1.png",
         "synopsis": "Strange and eerie events unfold in everyday streets and alleys, where humans, demons, gods and ghosts cross paths, and even flowers, trees, birds and beasts possess spirits. Inspired by classic Chinese supernatural tales, the series explores the many sides of human nature and the shifting boundaries between good and evil.",
@@ -127,6 +127,142 @@
       }
     ],
     "news.json": [
+      {
+        "slug": "k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a",
+        "title": "🔥📊 K-Drama Ratings Update: Gift Hits a New Record, Love on the Menu Rebounds & Sword and Silence Reaches New Heights!",
+        "date": "2026-12-21",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "🔥📊 K-Drama Ratings Update: Gift Hits a New Record, Love on the Menu Rebounds & Sword and Silence Reaches New Heights!\n\nDecember 20 delivered an exciting night for Korean television, with four dramas recording impressive ratings improvements. According to Nielsen Korea, here are the latest nationwide and Seoul metropolitan results! 📈🏆\n\n1. Gift – New Series Record! 🏆\ntvN’s drama soared to 7.4% nationwide and 8.0% in Seoul with Episode 6, achieving new series highs in both regions and ranking No. 1 among cable programs in its time slot!\n\n2. Love On The Menu – Strong Comeback! \nKBS2’s Episode 41 climbed to 17.1% nationwide and 15.3% in Seoul, rising 0.9 percentage points nationwide and securing first place among weekend broadcasts.\n\n3. Sword And Silence – Double Ratings Record! ⚔️\nThe historical drama reached new series highs with Episode 12, recording 5.6% nationwide and 5.0% in Seoul, improving by 0.6 and 0.2 percentage points respectively.\n\n4  #SacredJewel – Impressive Rebound! ✨\nJTBC’s Episode 6 jumped to 5.6% nationwide and 5.4% in Seoul, gaining 1.2 percentage points nationwide and claiming No. 1 across all channels in its time slot.\n\n🔥 Four dramas, multiple milestones and an exciting ratings battle! Which performance impressed you most?\n\n#KDramaRatings #NielsenKorea #tvNDrama #KDramaUpdates #KBS2Drama #JTBCDrama #NielsenKorea #KDramaUpdates",
+        "image": "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq0ihx.jpg",
+        "gallery": [
+          "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq145x.jpg",
+          "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq14bh.jpg",
+          "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq14hs.jpg"
+        ]
+      },
+      {
+        "slug": "tencent-s-most-anticipated-chinese-dramas-of-2027",
+        "title": "🎬🔥 TENCENT'S MOST ANTICIPATED CHINESE DRAMAS OF 2027!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "The excitement for 2027 is already building as Tencent prepares an exciting lineup of upcoming C-dramas! From spectacular costume adventures and legendary stories to refreshing modern romances and gripping narratives, there's something for every drama lover to look forward to. ❤️✨\n\nHere are nine titles generating excitement:\n\n1. #TheInfinite10Days\n2. #TheWayYouComeBack\n3. #TheLegendOfLuXiaofeng\n4. #EmpressReborn\n5. #TheRoadToGlory\n6. #EndlessSummer\n7. #TheOne\n8. #BuRangJianShan\n9. #WishYouAllTheBest\n\nWith so many promising titles on the horizon, 2027 could be another exciting year for C-drama fans!\n\n👀 Which drama are you adding to your must-watch list?\n\n#TencentDrama #ChineseDrama #CDrama2027 #UpcomingCDrama #CDramaUpdates #DramaWatchlist",
+        "image": "images/news-tencent-s-most-anticipated-chinese-dramas-of-2027-mxumknzf0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "lovestoryinthe1970s-wins-four-awards-at-the-2026-tencent-video-golden-penguin-a",
+        "title": "🏆🎉 #LoveStoryInThe1970s WINS FOUR AWARDS AT THE 2026 TENCENT VIDEO GOLDEN PENGUIN AWARDS!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "A huge congratulations to the entire team behind this beloved drama! ❤️👏 The series earned four prestigious honours, celebrating its popularity and the outstanding creativity of its production team.\n\n🏆 HERE ARE ITS FOUR WINS:\n\n1. Members' Favourite Drama of the Year\n2. Outstanding Director of the Year\n3. Outstanding Producer of the Year\n4. Best Editing of the Year\n\n✨ A fantastic achievement that recognizes the hard work and dedication behind the series. Congratulations to the cast, director, producers, editors, and everyone involved! 🥳\n\n#LoveStoryInThe1970s #TencentVideo #GoldenPenguinAwards #ChineseDrama #CDramaAwards #CDramaUpdates",
+        "image": "images/news-lovestoryinthe1970s-wins-four-awards-at-the-2026-tencent-video-golden-penguin-a-mxum9wmo.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "againstthecurrent-dominates-2026-with-8-golden-goose-honors-and-record-breaking",
+        "title": "🏆🔥 #AgainstTheCurrent DOMINATES 2026 WITH 8 GOLDEN GOOSE HONORS AND RECORD-BREAKING SUCCESS!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "What an incredible achievement! Starring #TanSongyun and #LiuXueyi, this acclaimed period drama emerged as the biggest winner at the 2026 #Tencent Video Golden Goose Honors, sweeping eight major awards across multiple categories! 🎉\n\n🏆 EIGHT MAJOR AWARDS\n\n1. Drama of the Year\n2. Annual Blockbuster Drama (shared with #ShineOnMe, #PursuitOfJade and #TheLead)\n3. Producer of the Year – Tang Panjing\n4. Adapted Screenwriters – Tong Hua & Xiao Lou\n5. Outstanding Directors – Huang Yingxiang & Chen Dan\n6. Best Styling – Liang Tingting\n7. Best Cinematography – Li Decheng\n8. Best Original Music – Chen Xi & Dong Dongdong\n\n📈 RECORD-BREAKING PERFORMANCE\n\nThe drama reached a peak Tencent Video heat index of 33,491, ranking No. 1 among 2026 dramas and No. 3 in platform history. It also topped the annual new-user acquisition and express-package sales charts, reaching 46.139 million at its peak.\n\nIts commercial success was equally impressive, with 195 advertisements across 29 brands. On Yunhe, it averaged 41.47 million views per episode and achieved a 46.6% peak market share.\n\n🌟 A MULTI-DIMENSIONAL SUCCESS\n\nFrom platform popularity and audience engagement to industry recognition, the series dominated multiple annual rankings. New Weekly also named it TV Drama of the Year.\n\n👏 Congratulations to #TanSongyun, #LiuXueyi, and the entire production team!\n\n#AgainstTheCurrent #GoldenGooseHonors #ChineseDrama #CDramaAwards #TencentVideo #CDramaUpdates",
+        "image": "images/news-againstthecurrent-dominates-2026-with-8-golden-goose-honors-and-record-breaking-mxultjll.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "shineonme-scores-four-major-wins-at-the-2026-golden-goose-honors",
+        "title": "🏆✨ #ShineOnMe SCORES FOUR MAJOR WINS AT THE 2026 GOLDEN GOOSE HONORS! 🎉",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "A huge congratulations to #SongWeilong, #ZhaoJinmai, and the entire team behind this hit modern romance drama! ❤️ The series celebrated an incredible year with four prestigious awards, recognizing excellence in writing, production, directing, and overall popularity.\n\n🏆 FOUR CONFIRMED AWARDS\n\n1. Screenwriter of the Year (Original) – #GuMan\n2. Producer of the Year – #YangXiaopei\n3. Director of the Year – #ChenZhoufei\n4. Hit Drama Series of the Year – #ShineOnMe\n\n📈 RECORD-BREAKING SUCCESS\n\nThe drama surpassed 30,000 popularity points on Tencent Video, becoming the only contemporary romance series on Tencent's 2026 hit-drama list to reach this milestone. It also reportedly set a new popularity record for a modern idol drama since 2024.\n\n🌟 Its achievements highlight the combined creativity and dedication of the entire team, from the original script to the final production.\n\n👏 Congratulations to #GuMan, #SongWeilong, #ZhaoJinmai, #YangXiaopei, and everyone behind this remarkable success!\n\n#ShineOnMe #GoldenGooseHonors #TencentVideo #ChineseDrama #CDramaAwards #CDramaUpdates",
+        "image": "images/news-shineonme-scores-four-major-wins-at-the-2026-golden-goose-honors-mxuls0pn0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "cheng-lei-wang-churan-just-close-co-stars-with-true-best-friend-energy",
+        "title": "🤝✨ CHENG LEI & WANG CHURAN: JUST CLOSE CO-STARS WITH TRUE BEST-FRIEND ENERGY!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Recent dating speculation surrounding #ChengLei and #WangChuran has sparked plenty of online discussion. However, no confirmed evidence establishes a romantic relationship between the two. Entertainment bloggers and industry sources reportedly clarified on December 8 that they developed a close friendship while working together.\n\n🔍 WHY THE RUMORS WERE CLARIFIED\n\nReports also claimed that paparazzi #LiuDachui spotted Cheng Lei returning directly to his agency after arriving in Beijing, without any reported private meeting. Both actors have also been described as single and focused on their careers.\n\n🎤 THEIR MEMORABLE SCREAM NIGHT MOMENTS\n\nAt the December 5 Scream Night, the pair celebrated winning Asia-Pacific Audience Favorite Actors of the Year for #HowDareYou?! They also performed a duet of \"One Life, One Thought\".\n\nFans loved Cheng Lei's thoughtful gestures, including helping Wang Churan with her chair and gown. Their hilarious livestream conversation about a funny incident during a flight also showed their comfortable friendship.\n\n💞 WHAT ABOUT FAN CLUES?\n\nInstagram follows, promotional posts, and livestream appearances have fueled fan discussions, but these moments are not proof of dating.\n\nSometimes, great chemistry simply means genuine friendship! \n\n#ChengLei #WangChuran #HowDareYou #ScreamNight #CDramaUpdates #CEent",
+        "image": "images/news-cheng-lei-wang-churan-just-close-co-stars-with-true-best-friend-energy-mxulms1q0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "pursuitofjade-scores-five-major-wins-at-the-2026-tencent-video-golden-penguin-a",
+        "title": "🏆🎉 #PursuitOfJade SCORES FIVE MAJOR WINS AT THE 2026 TENCENT VIDEO GOLDEN PENGUIN AWARDS!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "\nA huge congratulations to the entire team behind #PursuitOfJade for this incredible achievement! ❤️👏 The drama earned five prestigious honours, celebrating its popularity, creative excellence, and outstanding production across multiple categories.\n\n🏆 HERE ARE ITS FIVE MAJOR WINS:\n\n1. Hit Drama of the Year – #PursuitOfJade\n2. Director of the Year – Zeng Qingjie\n3. Producer of the Year – Liu Tao\n4. Best Original Music of the Year – Chen Xi & Dong Dongdong\n5. Best Cinematography of the Year – Li Decheng\n\n✨ From direction and production to music and cinematography, these awards highlight the dedication and creativity behind this successful series.\n\nCongratulations to the cast, crew, and everyone who made this achievement possible! 👏❤️\n\n#TencentVideo #GoldenPenguinAwards #ChineseDrama #CDramaAwards #CDramaUpdates",
+        "image": "images/news-pursuitofjade-scores-five-major-wins-at-the-2026-tencent-video-golden-penguin-a-mxulkzi0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "song-kang-kim-so-hyun-reunite-for-upcoming-romance-drama-white-scandal-on-mbc-a",
+        "title": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! ",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! ",
+        "related": [],
+        "body": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! \n\nExciting news for K-drama fans! #SongKang and #KimSoHyun are officially heading toward another on-screen reunion with their upcoming romance drama White Scandal, which will air on MBC in South Korea, while Disney+ will handle its international distribution, according to The Korea Times.\n\nBased on a popular webtoon of the same name, the story follows Dan Yi-hyeok (Song Kang), a top actor and third-generation chaebol heir who wants to escape his family's succession battle.\n\nMeanwhile, Ji Eun-seol (Kim So-hyun) is a former child star whose promising career collapsed following an unfortunate incident. Their lives become unexpectedly connected when they enter a fake relationship to deceive the public. However, what begins as a carefully planned arrangement gradually develops into something deeper as hidden secrets and painful pasts resurface. 🥹✨\n\nThe project is particularly exciting because it reunites Song Kang and Kim So-hyun five years after their previous collaboration in Netflix's #LoveAlarm!\n\nDirected by Kim Cheol-gyu and written by Kim Ga-eun, White Scandal is among MBC's anticipated upcoming drama projects for 2027.\n\nWith a fake relationship, a complicated romance, buried secrets and two beloved stars sharing the screen again, this drama already has plenty of reasons to attract attention!\n\nAre you excited to see Song Kang and Kim So-hyun reunite? 😍🔥\n\n#WhiteScandal #SongKang #KimSoHyun #MBCDrama #DisneyPlus #KDrama2027",
+        "image": "images/news-song-kang-kim-so-hyun-reunite-for-upcoming-romance-drama-white-scandal-on-mbc-a-mxu0py85.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "2026-a-year-of-unexpected-celebrity-breakups-in-the-korean-entertainment-indust",
+        "title": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!",
+        "related": [],
+        "body": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!\n\n2026 has brought several heartbreaking relationship updates, as a number of beloved celebrity couples reportedly decided to go their separate ways. From relationships lasting over a decade to romances spanning several years, these announcements have left many fans surprised! 😢\n\n⭐ SIX CELEBRITY COUPLES WHO PARTED WAYS IN 2026:\n\n1. Sooyoung (Girls’ Generation) & Jung Kyung-ho – Reportedly ended their relationship in June after approximately 14 years together.\n\n2. IU & Lee Jong-suk – Reportedly parted ways in July after nearly four years of dating.\n\n3. Yoo Seung-ho & Lim Se-joo – Their reported breakup became known in October after approximately six years together.\n\n4. Lee Do-hyun & Lim Ji-yeon – Reportedly ended their three-year relationship in November.\n\n5. Kim Woo-seok & Kang Na-eon – Their agencies confirmed their breakup on December 17 after two years of dating.\n\n6. Jung Eun-chae & Kim Chung-jae – Their separation was confirmed on December 18 after three years together.\n\nFrom long-lasting relationships to relatively recent romances, each announcement brought its own share of surprise and emotional reactions from fans.\n\nAlthough relationships sometimes come to an end, we hope everyone involved finds happiness, peace and success in their next chapters. ❤️\n\nWhich breakup surprised you the most this year? 👀\n\n#KoreanCelebrities #CelebrityBreakups #IU #LeeJongSuk #KDrama #KEntertainment",
+        "image": "images/news-2026-a-year-of-unexpected-celebrity-breakups-in-the-korean-entertainment-indust-mxu0kd2t.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "top-10-highest-rated-netflix-k-dramas-of-2026-according-to-mydramalist-users",
+        "title": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️\n\nKorean dramas have delivered another incredible year of entertainment, and #100DaysOfDeception has claimed the ultimate No. 1 position with an outstanding 9.2 rating! Starring #KimYooJung and #ParkJinYoung, the series has become the highest-rated Netflix K-drama of 2026 on MyDramaList's list! 👏✨\n\n⭐️ TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026:\n\n1. 100 Days of Deception – 9.2\n2. Teach You a Lesson – 9.0\n3. Bloodhounds Season 2 – 8.7\n4. Four Hands, Two Sonatas – 8.7\n5. Agent Kim Reactivated – 8.6\n6. We Are All Trying Here – 8.5\n7. The WONDERfools – 8.5\n8. Doctor X: Mafia in White – 8.4\n9. The East Palace – 8.4\n10. Can This Love Be Translated? – 8.4\n\nThese rankings are based on MyDramaList user ratings, celebrating the Korean series that received the strongest audience scores throughout the year.\n\nFrom gripping thrillers and emotional stories to unforgettable performances, this year's lineup showcases the incredible diversity of K-drama entertainment!\n\nCongratulations to all the talented casts and production teams! ❤️🎊\n\nWhich drama deserves the No. 1 spot in your opinion?\n\n#MyDramaList #NetflixKDrama #KDramaRankings ",
+        "image": "images/news-top-10-highest-rated-netflix-k-dramas-of-2026-according-to-mydramalist-users-mxu0hb8n0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jung-eun-chae-and-kim-chung-jae-reportedly-end-their-three-year-relationship",
+        "title": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!",
+        "related": [],
+        "body": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!\n\nSad news for fans as actress #JungEunChae and product designer and television personality #KimChungJae have reportedly gone their separate ways after three years of dating. 💔\n\nOn December 18, Jung Eun-chae’s agency, PROJECT HOSOO, confirmed the breakup, stating, “It’s true that they have broken up. They have agreed to root for one another’s futures.”\n\nThe couple began dating in 2023 and publicly acknowledged their relationship in March 2024.\n\nJung Eun-chae is known for her performances in The King: Eternal Monarch, #Pachinko, Anna and #FlexXCop2. Meanwhile, Kim Chung-jae gained recognition through his appearances on the popular variety show I Live Alone.\n\nAlthough their relationship has come to an end, we hope both find happiness and success in their future journeys. ❤️🫶\n\nWishing them both the very best!\n\n#JungEunChae #KimChungJae #KDrama #KoreanEntertainment #CelebrityNews #Pachinko",
+        "image": "images/news-jung-eun-chae-and-kim-chung-jae-reportedly-end-their-three-year-relationship-mxsi5ljk0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "100-days-of-deception-crowned-the-no-1-best-netflix-k-drama-of-2026-on-mydramal",
+        "title": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️\n\ntvN’s #100DaysOfDeception has achieved another remarkable milestone, securing the top position on MyDramaList’s Best Netflix K-Dramas of 2026 list with an outstanding 9.2 rating! 👏✨\n\nSet in the 1930s during the Japanese occupation, the 16-episode series captivated viewers with its powerful combination of romance, espionage, suspense and emotional storytelling. Its compelling narrative, beautifully developed characters and unforgettable moments made it a standout drama of the year.\n\n#KimYooJung delivered an exceptional performance as Lee Ga-gyeong, also known as Geum Seo-hee, portraying a complex character filled with courage, strength and emotion. Meanwhile, #ParkJinYoung impressed audiences as Kim Tae-woong, bringing remarkable sincerity and depth to his role.\n\nTheir outstanding performances and captivating on-screen chemistry played a significant part in making the series so memorable. ❤️\n\nFrom its gripping storyline and emotional journey to its talented cast and unforgettable finale, the drama has clearly left a lasting impression on viewers.\n\n⭐ MYDRAMALIST RATING: 9.2/10\n\nThis No. 1 achievement is another wonderful recognition of the show's incredible success and the hard work of everyone involved.\n\nCongratulations to the entire cast, writer and production team! Truly well deserved! 🥹🏆🎉\n\n#100DaysOfDeception #KimYooJung #ParkJinYoung #MyDramaList #KDrama #NetflixKDrama",
+        "image": "images/news-100-days-of-deception-crowned-the-no-1-best-netflix-k-drama-of-2026-on-mydramal-mxsi42ly.jpg",
+        "gallery": []
+      },
       {
         "slug": "k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se",
         "title": "📊 K-Drama Ratings Update: Nine To Six Drops, Happy Anding Ends & What A Boss Wants Sees Finale Boost! 🔥📉",
@@ -447,9 +583,7 @@
         "title": "Moonlight Over Hanok Street hits a new viewer high",
         "date": "2026-12-01",
         "category": "Ratings",
-        "related": [
-          "moonlight-over-hanok-street"
-        ],
+        "related": [],
         "summary": "Sample article: the weekend romance keeps climbing.",
         "body": "This is a sample article. Replace it with real news written by you, with the source named."
       },
@@ -458,11 +592,7 @@
         "title": "10 best dramas of 2026 so far",
         "date": "2026-11-25",
         "category": "Lists",
-        "related": [
-          "the-ninth-lantern",
-          "monsoon-letters",
-          "quiet-rain-in-osaka"
-        ],
+        "related": [],
         "summary": "Sample article: our editors' picks for the year.",
         "body": "This is a sample list article. Lists, reviews and recap posts bring steady search traffic. Write your own picks and reasons."
       },
@@ -471,9 +601,7 @@
         "title": "Park Ji-hoon confirmed for Seoul Code Zero",
         "date": "2026-11-18",
         "category": "Casting",
-        "related": [
-          "seoul-code-zero"
-        ],
+        "related": [],
         "summary": "Sample article: the actor returns to action.",
         "body": "This is a sample article about a fictional actor. Replace it with real casting news from official announcements."
       },
@@ -482,16 +610,92 @@
         "title": "Red Thread Promise sets January release",
         "date": "2026-11-10",
         "category": "Movies",
-        "related": [
-          "red-thread-promise"
-        ],
+        "related": [],
         "summary": "Sample article: the romance film gets a date.",
         "body": "This is a sample article. Replace it with your own reporting."
+      }
+    ],
+    "ratings.json": [
+      {
+        "slug": "sword-and-silence-episode-11-ratings-nationwide-and-seoul",
+        "title": "Sword And Silence Episode 11 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "\n📊🔥 #SwordAndSilence Hits a New Seoul Ratings Record!\n\nThe K-drama recorded 5.0% nationwide and 4.8% in the Seoul metropolitan area with Episode 11, aired December 19, 2026, according to Nielsen Korea.\n\n\n📈 Nationwide : 5.0% (5th overall)\n\n📈 Seoul : 4.8% (4th overall, new series high)\n\n\nAlthough nationwide ratings dipped 0.1 percentage points from Episode 10, the drama remained in the 5% range for its fourth consecutive episode! ✨\n\n",
+        "episodes": [
+          {
+            "drama": "Sword And Silence",
+            "episode": "11",
+            "nationwide": "5.0",
+            "seoul": "4.8"
+          }
+        ],
+        "image": "images/ratings-sword-and-silence-episode-11-ratings-nationwide-and-seoul-mxvfjpoj0.jpg"
+      },
+      {
+        "slug": "love-on-the-menu-episode-40-ratings-nationwide-and-seoul",
+        "title": "Love On The Menu  Episode 40 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "\n🔥📊 #LoveOnTheMenu Remains No. 1 in Its Time Slot!\n\nKBS2’s hit weekend drama recorded 16.2% nationwide and 14.9% in the Seoul metropolitan area with Episode 40, aired December 19, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 16.2% (1st in its time slot)\n📈 Seoul : 14.9% (2nd overall)\n\nAlthough ratings dipped from Episode 39’s impressive 18.1% nationwide and 16.2% Seoul, the drama continues to attract strong viewership! 🏆\n\n",
+        "episodes": [
+          {
+            "drama": "Love On The Menu",
+            "episode": "40",
+            "nationwide": "16.2",
+            "seoul": "14.9"
+          }
+        ],
+        "image": "images/ratings-love-on-the-menu-episode-40-ratings-nationwide-and-seoul-mxvfbbk30.jpg"
+      },
+      {
+        "slug": "gift-kdrama-episode-5-ratings-nationwide-and-seoul",
+        "title": "Gift Kdrama Episode 5 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "🔥📊 #Gift Maintains Its No. 1 Position with Strong Saturday Ratings!\n\ntvN’s drama recorded 5.7% nationwide and an impressive 6.5% in the Seoul metropolitan area with Episode 5, aired December 19, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 5.7%\n📈 Seoul : 6.5%\n👥 Total Viewers: Approximately 1.333 million\n\nThe drama ranked No. 1 among all cable and general programming channels in its time slot, continuing its strong performance! 🏆\n",
+        "episodes": [
+          {
+            "drama": "Gift",
+            "episode": "Episode 5",
+            "nationwide": "5.7",
+            "seoul": "6.5"
+          }
+        ],
+        "image": "images/ratings-gift-kdrama-episode-5-ratings-nationwide-and-seoul-mxveuj1i0.jpg"
+      },
+      {
+        "slug": "good-partner-season-2-episode-10-ratings-nationwide-and-seoul",
+        "title": "Good Partner Season 2 Episode 10 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "🔥📈 #GoodPartner2 Makes a Powerful Ratings Comeback!\n\nSBS’s hit legal drama surged with Episode 10, aired December 19, 2026, recording 15.6% nationwide and 15.2% in Seoul, according to Nielsen Korea.\n\n📊 Nationwide : 15.6% (peak: 17.9%)\n📊 Seoul : 15.2%\n👥 2049 Rating : 4.7% (peak: 5.8%)\n\nThe drama ranked No. 1 among Saturday miniseries and weekly programs in the 20–49 demographic, rebounding from Episode 9’s 14.2%!\n\n",
+        "episodes": [
+          {
+            "drama": "Good Partner Season 2",
+            "episode": "10",
+            "nationwide": "15.6",
+            "seoul": "15.2"
+          }
+        ],
+        "image": "images/ratings-good-partner-season-2-episode-10-ratings-nationwide-and-seoul-mxvf0ns80.jpg"
+      },
+      {
+        "slug": "good-partner-2-episode-9-ratings-nationwide-and-seoul",
+        "episodes": [
+          {
+            "drama": "Good Partner Season 2",
+            "episode": "9",
+            "nationwide": "14.2%",
+            "seoul": "13.6%"
+          }
+        ],
+        "summary": "📊🔥 #GoodPartner2 Remains No. 1 Despite a Ratings Drop!\n\nSBS’s legal drama recorded 14.2% nationwide and 13.6% in Seoul with Episode 9, aired December 18, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 14.2% (peak: 15.6%)\n📈 Seoul : 13.6%\n👥 2049 Rating : 4.7% (peak: 5.78%)\n\nAlthough ratings fell from Episode 8’s season highs, the drama maintained No. 1 across all channels in its time slot and among weekly dramas! 🏆\n\n#GoodPartnerSeason2Ratings \n#KDramaRatings #NielsenKorea ",
+        "title": "Good Partner 2 Episode 9 Ratings Nationwide and seoul ",
+        "image": "images/ratings-good-partner-2-episode-9-ratings-nationwide-and-seoul-mxtxs0j60.jpg",
+        "date": "2026-12-19"
       }
     ],
     "drafts.json": {
       "titles": [],
       "people": [],
+      "ratings": [],
       "news": []
     }
   }
