@@ -23,5 +23,16 @@
     "country": "Thailand",
     "job": "Actor",
     "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+  },
+  {
+    "slug": "lee-min-ho",
+    "name": "Lee Min Ho",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
   }
 ]
