@@ -16,7 +16,7 @@ export const TYPES = {
       { key: 'premieresOn', label: 'Premieres On', kind: 'textarea', wide: true, placeholder: 'Enter platform, channel or premiere details. Add line breaks as needed.' },
       { key: 'year', label: 'Year', kind: 'num' },
       { key: 'episodes', label: 'Episodes (1 for a movie)', kind: 'num' },
-      { key: 'duration', label: 'Episode Duration (manual)', kind: 'text', placeholder: 'e.g. 1 hour 40 minutes / 40 minutes' },
+      { key: 'duration', label: 'Duration', kind: 'text', placeholder: 'e.g. 1 hour 40 minutes / 40 minutes' },
       { key: 'network', label: 'Original Network', kind: 'text', placeholder: 'Original TV channel / network' },
       { key: 'screenwriter', label: 'Screenwriter', kind: 'text', wide: true },
       { key: 'rating', label: 'Rating 0-10 (empty = TBA)', kind: 'num' },
