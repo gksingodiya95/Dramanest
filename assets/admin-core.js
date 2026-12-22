@@ -6,7 +6,8 @@ export const TYPES = {
     file: 'titles.json', label: 'title', photo: 'poster', noun: 'drama or movie',
     fields: [
       { key: 'title', label: 'Title (English)', kind: 'text', required: true, wide: true },
-      { key: 'native', label: 'Original title', kind: 'text' },
+      { key: 'native', label: 'Native title', kind: 'text' },
+      { key: 'alternativeTitle', label: 'Alternative title', kind: 'text' },
       { key: 'type', label: 'Type', kind: 'sel', options: ['Drama', 'Movie'] },
       { key: 'country', label: 'Country', kind: 'text' },
       { key: 'status', label: 'Status', kind: 'sel', options: ['Airing', 'Completed', 'Upcoming'] },
@@ -73,7 +74,7 @@ export const today = () => new Date().toISOString().slice(0, 10);
 export function blank(type) {
   const t = today();
   return {
-    titles: { slug: '', title: '', native: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', upcomingCategory: 'K-Drama', release: t, year: +t.slice(0, 4), episodes: 16, network: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
+    titles: { slug: '', title: '', native: '', alternativeTitle: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', upcomingCategory: 'K-Drama', release: t, year: +t.slice(0, 4), episodes: 16, network: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
     people: { slug: '', name: '', native: '', job: 'Actor', country: 'South Korea', born: '', bio: '', photo: '', gallery: [] },
     news: { slug: '', title: '', date: t, category: 'News', summary: '', related: [], body: '', image: '', gallery: [] },
     ratings: { slug: '', title: '', date: t, summary: '', episodes: [{ drama: '', episode: 'Episode 1', nationwide: '', seoul: '' }], image: '' },
@@ -173,6 +174,7 @@ const ALIASES = {
   year: ['year', 'release year'],
   slug: ['slug', 'url', 'url name', 'permalink'],
   native: ['native', 'original', 'original title', 'original name'],
+  alternativeTitle: ['alternative title', 'alternate title', 'other title'],
   country: ['country', 'origin'],
   network: ['network', 'channel', 'ott', 'streaming'],
   watch: ['watch', 'where to watch', 'platform'],
