@@ -12,10 +12,13 @@ export const TYPES = {
       { key: 'country', label: 'Country', kind: 'text' },
       { key: 'status', label: 'Status', kind: 'sel', options: ['Airing', 'Completed', 'Upcoming'] },
       { key: 'upcomingCategory', label: 'Upcoming category', kind: 'sel', options: ['K-Drama', 'C-Drama', 'Others'], wide: true },
-      { key: 'release', label: 'Release date (free text)', kind: 'text', required: true, wide: true, placeholder: 'e.g. January 2027 / Jan 2027 se / जनवरी 2027 / TBA ✨' },
+      { key: 'release', label: 'Premieres', kind: 'text', required: true, wide: true, placeholder: 'e.g. January 2027 / TBA' },
+      { key: 'premieresOn', label: 'Premieres On', kind: 'text', wide: true, placeholder: 'e.g. Netflix / tvN / 16 December 2026' },
       { key: 'year', label: 'Year', kind: 'num' },
       { key: 'episodes', label: 'Episodes (1 for a movie)', kind: 'num' },
-      { key: 'network', label: 'Channel / OTT', kind: 'text' },
+      { key: 'duration', label: 'Episode Duration (manual)', kind: 'text', placeholder: 'e.g. 1 hour 40 minutes / 40 minutes' },
+      { key: 'network', label: 'Original Network', kind: 'text', placeholder: 'Original TV channel / network' },
+      { key: 'screenwriter', label: 'Screenwriter', kind: 'text', wide: true },
       { key: 'rating', label: 'Rating 0-10 (empty = TBA)', kind: 'num' },
       { key: 'director', label: 'Director', kind: 'text' },
       { key: 'genres', label: 'Genres (comma separated)', kind: 'list' },
@@ -74,7 +77,7 @@ export const today = () => new Date().toISOString().slice(0, 10);
 export function blank(type) {
   const t = today();
   return {
-    titles: { slug: '', title: '', native: '', alternativeTitle: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', upcomingCategory: 'K-Drama', release: t, year: +t.slice(0, 4), episodes: 16, network: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
+    titles: { slug: '', title: '', native: '', alternativeTitle: '', type: 'Drama', country: 'South Korea', status: 'Upcoming', upcomingCategory: 'K-Drama', release: t, premieresOn: '', year: +t.slice(0, 4), episodes: 16, duration: '', network: '', screenwriter: '', rating: null, director: '', genres: [], watch: '', cast: [], synopsis: '', poster: '', gallery: [], thumb: '', hue: Math.floor(Math.random() * 360) },
     people: { slug: '', name: '', native: '', job: 'Actor', country: 'South Korea', born: '', bio: '', photo: '', gallery: [] },
     news: { slug: '', title: '', date: t, category: 'News', summary: '', related: [], body: '', image: '', gallery: [] },
     ratings: { slug: '', title: '', date: t, summary: '', episodes: [{ drama: '', episode: 'Episode 1', nationwide: '', seoul: '' }], image: '' },
