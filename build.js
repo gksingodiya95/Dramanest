@@ -19,7 +19,25 @@ function write(rel, html) { const f = path.join(OUT, rel); fs.mkdirSync(path.dir
 
 /* ---------- home ---------- */
 const airing = titles.filter(t => t.status === 'Airing');
-const upcoming = titles.filter(t => t.status === 'Upcoming').sort((a, b) => a.release.localeCompare(b.release));
+// Keep dated releases in Upcoming only until their listed release window has passed.
+const releaseDate = value => {
+  const s = String(value || '').trim();
+  if (!s) return null;
+  const iso = s.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+  if (iso) return new Date(iso[1] + 'T00:00:00Z');
+  const dates = [...s.matchAll(/\b(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+\d{1,2},?\s+20\d{2}\b/gi)];
+  if (dates.length) return new Date(dates[dates.length - 1][0].replace(/(\d),(\s*20)/, '$1$2') + ' UTC');
+  const dayMonth = s.match(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(20\d{2})\b/i);
+  if (dayMonth) return new Date(dayMonth[1] + ' ' + dayMonth[2] + ' ' + dayMonth[3] + ' UTC');
+  return null;
+};
+const todayUTC = new Date();
+todayUTC.setUTCHours(0, 0, 0, 0);
+const upcoming = titles.filter(t => {
+  if (t.status !== 'Upcoming') return false;
+  const endOrRelease = releaseDate(t.release);
+  return !endOrRelease || endOrRelease >= todayUTC;
+}).sort((a, b) => a.release.localeCompare(b.release));
 const topRated = titles.filter(t => t.rating != null).sort((a, b) => b.rating - a.rating);
 const latestNews = [...news].sort(byDateDesc);
 const F = { ...(titles.find(t => t.slug === site.featured) || topRated[0] || titles[0]) };
