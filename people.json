@@ -155,5 +155,49 @@
     "bio": "",
     "photo": "",
     "gallery": []
+  },
+  {
+    "slug": "kim-ji-hoon",
+    "name": "Kim Ji Hoon",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "park-ju-hyun",
+    "name": "Park Ju Hyun",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "jo-jae-yun",
+    "name": "Jo Jae Yun",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "kwak-shi-yang",
+    "name": "Kwak Shi Yang",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
   }
 ]

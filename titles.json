@@ -1,5 +1,68 @@
 [
   {
+    "slug": "hometown-amor",
+    "title": "Hometown Amor",
+    "native": "시고르 아모르",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "Jan 4, 2027 - ?",
+    "year": 2027,
+    "episodes": 12,
+    "network": "TV Chosun",
+    "rating": null,
+    "director": "Kim Jung Min",
+    "genres": [
+      "Comedy",
+      "Romance",
+      "Life",
+      "Drama"
+    ],
+    "watch": "Kocowa (Subscription)",
+    "cast": [
+      {
+        "person": "kim-ji-hoon",
+        "role": "Main",
+        "character": "Ki Ho Tae",
+        "photo": "images/cast-hometown-amor-kim-ji-hoon-mxyn3k960.jpg"
+      },
+      {
+        "person": "park-ju-hyun",
+        "role": "Main",
+        "character": "Hong Mi Jin",
+        "photo": "images/cast-hometown-amor-park-ju-hyun-mxyn41a31.jpg"
+      },
+      {
+        "person": "jo-jae-yun",
+        "role": "Supporting",
+        "character": "Kim Il Bong",
+        "photo": "images/cast-hometown-amor-jo-jae-yun-mxyn5cpl2.jpg"
+      },
+      {
+        "person": "kwak-shi-yang",
+        "role": "Supporting",
+        "character": "Kwak Jeong Beom ",
+        "photo": "images/cast-hometown-amor-kwak-shi-yang-mxyn5sfn3.jpg"
+      }
+    ],
+    "synopsis": "Set in a traditional market in Myeongsan County, South Chungcheong Province, this heartwarming romantic comedy follows a practical debt collection lawyer whose life revolves around survival. However, after crossing paths with the market’s colorful residents, his perspective begins to change as he discovers unexpected connections, genuine love, and the importance of belonging to a community that feels like family.\n\n\nSource : Soompi, Edit By DramaUpdates ",
+    "poster": "images/titles-hometown-amor-mxyn67v34.jpg",
+    "gallery": [
+      "images/titles-hometown-amor-g-mxyn739z5.jpg",
+      "images/titles-hometown-amor-g-mxyn73ci6.jpg",
+      "images/titles-hometown-amor-g-mxyn73eo7.jpg",
+      "images/titles-hometown-amor-g-mxyn73gq8.jpg",
+      "images/titles-hometown-amor-g-mxyn73ko9.jpg",
+      "images/titles-hometown-amor-g-mxyn73ow10.jpg",
+      "images/titles-hometown-amor-g-mxyn73t111.jpg",
+      "images/titles-hometown-amor-g-mxyn73wm12.jpg",
+      "images/titles-hometown-amor-g-mxyn73yz13.jpg"
+    ],
+    "thumb": "",
+    "hue": 59
+  },
+  {
     "slug": "r-p-m-retired-personnel-management",
     "title": "R.P.M.: Retired Personnel Management",
     "native": "은퇴요원+관리팀",
