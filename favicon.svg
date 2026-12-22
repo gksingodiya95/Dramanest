@@ -1,10 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="88" fill="#050505"/>
-<ellipse cx="256" cy="322" rx="215" ry="112" fill="none" stroke="#f00087" stroke-width="17" transform="rotate(-12 256 322)"/>
-<path d="M78 102 360 30Q378 26 387 44L403 81 94 160Z" fill="#fff"/>
-<path d="m144 85 48-13 37 39-48 13Zm100-26 48-13 37 39-48 13Z" fill="#050505"/>
-<text x="42" y="382" font-family="Arial,sans-serif" font-size="278" font-weight="900" font-style="italic" fill="#fff">D</text>
-<text x="238" y="382" font-family="Arial,sans-serif" font-size="278" font-weight="900" font-style="italic" fill="#f00087">U</text>
-<path d="M325 92 342 133 377 109 390 145 423 121 411 166 345 156Z" fill="#ffe000"/>
-<path d="M38 410Q250 473 474 398" fill="none" stroke="#f00087" stroke-width="12" stroke-linecap="round"/>
+<rect x="12" y="12" width="488" height="488" rx="116" fill="#102a2a"/>
+<path d="M112 112h108c94 0 152 56 152 144s-58 144-152 144H112V112zm88 76v136h22c45 0 70-25 70-68s-25-68-70-68h-22z" fill="#ffffff"/>
+<path d="M310 180c0-49 39-78 96-78 32 0 60 8 82 22v74c-22-17-45-27-69-27-17 0-27 7-27 18 0 35 109 18 109 105 0 55-44 91-111 91-34 0-65-9-89-27v-75c29 20 57 31 82 31 19 0 30-7 30-19 0-35-103-17-103-115z" fill="#55d6b2"/>
 </svg>
