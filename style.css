@@ -443,3 +443,25 @@ body{
 #results .card .poster{width:100%}
 @media(max-width:900px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}.filters label:first-child{grid-column:1/-1}.count{margin:-22px 0 0}}
+
+
+/* Person profile: portrait first, then identity details and spaced biography */
+.person-profile{display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:850px}
+.person-profile-photo{width:100%;display:flex;justify-content:flex-start;margin:0 0 22px}
+.profile-photo{display:block;width:min(100%,260px);height:auto;max-height:360px;aspect-ratio:3/4;object-fit:cover;object-position:center top;border-radius:14px;background:var(--surface);box-shadow:var(--du-depth-shadow)}
+.person-profile-photo .avatar-lg{width:180px;height:180px}
+.person-profile-heading{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:0 0 30px}
+.person-profile-heading h1{margin:0;line-height:1.2}
+.person-profile-heading p{margin:0}
+.profile-native{font-size:17px;color:var(--muted)}
+.profile-meta,.profile-born{font-size:15px;color:var(--muted)}
+.person-profile-bio{width:100%;max-width:75ch;font-size:18px;line-height:1.8;color:var(--fg)}
+.person-profile-bio p{white-space:pre-line;margin:0 0 24px}
+.person-profile-bio p:last-child{margin-bottom:0}
+@media(max-width:600px){
+ .person-profile-photo{margin-bottom:20px}
+ .profile-photo{width:min(100%,240px);max-height:330px}
+ .person-profile-heading{margin-bottom:30px}
+ .person-profile-bio{font-size:17px;line-height:1.8}
+ .person-profile-bio p{margin-bottom:24px}
+}
