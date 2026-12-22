@@ -13,7 +13,7 @@ export const TYPES = {
       { key: 'status', label: 'Status', kind: 'sel', options: ['Airing', 'Completed', 'Upcoming'] },
       { key: 'upcomingCategory', label: 'Upcoming category', kind: 'sel', options: ['K-Drama', 'C-Drama', 'Others'], wide: true },
       { key: 'release', label: 'Premieres', kind: 'text', required: true, wide: true, placeholder: 'e.g. January 2027 / TBA' },
-      { key: 'premieresOn', label: 'Premieres On', kind: 'text', wide: true, placeholder: 'e.g. Netflix / tvN / 16 December 2026' },
+      { key: 'premieresOn', label: 'Premieres On', kind: 'textarea', wide: true, placeholder: 'Enter platform, channel or premiere details. Add line breaks as needed.' },
       { key: 'year', label: 'Year', kind: 'num' },
       { key: 'episodes', label: 'Episodes (1 for a movie)', kind: 'num' },
       { key: 'duration', label: 'Episode Duration (manual)', kind: 'text', placeholder: 'e.g. 1 hour 40 minutes / 40 minutes' },
