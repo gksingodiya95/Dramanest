@@ -111,5 +111,49 @@
     "bio": "",
     "photo": "",
     "gallery": []
+  },
+  {
+    "slug": "cha-seung-won",
+    "name": "Cha Seung Won",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "kim-do-hoon",
+    "name": "Kim Do Hoon",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "jeon-so-young",
+    "name": "Jeon So Young",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "zoa",
+    "name": "Zoa",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
   }
 ]

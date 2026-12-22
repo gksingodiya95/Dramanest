@@ -1,5 +1,62 @@
 [
   {
+    "slug": "r-p-m-retired-personnel-management",
+    "title": "R.P.M.: Retired Personnel Management",
+    "native": "은퇴요원+관리팀",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "Jan 4, 2027 - Feb 9, 2027",
+    "year": 2027,
+    "episodes": 12,
+    "network": "tvN",
+    "rating": null,
+    "director": "Jin Chang Gyu",
+    "genres": [
+      "Action",
+      "Mystery",
+      "Comedy",
+      "Crime"
+    ],
+    "watch": "TVING (Subscription ) , Wavve (Subscription ",
+    "cast": [
+      {
+        "person": "cha-seung-won",
+        "role": "Main",
+        "character": "Kim Cheol Su",
+        "photo": "images/cast-r-p-m-retired-personnel-management-cha-seung-won-mxylow221.jpg"
+      },
+      {
+        "person": "kim-do-hoon",
+        "role": "Main",
+        "character": "Ko Yo Han",
+        "photo": "images/cast-r-p-m-retired-personnel-management-kim-do-hoon-mxylphaa2.jpg"
+      },
+      {
+        "person": "jeon-so-young",
+        "role": "Supporting",
+        "character": "Lee Hyeon",
+        "photo": "images/cast-r-p-m-retired-personnel-management-jeon-so-young-mxylqoo53.jpg"
+      },
+      {
+        "person": "zoa",
+        "role": "Supporting",
+        "character": "Kim Yun Gang [Cheol Su’s eldest daughter]",
+        "photo": "images/cast-r-p-m-retired-personnel-management-zoa-mxylr1wc4.jpg"
+      }
+    ],
+    "synopsis": "The story follows an unlikely partnership between Kim Cheol Su, a retired Generation X intelligence agent, and Ko Yo Han, an ambitious Generation Z ace from the National Intelligence Service. Their paths cross when they join forces to expose a powerful insider secretly controlling a criminal organization for more than 25 years.\n\nBehind his quiet life as a car wash owner, Cheol Su hides a legendary past as the NIS black agent known as \"Phoenix.\" Meanwhile, Yo Han, despite his exceptional abilities, struggles with arrogance, perfectionism, and an overwhelming desire for recognition. As their contrasting personalities collide, the two must learn to trust each other, turning an unexpected partnership into a mission that could give one man a second chance at heroism and the other his long-awaited dream of becoming a field agent.\n\n\n\nSource : Naver, MyDramaList. ,Edit By DramaUpdates ",
+    "poster": "images/titles-r-p-m-retired-personnel-management-mxylk3gw0.jpg",
+    "gallery": [
+      "images/titles-r-p-m-retired-personnel-management-g-mxylsrt95.jpg",
+      "images/titles-r-p-m-retired-personnel-management-g-mxylss0u6.jpg",
+      "images/titles-r-p-m-retired-personnel-management-g-mxylss4w7.jpg"
+    ],
+    "thumb": "",
+    "hue": 209
+  },
+  {
     "slug": "portraits-of-delusion",
     "title": "Portraits of Delusion",
     "native": "현혹",
