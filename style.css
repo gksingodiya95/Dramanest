@@ -465,3 +465,13 @@ body{
  .person-profile-bio{font-size:17px;line-height:1.8}
  .person-profile-bio p{margin-bottom:24px}
 }
+
+
+/* Poster artwork: consistent 4:5 cards with full-bleed image fitting */
+.poster{aspect-ratio:4/5!important}
+.poster img{object-fit:cover!important;background:transparent!important}
+.up-card .poster{width:100%;aspect-ratio:4/5!important}
+@media(max-width:600px){
+  .up-card{grid-template-columns:116px minmax(0,1fr)}
+  .up-card .poster{width:100%;aspect-ratio:4/5!important}
+}
