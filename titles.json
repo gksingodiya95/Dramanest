@@ -1,5 +1,53 @@
 [
   {
+    "slug": "portraits-of-delusion",
+    "title": "Portraits of Delusion",
+    "native": "현혹",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "January 6, 2027 - January 20, 2027",
+    "year": 2027,
+    "episodes": 9,
+    "network": "Disney+",
+    "rating": null,
+    "director": "Han Jae Rim",
+    "genres": [
+      "Historical",
+      "Mystery",
+      "Horror",
+      "Fantasy"
+    ],
+    "watch": "Disney+",
+    "cast": [
+      {
+        "person": "bae-suzy",
+        "role": "Main",
+        "character": "Song Jeong Hwa",
+        "photo": "images/cast-portraits-of-delusion-bae-suzy-mxydnm510.jpg"
+      },
+      {
+        "person": "kim-seon-ho",
+        "role": "Main",
+        "character": "Yun I Ho",
+        "photo": "images/cast-portraits-of-delusion-kim-seon-ho-mxydo8ps1.jpg"
+      }
+    ],
+    "synopsis": "Set in 1935 Gyeongseong, the story follows Yun I Ho, a talented painter who receives an unusual commission to paint Song Jeong Hwa, a mysterious woman who has remained hidden from the public for more than fifty years. Surrounded by unsettling rumors, her existence becomes an intriguing mystery that I Ho cannot ignore.\n\nAs he enters the Nammoon Hotel, where Jeong Hwa resides, he finds himself surrounded by secrets, strange occurrences, and an atmosphere filled with fear. Yet, behind her captivating beauty and eerie presence lies a hidden past waiting to be uncovered. What begins as an artistic assignment soon turns into an obsession as I Ho becomes increasingly fascinated by her.\n\nSource : Soompi, Edit By DramaUpdates \n\nAdapted from: Delusion (현혹), a webtoon by Hongjacga (홍작가).",
+    "poster": "images/titles-portraits-of-delusion-mxydojz02.jpg",
+    "gallery": [
+      "images/titles-portraits-of-delusion-g-mxydoxvx3.jpg",
+      "images/titles-portraits-of-delusion-g-mxydoxym4.jpg",
+      "images/titles-portraits-of-delusion-g-mxydoy135.jpg",
+      "images/titles-portraits-of-delusion-g-mxydoy3d6.jpg",
+      "images/titles-portraits-of-delusion-g-mxydoy7v7.jpg",
+      "images/titles-portraits-of-delusion-g-mxydoyc78.jpg"
+    ],
+    "thumb": "",
+    "hue": 71
+  },
+  {
     "slug": "love-you-as-love-life",
     "title": "Love You as Love Life",
     "native": "曾有一个人，爱我如生命",
