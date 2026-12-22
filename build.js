@@ -159,5 +159,5 @@ fs.copyFileSync(path.join(ROOT, 'admin.html'), path.join(OUT, 'admin.html'));
 // Uploaded photos (from the admin panel) live in images/ and are published as-is
 if (fs.existsSync(path.join(ROOT, 'images'))) fs.cpSync(path.join(ROOT, 'images'), path.join(OUT, 'images'), { recursive: true });
 // Google Search Console / other verification files: any google*.html, BingSiteAuth.xml, ads.txt placed next to build.js
-for (const f of fs.readdirSync(ROOT)) if (/^google[0-9a-z]+\.html$/i.test(f) || f === 'BingSiteAuth.xml' || f === 'ads.txt') fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
+for (const f of fs.readdirSync(ROOT)) if (/^google[0-9a-z]+\.html$/i.test(f) || f === 'BingSiteAuth.xml' || f === 'ads.txt' || f === '9bc9eb0706754f9bb8ebba6945798a75.txt') fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 console.log(`Built ${urls.length} pages into dist/`);
