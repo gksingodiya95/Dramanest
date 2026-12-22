@@ -1,5 +1,41 @@
 [
   {
+    "slug": "love-you-as-love-life",
+    "title": "Love You as Love Life",
+    "native": "曾有一个人，爱我如生命",
+    "type": "Drama",
+    "country": "China",
+    "status": "Upcoming",
+    "upcomingCategory": "C-Drama",
+    "release": "2027 - ?",
+    "year": 2027,
+    "episodes": 30,
+    "network": "iQiyi",
+    "rating": null,
+    "director": "",
+    "genres": [],
+    "watch": "iQIYI (Subscription)",
+    "cast": [
+      {
+        "person": "xu-ruo-han",
+        "role": "Main",
+        "character": "Zhao Mei",
+        "photo": "images/cast-love-you-as-love-life-xu-ruo-han-mxydbuu11.jpg"
+      },
+      {
+        "person": "dylan-wang",
+        "role": "Main",
+        "character": "Sun Jia Yu",
+        "photo": "images/cast-love-you-as-love-life-dylan-wang-mxydcrsn2.jpg"
+      }
+    ],
+    "synopsis": "Set against the backdrop of a foreign country in 2002, Zhao Mei, a young woman from Beijing, arrives overseas with one dream: to pursue her passion for the cello. But her new beginning takes an unexpected turn when she becomes caught up in a violent incident. Just when everything seems uncertain, she is rescued by Sun Jia Yu, a charming Chinese businessman whose involvement in the shadowy waste-removal trade makes him a mysterious figure.\n\nWhat begins with misunderstandings gradually blossoms into an intense love story. However, their happiness is threatened when Zhao Mei accidentally discovers evidence connecting the powerful Elman Group, a transnational criminal syndicate, to the incident. As the organization tightens its grip, Sun Jia Yu faces an impossible choice when he is pressured to use his business clearance channels to smuggle a dangerous new drug into China.\n\nDetermined not to surrender, Sun Jia Yu takes a stand and joins forces with the local police and overseas Chinese community to confront the criminal network. But with powerful enemies closing in, their love faces its greatest test, where courage, betrayal, fate, and sacrifice will determine whether they can protect both their future and each other.\n\nSource : iQIYI, Baidu, Edit By DramaUpdates\n\nAdapted from : Ceng You Yi Ge Ren, Ai Wo Ru Sheng Ming (曾有一个人，爱我如生命) by Shu Yi (舒仪).",
+    "poster": "images/titles-new-titles-mxyd6whw0.jpg",
+    "gallery": [],
+    "thumb": "",
+    "hue": 134
+  },
+  {
     "slug": "dash",
     "title": "Dash",
     "native": " 대시",
