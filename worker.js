@@ -18,7 +18,7 @@ const confirmWordOk = b => String(b && b.confirmText || '').trim() === CONFIRM_W
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 // Image fields per collection, used to keep a save from deleting a photo a post still shows.
-const IMG_KEYS = { titles: ['poster', 'thumb', 'gallery'], people: ['photo', 'gallery'], news: ['image', 'gallery'], ratings: ['image'] };
+const IMG_KEYS = { titles: ['poster', 'thumb', 'gallery'], people: ['photo', 'gallery'], news: ['image', 'gallery', 'bodyBlocks'], ratings: ['image'] };
 
 const enc = new TextEncoder();
 const json = (d, s = 200, h = {}) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h } });
@@ -378,7 +378,7 @@ async function publishSelected(env, selections) {
   for (const [type, records] of Object.entries(selectedRecords)) for (const item of records) {
     for (const key of IMG_KEYS[type] || []) {
       const v = item[key];
-      for (const p of (Array.isArray(v) ? v : v ? [v] : [])) if (typeof p === 'string' && IMAGE_PATH.test(p)) imagePaths.add(p);
+      for (const p of (Array.isArray(v) ? v : v ? [v] : [])) { if (typeof p === 'string' && IMAGE_PATH.test(p)) imagePaths.add(p); else if (key === 'bodyBlocks' && p && typeof p.image === 'string' && IMAGE_PATH.test(p.image)) imagePaths.add(p.image); }
     }
   }
   for (const path of imagePaths) {
@@ -687,8 +687,10 @@ export default {
               for (const key of IMG_KEYS[type]) {
                 const v = it && it[key];
                 for (const p of Array.isArray(v) ? v : v ? [v] : []) {
-                  if (!users.has(p)) users.set(p, []);
-                  users.get(p).push(it.title || it.name || it.slug || 'a post');
+                  const imagePath = key === 'bodyBlocks' ? p?.image : p;
+                  if (typeof imagePath !== 'string') continue;
+                  if (!users.has(imagePath)) users.set(imagePath, []);
+                  users.get(imagePath).push(it.title || it.name || it.slug || 'a post');
                 }
               }
             }
