@@ -82,7 +82,8 @@ write('browse.html', page({
 <label>Sort<select id="f-sort"><option value="newest">Newest</option><option value="rating">Highest rated</option><option value="az">A–Z</option></select></label>
 </form>
 <p class="count" id="count" aria-live="polite">${browseItems.length} titles</p>
-<h2 class="sr">Available titles</h2>\n<div class="grid" id="results">${browseItems.map(t => {
+<h2 class="sr">Available titles</h2>
+<div class="grid" id="results">${browseItems.map(t => {
   const searchable = [t.title,t.native,...(t.alsoKnownAs||[]),...(t.cast||[]).flatMap(c=>[c.name,c.character]),...(t.castDetails||[]).flatMap(c=>[c.name,c.character])].filter(Boolean).join(' ');
   const data = {title:t.title,native:t.native||'',searchable,country:t.country,type:t.type,status:t.status,genres:t.genres||[],rating:t.rating,release:t.release||''};
   return `<div data-item="${esc(JSON.stringify(data))}">${card(t,'')}</div>`;
