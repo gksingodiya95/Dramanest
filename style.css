@@ -482,3 +482,28 @@ body{
 .brand-icon svg{display:block;width:100%;height:100%}
 .brand-text strong{font-size:clamp(19px,3vw,25px)!important;letter-spacing:-.04em}
 @media(max-width:520px){.brand-icon{flex-basis:36px;width:36px;height:36px}.brand{gap:8px!important}}
+
+
+/* Keep the primary mobile navigation on one line. */
+@media(max-width:600px){
+  .nav{
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:2px;
+    width:100%;
+    overflow-x:auto;
+    overflow-y:hidden;
+    white-space:nowrap;
+    scrollbar-width:none;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;
+    white-space:nowrap;
+    padding:6px 4px;
+    font-size:clamp(10px,2.8vw,12px);
+    letter-spacing:-.2px;
+  }
+}
