@@ -199,5 +199,38 @@
     "bio": "",
     "photo": "",
     "gallery": []
+  },
+  {
+    "slug": "kim-yoon-seok",
+    "name": "Kim Yoon Seok",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "ryu-kyung-soo",
+    "name": "Ryu Kyung Soo",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
+  },
+  {
+    "slug": "jeon-seok-ho",
+    "name": "Jeon Seok Ho",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "",
+    "gallery": []
   }
 ]

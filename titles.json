@@ -1,5 +1,64 @@
 [
   {
+    "slug": "my-ghostly-running-mate",
+    "title": "My Ghostly Running Mate",
+    "native": "의원님이 보우하사",
+    "alternativeTitle": "May the Assemblyman Protect Us , May the Congressman Protect You , The Congressman Sends My Condolences , Uiwonnimi Bouhasa",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "Jan 16, 2027 - ?",
+    "premieresOn": "Saturday, Sunday",
+    "year": 2027,
+    "episodes": 16,
+    "duration": "1 hr. 10 min.",
+    "network": "tvN",
+    "screenwriter": "Kwon Jong Kwan",
+    "rating": null,
+    "director": "Nam Gun, Park Shin Woo",
+    "genres": [
+      "Fantasy",
+      "Supernatural",
+      "Political"
+    ],
+    "watch": "",
+    "cast": [
+      {
+        "person": "kim-seon-ho",
+        "role": "Main",
+        "character": "Cha Jae Rim",
+        "photo": "images/cast-my-ghostly-running-mate-kim-seon-ho-mxzuseyu4.jpg"
+      },
+      {
+        "person": "kim-yoon-seok",
+        "role": "Main",
+        "character": "Koo Yeong Jin",
+        "photo": "images/cast-my-ghostly-running-mate-kim-yoon-seok-mxzuufng5.jpg"
+      },
+      {
+        "person": "ryu-kyung-soo",
+        "role": "Supporting",
+        "character": "",
+        "photo": "images/cast-my-ghostly-running-mate-ryu-kyung-soo-mxzuw40l6.jpg"
+      },
+      {
+        "person": "jeon-seok-ho",
+        "role": "Supporting",
+        "character": "",
+        "photo": "images/cast-my-ghostly-running-mate-jeon-seok-ho-mxzuwl0m7.jpg"
+      }
+    ],
+    "synopsis": "What happens when a legendary political mastermind returns from the past as a ghost and joins forces with an inexperienced rookie? Set in a world of political ambition and hidden betrayal, the story follows Koo Yeong Jin, a powerful six-term congressman whose career collapses after his closest aides betray him in 2008. Mysteriously awakening ten years in the past, he discovers that nobody can see or hear him except Cha Jae Rim, a struggling young civil servant with big political ambitions.\n\nSeeing untapped potential in Jae Rim, Yeong Jin decides to turn him into his political partner. Together, they embark on an unpredictable journey filled with power struggles, clever strategies, unexpected twists, and a long-awaited revenge. Can this unusual duo rewrite the past and change their destiny?\n\nSource: MangaUpdates ,edit by Drama Updates \n\nAdapted from: The Congressman Sends My Condolences (의원님이 보우하사) by Kim Hyeon Bin (김현빈).",
+    "poster": "images/titles-new-titles-mxzukx4t0.jpg",
+    "gallery": [
+      "images/titles-new-titles-g-mxzumbtv2.jpg",
+      "images/titles-new-titles-g-mxzumbxi3.jpg"
+    ],
+    "thumb": "",
+    "hue": 58
+  },
+  {
     "slug": "hometown-amor",
     "title": "Hometown Amor",
     "native": "시고르 아모르",
