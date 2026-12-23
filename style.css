@@ -511,3 +511,22 @@ body{
 
 /* Reserve article-image space before download to reduce mobile layout shifts. */
 .article-img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#101522}
+
+
+/* News performance: reserve a stable portrait frame before images load. */
+.news-item.has-img img{
+  display:block!important;
+  width:min(100%,320px)!important;
+  max-width:320px!important;
+  height:auto!important;
+  aspect-ratio:4/5!important;
+  object-fit:contain!important;
+  align-self:center!important;
+  background:var(--surface);
+}
+.article-img{
+  width:100%;
+  aspect-ratio:4/5;
+  height:auto;
+  object-fit:contain;
+}
