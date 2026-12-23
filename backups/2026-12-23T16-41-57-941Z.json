@@ -1,0 +1,1755 @@
+{
+  "createdAt": "2026-12-23T16:41:59.450Z",
+  "head": "022c8bb2cac346e897904b00f469595ad9d6bb01",
+  "note": "Automatic production backup before publishing selected content.",
+  "files": {
+    "site.json": {
+      "name": "Dramaupdates",
+      "tagline": "Asian dramas & movies: ratings, cast, upcoming releases and news",
+      "url": "https://dramaupdates.com",
+      "contactEmail": "DramaUpdates.contact@gmail.com",
+      "adsenseClient": "",
+      "showAdPlaceholders": true,
+      "featured": "xin-liao-zhai"
+    },
+    "titles.json": [
+      {
+        "slug": "synaptic-romance",
+        "title": "Synaptic Romance",
+        "native": "혹하는 로맨스",
+        "alternativeTitle": "A Bonus Romance , A Tempting Romance , Addendum Romance , Bolppalgan Romaenseu etc..",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 25, 2027 - ?",
+        "premieresOn": "Monday, Tuesday",
+        "year": 2027,
+        "episodes": 12,
+        "duration": "70 Minutes ",
+        "network": "ENA Genie TV",
+        "screenwriter": "",
+        "rating": null,
+        "director": "Lee Chang Min",
+        "genres": [
+          "Comedy",
+          "Romance"
+        ],
+        "watch": "",
+        "cast": [
+          {
+            "person": "jung-kyung-ho",
+            "role": "Main",
+            "character": "Na I Jun",
+            "photo": "images/cast-synaptic-romance-jung-kyung-ho-my064oh01.jpg"
+          },
+          {
+            "person": "jeon-yeo-been",
+            "role": "Main",
+            "character": "Seo Hae Yun",
+            "photo": "images/cast-synaptic-romance-jeon-yeo-been-my06519x2.jpg"
+          },
+          {
+            "person": "choi-dae-hoon",
+            "role": "Main",
+            "character": "Ji Han Su",
+            "photo": "images/cast-synaptic-romance-choi-dae-hoon-my0662av3.jpg"
+          },
+          {
+            "person": "kang-mal-geum",
+            "role": "Main",
+            "character": "Heo Mi Eun",
+            "photo": "images/cast-synaptic-romance-kang-mal-geum-my066f494.jpg"
+          },
+          {
+            "person": "choi-woo-jin",
+            "role": "Supporting",
+            "character": "Han Do Yeong",
+            "photo": "images/cast-synaptic-romance-choi-woo-jin-my06766j5.jpg"
+          }
+        ],
+        "synopsis": "What happens when two people who believe they are beyond romance at forty unexpectedly find themselves falling in love? The story follows Na I Jun, a celebrated news anchor who became the youngest in his network's history. Despite his professional success, he faces an unexpected personal crisis as early-onset male menopause begins to shatter his confidence and self-esteem.\n\nHis life takes an unexpected turn when he reunites with Seo Hae Yun, a sharp-tongued news writer known for her obsession with ratings and sensational stories. Once professional rivals, the two are forced to work together to rescue a struggling television program from the bottom of the ratings. Amid workplace clashes and unexpected challenges, their forgotten romantic feelings slowly resurface, proving that love can arrive when least expected.\n\nSource: Naver, MyDramaList, edit by Drama Updates ",
+        "poster": "images/titles-new-titles-my05yv7u0.jpg",
+        "gallery": [],
+        "thumb": "",
+        "hue": 321
+      },
+      {
+        "slug": "gold-digger",
+        "title": "Gold Digger",
+        "native": "골드디거",
+        "alternativeTitle": "Goldeu Digeo , 골드 디거",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 23, 2027 - Feb 28, 2027",
+        "premieresOn": "Saturday, Sunday",
+        "year": 2027,
+        "episodes": 12,
+        "duration": "70 minutes ",
+        "network": "jTBC",
+        "screenwriter": "Kang Eun Kyung, Sun Yeong",
+        "rating": null,
+        "director": "Im Hyun Wook",
+        "genres": [
+          "Thriller",
+          "Mystery",
+          "Romance",
+          "Melodrama"
+        ],
+        "watch": "",
+        "cast": [
+          {
+            "person": "kim-hee-ae",
+            "role": "Main",
+            "character": "Min Yeong Ju",
+            "photo": "images/cast-gold-digger-kim-hee-ae-my01qg2i0.jpg"
+          },
+          {
+            "person": "steve-noh",
+            "role": "Main",
+            "character": "Jung Jae Hui",
+            "photo": "images/cast-gold-digger-steve-noh-my01r2m81.jpg"
+          },
+          {
+            "person": "kim-ji-eun",
+            "role": "Supporting",
+            "character": "Seo Hyeon Seo [Yeong Ju’s eldest daughter]",
+            "photo": "images/cast-gold-digger-kim-ji-eun-my01s5f62.jpg"
+          },
+          {
+            "person": "cha-hak-yeon",
+            "role": "Supporting",
+            "character": "Seo Hyeon Cheol [Yeong Ju’s second son]",
+            "photo": "images/cast-gold-digger-cha-hak-yeon-my01uwx13.jpg"
+          },
+          {
+            "person": "park-soo-oh",
+            "role": "Supporting",
+            "character": "Seo Hyeon Min [Yeong Ju’s youngest son]",
+            "photo": "images/cast-gold-digger-park-soo-oh-my01xuji4.jpg"
+          }
+        ],
+        "synopsis": "Min Yeong Ju is a successful publishing company CEO whose keen instincts and creative vision have helped produce numerous bestselling books over the past decade. Intelligent, sophisticated, and deeply empathetic, she understands people exceptionally well. However, when confronted with injustice or something that challenges her principles, she reveals a completely different side — becoming firm, cold, and uncompromising in her decisions.\n\nOn the day of her 60th birthday, the wealthy divorcée finds herself alone until an unexpected encounter at an art museum changes her ordinary day. There, she meets Jung Jae Hui, a charming 33-year-old freelance designer whose striking appearance and irresistible personality leave a lasting impression. What begins as an unexpected meeting gradually opens the door to an intriguing new connection neither could have anticipated.\n\nSource: Naver, MyDramaList, Edit By DramaUpdates ",
+        "poster": "images/titles-gold-digger-my01ym0n5.jpg",
+        "gallery": [
+          "images/titles-gold-digger-g-my01zey86.jpg",
+          "images/titles-gold-digger-g-my01zf1d7.jpg",
+          "images/titles-gold-digger-g-my01zf4b8.jpg",
+          "images/titles-gold-digger-g-my020wbt9.jpg",
+          "images/titles-gold-digger-g-my020wff10.jpg",
+          "images/titles-gold-digger-g-my020wi711.jpg",
+          "images/titles-gold-digger-g-my0212yn12.jpg"
+        ],
+        "thumb": "",
+        "hue": 264
+      },
+      {
+        "slug": "excitatio",
+        "title": "Excitatio",
+        "native": "각성",
+        "alternativeTitle": "Awakening , Gakseong",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 15, 2027 - Feb 20, 2027",
+        "premieresOn": "Friday, Saturday",
+        "year": 2027,
+        "episodes": 12,
+        "duration": "1 hr. 10 min.",
+        "network": "SBS",
+        "screenwriter": "Jang Yoon Mi",
+        "rating": null,
+        "director": "Oh Jun Hyeok",
+        "genres": [
+          "Thriller",
+          "Mystery",
+          "Horror",
+          "Fantasy"
+        ],
+        "watch": "",
+        "cast": [
+          {
+            "person": "lee-jun-hyuk",
+            "role": "Main",
+            "character": "Antonio",
+            "photo": "images/cast-excitatio-lee-jun-hyuk-mxzvnnwg7.jpg"
+          },
+          {
+            "person": "oh-ye-ju",
+            "role": "Main",
+            "character": "Kong Ha Rang",
+            "photo": "images/cast-excitatio-oh-ye-ju-mxzvp3rc8.jpg"
+          },
+          {
+            "person": "yoon-se-ah",
+            "role": "Main",
+            "character": "Kang Hui Gyeong",
+            "photo": "images/cast-excitatio-yoon-se-ah-mxzvpxb29.jpg"
+          },
+          {
+            "person": "ryu-da-in",
+            "role": "Main",
+            "character": "Kim Ye Jin",
+            "photo": "images/cast-excitatio-ryu-da-in-mxzvqs5310.jpg"
+          },
+          {
+            "person": "woo-mi-hwa",
+            "role": "Supporting",
+            "character": "Kang Hui Jin [Hui Gyeong's mother]",
+            "photo": "images/cast-excitatio-woo-mi-hwa-mxzvse4h11.jpg"
+          },
+          {
+            "person": "lee-seung-jun",
+            "role": "Supporting",
+            "character": "Kim Jeong Su [Ye Jin's father]",
+            "photo": "images/cast-excitatio-lee-seung-jun-mxzvt59z12.jpg"
+          }
+        ],
+        "synopsis": "In the fiercely competitive world of Daechi-dong, where academic pressure, jealousy, and ambition push students to desperate extremes, a forbidden substance triggers a terrifying chain of events. After taking it in hopes of improving their grades, students begin hearing mysterious voices from the dead. As evil spirits take hold of their surroundings, exorcist priest Antonio faces a dangerous battle, risking his own soul to protect the children from an unimaginable supernatural nightmare.\n\nSource: Naver, MyDramaList, edit by Drama Updates ",
+        "poster": "images/titles-excitatio-mxzvh4xm0.jpg",
+        "gallery": [
+          "images/titles-excitatio-g-mxzvibwy1.jpg",
+          "images/titles-excitatio-g-mxzvibzq2.jpg",
+          "images/titles-excitatio-g-mxzvic2j3.jpg",
+          "images/titles-excitatio-g-mxzvic6b4.jpg",
+          "images/titles-excitatio-g-mxzvicb55.jpg",
+          "images/titles-excitatio-g-mxzvicfm6.jpg"
+        ],
+        "thumb": "",
+        "hue": 202
+      },
+      {
+        "slug": "my-ghostly-running-mate",
+        "title": "My Ghostly Running Mate",
+        "native": "의원님이 보우하사",
+        "alternativeTitle": "May the Assemblyman Protect Us , May the Congressman Protect You , The Congressman Sends My Condolences , Uiwonnimi Bouhasa",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 16, 2027 - ?",
+        "premieresOn": "Saturday, Sunday",
+        "year": 2027,
+        "episodes": 16,
+        "duration": "1 hr. 10 min.",
+        "network": "tvN",
+        "screenwriter": "Kwon Jong Kwan",
+        "rating": null,
+        "director": "Nam Gun, Park Shin Woo",
+        "genres": [
+          "Fantasy",
+          "Supernatural",
+          "Political"
+        ],
+        "watch": "",
+        "cast": [
+          {
+            "person": "kim-seon-ho",
+            "role": "Main",
+            "character": "Cha Jae Rim",
+            "photo": "images/cast-my-ghostly-running-mate-kim-seon-ho-mxzuseyu4.jpg"
+          },
+          {
+            "person": "kim-yoon-seok",
+            "role": "Main",
+            "character": "Koo Yeong Jin",
+            "photo": "images/cast-my-ghostly-running-mate-kim-yoon-seok-mxzuufng5.jpg"
+          },
+          {
+            "person": "ryu-kyung-soo",
+            "role": "Supporting",
+            "character": "",
+            "photo": "images/cast-my-ghostly-running-mate-ryu-kyung-soo-mxzuw40l6.jpg"
+          },
+          {
+            "person": "jeon-seok-ho",
+            "role": "Supporting",
+            "character": "",
+            "photo": "images/cast-my-ghostly-running-mate-jeon-seok-ho-mxzuwl0m7.jpg"
+          }
+        ],
+        "synopsis": "What happens when a legendary political mastermind returns from the past as a ghost and joins forces with an inexperienced rookie? Set in a world of political ambition and hidden betrayal, the story follows Koo Yeong Jin, a powerful six-term congressman whose career collapses after his closest aides betray him in 2008. Mysteriously awakening ten years in the past, he discovers that nobody can see or hear him except Cha Jae Rim, a struggling young civil servant with big political ambitions.\n\nSeeing untapped potential in Jae Rim, Yeong Jin decides to turn him into his political partner. Together, they embark on an unpredictable journey filled with power struggles, clever strategies, unexpected twists, and a long-awaited revenge. Can this unusual duo rewrite the past and change their destiny?\n\nSource: MangaUpdates ,edit by Drama Updates \n\nAdapted from: The Congressman Sends My Condolences (의원님이 보우하사) by Kim Hyeon Bin (김현빈).",
+        "poster": "images/titles-new-titles-mxzukx4t0.jpg",
+        "gallery": [
+          "images/titles-new-titles-g-mxzumbtv2.jpg",
+          "images/titles-new-titles-g-mxzumbxi3.jpg"
+        ],
+        "thumb": "",
+        "hue": 58
+      },
+      {
+        "slug": "hometown-amor",
+        "title": "Hometown Amor",
+        "native": "시고르 아모르",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 4, 2027 - ?",
+        "year": 2027,
+        "episodes": 12,
+        "network": "TV Chosun",
+        "rating": null,
+        "director": "Kim Jung Min",
+        "genres": [
+          "Comedy",
+          "Romance",
+          "Life",
+          "Drama"
+        ],
+        "watch": "Kocowa (Subscription)",
+        "cast": [
+          {
+            "person": "kim-ji-hoon",
+            "role": "Main",
+            "character": "Ki Ho Tae",
+            "photo": "images/cast-hometown-amor-kim-ji-hoon-mxyn3k960.jpg"
+          },
+          {
+            "person": "park-ju-hyun",
+            "role": "Main",
+            "character": "Hong Mi Jin",
+            "photo": "images/cast-hometown-amor-park-ju-hyun-mxyn41a31.jpg"
+          },
+          {
+            "person": "jo-jae-yun",
+            "role": "Supporting",
+            "character": "Kim Il Bong",
+            "photo": "images/cast-hometown-amor-jo-jae-yun-mxyn5cpl2.jpg"
+          },
+          {
+            "person": "kwak-shi-yang",
+            "role": "Supporting",
+            "character": "Kwak Jeong Beom ",
+            "photo": "images/cast-hometown-amor-kwak-shi-yang-mxyn5sfn3.jpg"
+          }
+        ],
+        "synopsis": "Set in a traditional market in Myeongsan County, South Chungcheong Province, this heartwarming romantic comedy follows a practical debt collection lawyer whose life revolves around survival. However, after crossing paths with the market’s colorful residents, his perspective begins to change as he discovers unexpected connections, genuine love, and the importance of belonging to a community that feels like family.\n\n\nSource : Soompi, Edit By DramaUpdates ",
+        "poster": "images/titles-hometown-amor-mxyn67v34.jpg",
+        "gallery": [
+          "images/titles-hometown-amor-g-mxyn739z5.jpg",
+          "images/titles-hometown-amor-g-mxyn73ci6.jpg",
+          "images/titles-hometown-amor-g-mxyn73eo7.jpg",
+          "images/titles-hometown-amor-g-mxyn73gq8.jpg",
+          "images/titles-hometown-amor-g-mxyn73ko9.jpg",
+          "images/titles-hometown-amor-g-mxyn73ow10.jpg",
+          "images/titles-hometown-amor-g-mxyn73t111.jpg",
+          "images/titles-hometown-amor-g-mxyn73wm12.jpg",
+          "images/titles-hometown-amor-g-mxyn73yz13.jpg"
+        ],
+        "thumb": "",
+        "hue": 59
+      },
+      {
+        "slug": "r-p-m-retired-personnel-management",
+        "title": "R.P.M.: Retired Personnel Management",
+        "native": "은퇴요원+관리팀",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 4, 2027 - Feb 9, 2027",
+        "year": 2027,
+        "episodes": 12,
+        "network": "tvN",
+        "rating": null,
+        "director": "Jin Chang Gyu",
+        "genres": [
+          "Action",
+          "Mystery",
+          "Comedy",
+          "Crime"
+        ],
+        "watch": "TVING (Subscription ) , Wavve (Subscription ",
+        "cast": [
+          {
+            "person": "cha-seung-won",
+            "role": "Main",
+            "character": "Kim Cheol Su",
+            "photo": "images/cast-r-p-m-retired-personnel-management-cha-seung-won-mxylow221.jpg"
+          },
+          {
+            "person": "kim-do-hoon",
+            "role": "Main",
+            "character": "Ko Yo Han",
+            "photo": "images/cast-r-p-m-retired-personnel-management-kim-do-hoon-mxylphaa2.jpg"
+          },
+          {
+            "person": "jeon-so-young",
+            "role": "Supporting",
+            "character": "Lee Hyeon",
+            "photo": "images/cast-r-p-m-retired-personnel-management-jeon-so-young-mxylqoo53.jpg"
+          },
+          {
+            "person": "zoa",
+            "role": "Supporting",
+            "character": "Kim Yun Gang [Cheol Su’s eldest daughter]",
+            "photo": "images/cast-r-p-m-retired-personnel-management-zoa-mxylr1wc4.jpg"
+          }
+        ],
+        "synopsis": "The story follows an unlikely partnership between Kim Cheol Su, a retired Generation X intelligence agent, and Ko Yo Han, an ambitious Generation Z ace from the National Intelligence Service. Their paths cross when they join forces to expose a powerful insider secretly controlling a criminal organization for more than 25 years.\n\nBehind his quiet life as a car wash owner, Cheol Su hides a legendary past as the NIS black agent known as \"Phoenix.\" Meanwhile, Yo Han, despite his exceptional abilities, struggles with arrogance, perfectionism, and an overwhelming desire for recognition. As their contrasting personalities collide, the two must learn to trust each other, turning an unexpected partnership into a mission that could give one man a second chance at heroism and the other his long-awaited dream of becoming a field agent.\n\n\n\nSource : Naver, MyDramaList. ,Edit By DramaUpdates ",
+        "poster": "images/titles-r-p-m-retired-personnel-management-mxylk3gw0.jpg",
+        "gallery": [
+          "images/titles-r-p-m-retired-personnel-management-g-mxylsrt95.jpg",
+          "images/titles-r-p-m-retired-personnel-management-g-mxylss0u6.jpg",
+          "images/titles-r-p-m-retired-personnel-management-g-mxylss4w7.jpg"
+        ],
+        "thumb": "",
+        "hue": 209
+      },
+      {
+        "slug": "portraits-of-delusion",
+        "title": "Portraits of Delusion",
+        "native": "현혹",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "January 6, 2027 - January 20, 2027",
+        "year": 2027,
+        "episodes": 9,
+        "network": "Disney+",
+        "rating": null,
+        "director": "Han Jae Rim",
+        "genres": [
+          "Historical",
+          "Mystery",
+          "Horror",
+          "Fantasy"
+        ],
+        "watch": "Disney+",
+        "cast": [
+          {
+            "person": "bae-suzy",
+            "role": "Main",
+            "character": "Song Jeong Hwa",
+            "photo": "images/cast-portraits-of-delusion-bae-suzy-mxydnm510.jpg"
+          },
+          {
+            "person": "kim-seon-ho",
+            "role": "Main",
+            "character": "Yun I Ho",
+            "photo": "images/cast-portraits-of-delusion-kim-seon-ho-mxydo8ps1.jpg"
+          }
+        ],
+        "synopsis": "Set in 1935 Gyeongseong, the story follows Yun I Ho, a talented painter who receives an unusual commission to paint Song Jeong Hwa, a mysterious woman who has remained hidden from the public for more than fifty years. Surrounded by unsettling rumors, her existence becomes an intriguing mystery that I Ho cannot ignore.\n\nAs he enters the Nammoon Hotel, where Jeong Hwa resides, he finds himself surrounded by secrets, strange occurrences, and an atmosphere filled with fear. Yet, behind her captivating beauty and eerie presence lies a hidden past waiting to be uncovered. What begins as an artistic assignment soon turns into an obsession as I Ho becomes increasingly fascinated by her.\n\nSource : Soompi, Edit By DramaUpdates \n\nAdapted from: Delusion (현혹), a webtoon by Hongjacga (홍작가).",
+        "poster": "images/titles-portraits-of-delusion-mxydojz02.jpg",
+        "gallery": [
+          "images/titles-portraits-of-delusion-g-mxydoxvx3.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoxym4.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoy135.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoy3d6.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoy7v7.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoyc78.jpg"
+        ],
+        "thumb": "",
+        "hue": 71
+      },
+      {
+        "slug": "love-you-as-love-life",
+        "title": "Love You as Love Life",
+        "native": "曾有一个人，爱我如生命",
+        "type": "Drama",
+        "country": "China",
+        "status": "Upcoming",
+        "upcomingCategory": "C-Drama",
+        "release": "2027 - ?",
+        "year": 2027,
+        "episodes": 30,
+        "network": "iQiyi",
+        "rating": null,
+        "director": "",
+        "genres": [],
+        "watch": "iQIYI (Subscription)",
+        "cast": [
+          {
+            "person": "xu-ruo-han",
+            "role": "Main",
+            "character": "Zhao Mei",
+            "photo": "images/cast-love-you-as-love-life-xu-ruo-han-mxydbuu11.jpg"
+          },
+          {
+            "person": "dylan-wang",
+            "role": "Main",
+            "character": "Sun Jia Yu",
+            "photo": "images/cast-love-you-as-love-life-dylan-wang-mxydcrsn2.jpg"
+          }
+        ],
+        "synopsis": "Set against the backdrop of a foreign country in 2002, Zhao Mei, a young woman from Beijing, arrives overseas with one dream: to pursue her passion for the cello. But her new beginning takes an unexpected turn when she becomes caught up in a violent incident. Just when everything seems uncertain, she is rescued by Sun Jia Yu, a charming Chinese businessman whose involvement in the shadowy waste-removal trade makes him a mysterious figure.\n\nWhat begins with misunderstandings gradually blossoms into an intense love story. However, their happiness is threatened when Zhao Mei accidentally discovers evidence connecting the powerful Elman Group, a transnational criminal syndicate, to the incident. As the organization tightens its grip, Sun Jia Yu faces an impossible choice when he is pressured to use his business clearance channels to smuggle a dangerous new drug into China.\n\nDetermined not to surrender, Sun Jia Yu takes a stand and joins forces with the local police and overseas Chinese community to confront the criminal network. But with powerful enemies closing in, their love faces its greatest test, where courage, betrayal, fate, and sacrifice will determine whether they can protect both their future and each other.\n\nSource : iQIYI, Baidu, Edit By DramaUpdates\n\nAdapted from : Ceng You Yi Ge Ren, Ai Wo Ru Sheng Ming (曾有一个人，爱我如生命) by Shu Yi (舒仪).",
+        "poster": "images/titles-new-titles-mxyd6whw0.jpg",
+        "gallery": [],
+        "thumb": "",
+        "hue": 134
+      },
+      {
+        "slug": "dash",
+        "title": "Dash",
+        "native": " 대시",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "2027 - ?",
+        "year": 2027,
+        "episodes": 12,
+        "network": "SBS",
+        "rating": null,
+        "director": "Kim Ji Yeon",
+        "genres": [
+          "Mystery",
+          "Law",
+          "Crime",
+          "Melodrama"
+        ],
+        "watch": "",
+        "cast": [
+          {
+            "person": "shin-hae-sun",
+            "role": "Main",
+            "character": "Min Hwa Yeong",
+            "photo": "images/cast-dash-actor-mxxiyabe1.jpg"
+          },
+          {
+            "person": "kim-jun-han",
+            "role": "Main",
+            "character": "Seo Dae Won",
+            "photo": "images/cast-dash-actor-mxxiz78b2.jpg"
+          }
+        ],
+        "synopsis": " Driven by the mysterious death of her mother, Min Hwa Yeong, Chief Prosecutor of Special Investigation Division 1 at the Seoul Central District Prosecutors’ Office, dedicates her life to uncovering the truth and fighting corruption. Despite facing powerful enemies and constant pressure, she rises to one of the prosecution’s most influential positions and takes on a massive corruption investigation. But just when she gets closer to exposing the truth, everything takes an unexpected turn as her own husband becomes the prime suspect in a murder case. ",
+        "poster": "images/titles-dash-mxxgyvr10.jpg",
+        "gallery": [],
+        "thumb": "",
+        "hue": 214,
+        "seoTitle": "Dash (2027) – Cast, Story, Release Date & Details",
+        "seoDesc": "Dash is an upcoming 2027 South Korean SBS mystery crime drama starring Shin Hae-sun and Kim Jun-han. Explore its story, cast, episodes and release details."
+      },
+      {
+        "slug": "virtual-love",
+        "title": "Virtual Love",
+        "native": "버츄얼 러브 (But Your Love)",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "2027 - ?",
+        "year": 2027,
+        "episodes": 12,
+        "network": "SBS ",
+        "rating": null,
+        "director": "Jang Yeong Seok",
+        "genres": [
+          "Music",
+          "Comedy",
+          "Romance",
+          "Life"
+        ],
+        "watch": "",
+        "cast": [
+          {
+            "person": "lee-min-ho",
+            "role": "Main",
+            "character": "Cha Uk Hyeon",
+            "photo": "images/cast-virtual-love-lee-min-ho-mxxgvgwk0.jpg"
+          },
+          {
+            "person": "park-gyu-young",
+            "role": "Main",
+            "character": "Tak So Na",
+            "photo": "images/cast-virtual-love-park-gyu-young-mxxk970q0.jpg"
+          }
+        ],
+        "synopsis": "Imagine finding comfort in a virtual idol who makes your exhausting workdays brighter, only to discover that he is actually your strict and demanding boss! \n\nThis hilarious romantic comedy follows an ordinary office worker whose admiration for a virtual idol takes an unexpected turn when their boss secretly enters the virtual entertainment world. Struggling to balance corporate responsibilities and his hidden idol career, he finds himself caught in a series of amusing misunderstandings, workplace clashes, secret revelations, and surprising romantic moments. ",
+        "poster": "images/titles-virtual-love-mxxg3vz40.jpg",
+        "gallery": [],
+        "thumb": "",
+        "hue": 103,
+        "seoTitle": "Virtual Love (2027) – Cast, Story, Release Date & Details",
+        "seoDesc": "Virtual Love is an upcoming 2027 South Korean SBS romantic comedy starring Lee Min-ho and Park Gyu-young. Explore its story, cast, episodes and release details."
+      },
+      {
+        "slug": "xin-liao-zhai",
+        "title": "Xin Liao Zhai",
+        "native": "新聊斋",
+        "alsoKnownAs": [
+          "Liao Zhai",
+          "New Strange Tales from a Chinese Studio"
+        ],
+        "type": "Drama",
+        "country": "China",
+        "year": 2026,
+        "release": "2026-12-16",
+        "episodes": 40,
+        "duration": "45 min",
+        "network": "Tencent Video",
+        "status": "Upcoming",
+        "genres": [
+          "Fantasy",
+          "Romance",
+          "Supernatural",
+          "Historical"
+        ],
+        "tags": [
+          "Chinese Folklore",
+          "Anthology",
+          "Fox Spirit",
+          "Demon Hunter",
+          "Ghost Stories"
+        ],
+        "rating": 8.7,
+        "hue": 258,
+        "poster": "https://cdn.creativeclaw.co/u/e2c352e2/images/55ce24fa-dcdf-4415-a0b8-ab0c2305cee1.png",
+        "synopsis": "Strange and eerie events unfold in everyday streets and alleys, where humans, demons, gods and ghosts cross paths, and even flowers, trees, birds and beasts possess spirits. Inspired by classic Chinese supernatural tales, the series explores the many sides of human nature and the shifting boundaries between good and evil.",
+        "director": "Sha Weiqi",
+        "screenwriter": "Peng Liang",
+        "watch": "Tencent Video · WeTV",
+        "castDetails": [
+          {
+            "name": "Zhang Miaoyi",
+            "character": "Xi Yue",
+            "role": "Main Role",
+            "photo": "https://cdn.creativeclaw.co/u/e2c352e2/images/ceaa3288-143e-44c6-aa77-9640be2125f7.jpg"
+          },
+          {
+            "name": "Chang Huasen",
+            "character": "Xia Feixue",
+            "role": "Main Role",
+            "photo": "https://cdn.creativeclaw.co/u/e2c352e2/images/6dd3467c-12a1-437a-8431-f966ae6806b3.jpg"
+          }
+        ],
+        "unitCast": [
+          {
+            "unit": "Beauty’s Head",
+            "cast": "Ye Zuxin · Lin Yun"
+          },
+          {
+            "unit": "Su Qiu",
+            "cast": "Yang Shize · Chen Yao"
+          },
+          {
+            "unit": "Lu Pan",
+            "cast": "Chen Ruoxuan · Li Jiaqi"
+          },
+          {
+            "unit": "Nie Xiaoqian",
+            "cast": "Song Zuer · He Shiyu · Gao Heyuan"
+          },
+          {
+            "unit": "Long Fei Xianggong",
+            "cast": "Zhang Chenxiao · Chen Xiaoyun"
+          },
+          {
+            "unit": "Xiao Xie",
+            "cast": "Wu Yuheng · Yang Xizi · Yang Yutong"
+          }
+        ],
+        "synopsisLong": [
+          "Xin Liao Zhai is an anthology inspired by Pu Songling’s classic collection Strange Tales from a Chinese Studio. Its six story units bring different supernatural mysteries into one shared world.",
+          "Zhang Miaoyi and Chang Huasen lead the series as Xi Yue, a fox spirit, and Xia Feixue, a demon hunter. The stories explore the idea that humans can carry a demonic side while supernatural beings may have human hearts.",
+          "The six units are Beauty’s Head, Su Qiu, Lu Pan, Nie Xiaoqian, Long Fei Xianggong and Xiao Xie. Each chapter introduces its own characters and strange encounters."
+        ],
+        "cast": [],
+        "seoTitle": "Xin Liao Zhai (2026) – Cast, Release Date, Episodes & Details",
+        "seoDesc": "Xin Liao Zhai (新聊斋) is a 2026 Chinese fantasy anthology starring Zhang Miaoyi and Chang Huasen. See cast, characters, release date and where to watch."
+      }
+    ],
+    "people.json": [
+      {
+        "slug": "lee-jung-jae",
+        "name": "LEE JUNG-JAE (이정재)",
+        "native": "LEE JUNG-JAE",
+        "job": "Actor",
+        "country": "South Korea",
+        "born": "1972-12-15",
+        "bio": "LEE JUNG-JAE (이정재): FROM KOREAN STAR TO GLOBAL ICON\n\nLee Jung-jae is a renowned South Korean actor, director, screenwriter and producer whose career spans more than three decades. From fashion modelling to international stardom, he has become one of the most recognised faces in Korean entertainment.\n\n1. Personal Information\n\n- Full Name: Lee Jung-jae (이정재)\n- Date of Birth: December 15, 1972\n- Age: 54 (as of December 17, 2026)\n- Birthplace: Seoul, South Korea\n- Nationality: South Korean\n- Profession: Actor, Director, Screenwriter and Producer\n- Education: Dongguk University\n- Agency: Artist Company\n\n2. Education & Early Career\n\nLee began his career as a fashion model in 1993 before making his television debut in Dinosaur Teacher. He made his film debut with The Young Man (1994). His breakthrough came through the popular 1995 drama Sandglass, where he portrayed Baek Jae-hee. His early success earned him several Best New Actor awards.\n\n3. Korean Drama Filmography\n\nHis notable television projects include:\n\n1. Dinosaur Teacher (1993)\n2. Sandglass (1995)\n3. Air City (2007)\n4. Triple (2009)\n5. Chief of Staff (2019)\n6. Chief of Staff 2 (2019)\n7. Squid Game (2021)\n8. Star Wars: The Acolyte (2024)\n9. Squid Game Season 2 (2024)\n10. Squid Game Season 3 (2025)\n11. Nice to Not Meet You (2025)\n\n4. Movie Filmography\n\nHis recognised films include The Young Man (1994), An Affair (1998), Il Mare (2000), The Housemaid (2010), The Thieves (2012), New World (2013), The Face Reader (2013), Assassination (2015), Along with the Gods (2017–2018), Deliver Us from Evil (2020), Hunt (2022) and Revolver (2024).\n\n5. International Breakthrough\n\nLee achieved worldwide fame through Netflix's Squid Game, portraying Seong Gi-hun (Player 456). His powerful performance earned international acclaim. He also entered the Star Wars universe as Master Sol in The Acolyte (2024).\n\n6. Director & Producer Career\n\nLee made his directorial debut with Hunt (2022), serving as director, screenwriter, executive producer and lead actor. The film premiered at the Cannes Film Festival and starred his longtime friend Jung Woo-sung.\n\n7. Awards & Achievements\n\nHis major honours include:\n\n1. 1995 – Baeksang Arts Awards: Best New Actor.\n2. 1995 – Blue Dragon Film Awards: Best New Actor.\n3. 1995 – Grand Bell Awards: Best New Actor.\n4. 2022 – Screen Actors Guild Awards: Outstanding Performance by a Male Actor in a Drama Series.\n5. 2022 – Critics' Choice Television Awards: Best Actor in a Drama Series.\n6. 2022 – Primetime Emmy Awards: Outstanding Lead Actor in a Drama Series.\n\nHe became the first Korean actor to win the Primetime Emmy for Outstanding Lead Actor in a Drama Series.\n\n8. Legacy & Career Impact\n\nFrom Sandglass to Squid Game, Lee Jung-jae has continuously reinvented himself through memorable performances and filmmaking achievements. His international success has strengthened the global presence of South Korean entertainment.\n\n#LeeJungJae #이정재  #KoreanActor #KDrama #KoreanEntertainment\n\n\n\n",
+        "photo": "images/people-lee-jung-jae-mxrtyr730.jpg",
+        "gallery": [
+          "images/people-lee-jung-jae-g-mxrtz4w71.jpg",
+          "images/people-lee-jung-jae-g-mxrtz4z12.jpg",
+          "images/people-lee-jung-jae-g-mxrtz51k3.jpg",
+          "images/people-lee-jung-jae-g-mxrtz53p4.jpg"
+        ]
+      },
+      {
+        "slug": "nattapong-srisuk",
+        "name": "Nattapong Srisuk",
+        "native": "ณัฐพงศ์ ศรีสุข",
+        "born": "1999-07-14",
+        "country": "Thailand",
+        "job": "Actor",
+        "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "lee-min-ho",
+        "name": "Lee Min Ho",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-virtual-love-lee-min-ho-mxxgvgwk0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "shin-hae-sun",
+        "name": "Shin Hae Sun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-dash-actor-mxxiyabe1.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-jun-han",
+        "name": "Kim Jun Han",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-dash-actor-mxxiz78b2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "park-gyu-young",
+        "name": "Park Gyu Young",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-virtual-love-park-gyu-young-mxxk970q0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "xu-ruo-han",
+        "name": "Xu Ruo Han",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-love-you-as-love-life-xu-ruo-han-mxydbuu11.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "dylan-wang",
+        "name": "Dylan Wang",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-love-you-as-love-life-dylan-wang-mxydcrsn2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "bae-suzy",
+        "name": "Bae Suzy",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-portraits-of-delusion-bae-suzy-mxydnm510.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-seon-ho",
+        "name": "Kim Seon Ho",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-my-ghostly-running-mate-kim-seon-ho-mxzuseyu4.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "cha-seung-won",
+        "name": "Cha Seung Won",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-r-p-m-retired-personnel-management-cha-seung-won-mxylow221.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-do-hoon",
+        "name": "Kim Do Hoon",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-r-p-m-retired-personnel-management-kim-do-hoon-mxylphaa2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jeon-so-young",
+        "name": "Jeon So Young",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-r-p-m-retired-personnel-management-jeon-so-young-mxylqoo53.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "zoa",
+        "name": "Zoa",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-r-p-m-retired-personnel-management-zoa-mxylr1wc4.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-ji-hoon",
+        "name": "Kim Ji Hoon",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-hometown-amor-kim-ji-hoon-mxyn3k960.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "park-ju-hyun",
+        "name": "Park Ju Hyun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-hometown-amor-park-ju-hyun-mxyn41a31.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jo-jae-yun",
+        "name": "Jo Jae Yun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-hometown-amor-jo-jae-yun-mxyn5cpl2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kwak-shi-yang",
+        "name": "Kwak Shi Yang",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-hometown-amor-kwak-shi-yang-mxyn5sfn3.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-yoon-seok",
+        "name": "Kim Yoon Seok",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-my-ghostly-running-mate-kim-yoon-seok-mxzuufng5.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "ryu-kyung-soo",
+        "name": "Ryu Kyung Soo",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-my-ghostly-running-mate-ryu-kyung-soo-mxzuw40l6.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jeon-seok-ho",
+        "name": "Jeon Seok Ho",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-my-ghostly-running-mate-jeon-seok-ho-mxzuwl0m7.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "lee-jun-hyuk",
+        "name": "Lee Jun Hyuk",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-excitatio-lee-jun-hyuk-mxzvnnwg7.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "oh-ye-ju",
+        "name": "Oh Ye Ju",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-excitatio-oh-ye-ju-mxzvp3rc8.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "yoon-se-ah",
+        "name": "Yoon Se Ah",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-excitatio-yoon-se-ah-mxzvpxb29.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "ryu-da-in",
+        "name": "Ryu Da In",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-excitatio-ryu-da-in-mxzvqs5310.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "woo-mi-hwa",
+        "name": "Woo Mi Hwa",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-excitatio-woo-mi-hwa-mxzvse4h11.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "lee-seung-jun",
+        "name": "Lee Seung Jun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-excitatio-lee-seung-jun-mxzvt59z12.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-hee-ae",
+        "name": "Kim Hee Ae",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-gold-digger-kim-hee-ae-my01qg2i0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "steve-noh",
+        "name": "Steve Noh",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-gold-digger-steve-noh-my01r2m81.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-ji-eun",
+        "name": "Kim Ji Eun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-gold-digger-kim-ji-eun-my01s5f62.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "cha-hak-yeon",
+        "name": "Cha Hak Yeon",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-gold-digger-cha-hak-yeon-my01uwx13.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "park-soo-oh",
+        "name": "Park Soo Oh",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-gold-digger-park-soo-oh-my01xuji4.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jung-kyung-ho",
+        "name": "Jung Kyung Ho",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-synaptic-romance-jung-kyung-ho-my064oh01.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jeon-yeo-been",
+        "name": "Jeon Yeo Been",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-synaptic-romance-jeon-yeo-been-my06519x2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "choi-dae-hoon",
+        "name": "Choi Dae Hoon",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-synaptic-romance-choi-dae-hoon-my0662av3.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kang-mal-geum",
+        "name": "Kang Mal Geum",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-synaptic-romance-kang-mal-geum-my066f494.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "choi-woo-jin",
+        "name": "Choi Woo Jin",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-synaptic-romance-choi-woo-jin-my06766j5.jpg",
+        "gallery": []
+      }
+    ],
+    "news.json": [
+      {
+        "slug": "crash-2-complete-episode-1-12-ratings",
+        "title": "📊 Crash 2 – Complete Episode 1–12 Ratings!",
+        "date": "2026-12-23",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "ENA’s action-packed drama has officially concluded its 12-episode run! Here’s the complete Nielsen Korea viewership breakdown:\n\n📈 Nationwide & Seoul Ratings:\n\nEp 1: 2.8% & 2.4%\nEp 2: 3.7% & 3.2%\nEp 3: 3.6% & 2.9%\nEp 4: 4.4% & 3.6%\nEp 5: 3.6% & 3.2%\nEp 6: 4.4% & 4.0%\nEp 7: 3.6% & 3.3%\nEp 8: 4.0% & 3.6%\nEp 9: 3.7% & 3.1%\nEp 10: 4.3% & 4.0%\nEp 11: 4.1% & 3.4%\nEp 12: 4.0% & 3.4%\n\n🏆 Highest Nationwide: 4.4% | Highest Seoul: 4.0%\n\n#Crash2 #Crash2Ep12 #kdramaratings #KDramaUpdates",
+        "image": "images/news-crash-2-complete-episode-1-12-ratings-mxzogg3x0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "time-magazine-s-no-1-k-dramas-of-the-year-2024-2026",
+        "title": "🏆 TIME MAGAZINE’S NO. 1 K-DRAMAS OF THE YEAR (2024–2026)! 😍🔥",
+        "date": "2026-12-23",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Three consecutive years, three unforgettable dramas, and three remarkable stories that captured viewers’ hearts! ❤️\n\n⭐️ 1. 2024 — Lovely Runner\nStarring Byeon Woo-seok and Kim Hye-yoon, this romantic fantasy follows Im Sol, a devoted fan who travels back in time to change the fate of her favourite star, Ryu Sun-jae. A beautiful journey of love, destiny, and second chances.\n\n⭐️ 2. 2025 — When Life Gives You Tangerines\nStarring IU and Park Bo-gum, this heartfelt drama follows Ae-sun and Gwan-sik through decades of life on Jeju Island, exploring family, dreams, love, and resilience.\n\n⭐️ 3. 2026 — 100 Days of Deception\nStarring Kim Yoo-jung and Park Jin-young, this historical spy romance follows an undercover mission in Japanese-occupied Joseon, where unexpected feelings complicate everything.\n\nThree years, three No. 1 titles! Congratulations to all the casts and production teams! 👏❤️\n\n#LovelyRunner #WhenLifeGivesYouTangerines #100DaysOfDeception #TIME #KDrama2026 #KDramaUpdates",
+        "image": "images/news-time-magazine-s-no-1-k-dramas-of-the-year-2024-2026-mxznvqkq0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "100-days-of-deception-crowned-no-1-on-time-magazine-s-top-10-k-dramas-of-2026",
+        "title": "🏆 “100 DAYS OF DECEPTION” CROWNED NO. 1 ON TIME MAGAZINE’S TOP 10 K-DRAMAS OF 2026! 😍🔥",
+        "date": "2026-12-23",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Kim Yoo-jung and Park Jin-young’s hit drama has claimed the top position on TIME Magazine’s annual list of the best Korean dramas of 2026! 🎉❤️\n\nThe series leads an impressive lineup of ten productions that captured viewers’ attention with memorable performances, compelling stories, and outstanding entertainment.\n\n⭐ TIME Magazine’s Complete Top 10:\n\n1. 100 Days of Deception — Kim Yoo-jung & Park Jin-young\n2. The Affair Was Just the Beginning — Kim Hye-soo & Jo Woo-jin\n3. The Legend of the Kitchen Soldier — Park Ji-hoon & Yoon Kyung-ho\n4. Four Hands, Two Sonatas — Song Kang & Lee Jun-young\n5. *A Bonafide ****** — Gong Hyo-jin & Jung Jun-won\n6. The East Palace — Nam Joo-hyuk & Roh Yoon-seo\n7. In Your Radiant Season — Lee Sung-kyung & Chae Jong-hyeop\n8. Can This Love Be Translated? — Kim Seon-ho & Go Youn-jung\n9. Teach You a Lesson — Kim Mu-yeol & Lee Sung-min\n10. Love in Disguise — Im Si-wan & Seol In-ah\n\nA huge congratulations to the cast, crew, and production team of 100 Days of Deception for this incredible recognition! 👏❤️\n\n#100DaysOfDeception #KimYooJung #ParkJinYoung #TIMEMagazine #BestKDramas2026 #KDrama",
+        "image": "images/news-100-days-of-deception-crowned-no-1-on-time-magazine-s-top-10-k-dramas-of-2026-mxzngpty0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "ailee-and-choi-si-hun-part-ways-after-20-months-of-marriage",
+        "title": "💔 AILEE AND CHOI SI-HUN PART WAYS AFTER 20 MONTHS OF MARRIAGE.",
+        "date": "2026-12-22",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Singer Ailee and Single’s Inferno star Choi Si-hun have reportedly ended their marriage by mutual agreement. The couple tied the knot in April 2025 and previously shared glimpses of their newlywed life, including their IVF journey. Ailee also addressed pregnancy rumours in June 2026.\n\nIn a message posted on her fan cafe, Ailee revealed that they had decided to end their relationship as a married couple while continuing to support each other’s futures. She explained that the decision followed lengthy discussions and careful consideration.\n\nHer agency also confirmed that the divorce was finalized through mutual agreement, with both respecting each other’s opinions.\n\nWishing both of them peace and happiness as they begin separate chapters. ❤️\n\n#Ailee #ChoiSiHun #SinglesInferno #KoreanEntertainment #CelebrityNews #KDramaUpdates",
+        "image": "images/news-ailee-and-choi-si-hun-part-ways-after-20-months-of-marriage-mxyabsoi0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "song-hye-kyo-retains-no-1-in-december-22-fundex-drama-performer-buzz-rankings",
+        "title": "👑 SONG HYE KYO RETAINS NO. 1 IN DECEMBER 22 FUNdex DRAMA PERFORMER BUZZ RANKINGS! 🔥👏",
+        "date": "2026-12-22",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Song Hye Kyo continues her winning streak, securing the top position for the second consecutive week with an impressive buzzworthiness score of 8.39%, up 3.50% from the previous week!\n\nHer Tantara co-star Gong Yoo follows closely at No. 2 with 6.10%, recording a 2.24% increase. Both leading stars are enjoying another strong week of audience attention! \n\n🌟 Complete Top 10 Drama Performer Buzzworthiness Rankings – December 22:\n\n1. Song Hye Kyo – 8.39% (+3.50%)\n2. Gong Yoo – 6.10% (+2.24%)\n3. Jang Na-ra – 3.96% (-0.48%)\n4. Kim Seol-hyun – 3.86%\n5. Kim Woo-bin – 3.27% (-1.15%)\n6. Kwon Hae-hyo – 2.28%\n7. Cha Seung-won – 2.04%\n8. Kim Hye-yoon – 1.97% (-0.22%)\n9. Bae Suzy – 1.69%\n10. Ahn Jae-hong – 1.64%\n\nCongratulations to all the stars making this week's Top 10! 🎉\n\n#FUNdexData #KDramaActors #KActors\n#WeeklyKDramaUpdates #SongHyeKyo #GongYoo #Tantara #KoreanActors",
+        "image": "images/news-song-hye-kyo-retains-no-1-in-december-22-fundex-drama-performer-buzz-rankings-mxy7mfiy0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "four-powerhouses-one-crown-the-2026-sbs-drama-awards-daesang-nominees-have-offi",
+        "title": "🏆🔥 FOUR POWERHOUSES, ONE CROWN! THE 2026 SBS DRAMA AWARDS DAESANG NOMINEES HAVE OFFICIALLY BEEN REVEALED! 😍❤️",
+        "date": "2026-12-21",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "\nThe competition for the prestigious Grand Prize is getting intense as four outstanding stars compete for one of the biggest honours in Korean television! Each nominee delivered an unforgettable performance, leaving a remarkable impact on viewers throughout 2026.\n\n🌟 MEET THE FOUR DAESANG NOMINEES:\n\n1. #LimJiYeon – #MyRoyalNemesis (Brave New World)\n\nLim Ji-yeon impressed audiences with her exceptional dual portrayal of a modern actress possessed by a Joseon-era villainess. Her performance helped the series achieve an impressive 11.8% nationwide rating and reach No. 1 on Netflix’s Global Non-English chart.\n\n2. #SoJiSub – #AgentKimReactivated (Manager Kim)\n\nCombining intense action with emotional fatherhood themes, So Ji-sub led his drama to a remarkable 27.1% peak nationwide rating, while maintaining a strong international presence on Netflix.\n\n3. #KimJiWon – #DoctorX: Age of the White Mafia\n\nKim Ji-won captivated viewers as a brilliant surgeon challenging corruption in the medical world. Her performance helped the drama reach 19.5% nationwide ratings and gain international recognition.\n\n4. #JangNaRa – #GoodPartner2\n\nReturning as divorce attorney Cha Eun-kyung, Jang Na-ra delivered another compelling performance, helping the sequel achieve an impressive 18.4% peak nationwide rating. After winning the Daesang in 2024 for Season 1, she is once again a strong contender!\n\n📺 AWARDS CEREMONY: December 31, 2026, at 8:50 PM KST.\n\n⭐ Fan voting for categories such as Best Couple remains open on the official SBS website until December 24 at 11:59 PM KST.\n\nFour incredible performances, but only one Daesang winner!\n\nWHO DESERVES TO TAKE HOME THE GRAND PRIZE THIS YEAR? 🏆🔥\n\n#SBSDramAwards2026 #LimJiYeon #SoJiSub #KimJiWon #JangNaRa #KDrama",
+        "image": "images/news-four-powerhouses-one-crown-the-2026-sbs-drama-awards-daesang-nominees-have-offi-mxwv5uhi.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a",
+        "title": "🔥📊 K-Drama Ratings Update: Gift Hits a New Record, Love on the Menu Rebounds & Sword and Silence Reaches New Heights!",
+        "date": "2026-12-21",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "🔥📊 K-Drama Ratings Update: Gift Hits a New Record, Love on the Menu Rebounds & Sword and Silence Reaches New Heights!\n\nDecember 20 delivered an exciting night for Korean television, with four dramas recording impressive ratings improvements. According to Nielsen Korea, here are the latest nationwide and Seoul metropolitan results! 📈🏆\n\n1. Gift – New Series Record! 🏆\ntvN’s drama soared to 7.4% nationwide and 8.0% in Seoul with Episode 6, achieving new series highs in both regions and ranking No. 1 among cable programs in its time slot!\n\n2. Love On The Menu – Strong Comeback! \nKBS2’s Episode 41 climbed to 17.1% nationwide and 15.3% in Seoul, rising 0.9 percentage points nationwide and securing first place among weekend broadcasts.\n\n3. Sword And Silence – Double Ratings Record! ⚔️\nThe historical drama reached new series highs with Episode 12, recording 5.6% nationwide and 5.0% in Seoul, improving by 0.6 and 0.2 percentage points respectively.\n\n4  #SacredJewel – Impressive Rebound! ✨\nJTBC’s Episode 6 jumped to 5.6% nationwide and 5.4% in Seoul, gaining 1.2 percentage points nationwide and claiming No. 1 across all channels in its time slot.\n\n🔥 Four dramas, multiple milestones and an exciting ratings battle! Which performance impressed you most?\n\n#KDramaRatings #NielsenKorea #tvNDrama #KDramaUpdates #KBS2Drama #JTBCDrama #NielsenKorea #KDramaUpdates",
+        "image": "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq0ihx.jpg",
+        "gallery": [
+          "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq145x.jpg",
+          "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq14bh.jpg",
+          "images/news-k-drama-ratings-update-gift-hits-a-new-record-love-on-the-menu-rebounds-sword-a-mxwq14hs.jpg"
+        ]
+      },
+      {
+        "slug": "tencent-s-most-anticipated-chinese-dramas-of-2027",
+        "title": "🎬🔥 TENCENT'S MOST ANTICIPATED CHINESE DRAMAS OF 2027!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "The excitement for 2027 is already building as Tencent prepares an exciting lineup of upcoming C-dramas! From spectacular costume adventures and legendary stories to refreshing modern romances and gripping narratives, there's something for every drama lover to look forward to. ❤️✨\n\nHere are nine titles generating excitement:\n\n1. #TheInfinite10Days\n2. #TheWayYouComeBack\n3. #TheLegendOfLuXiaofeng\n4. #EmpressReborn\n5. #TheRoadToGlory\n6. #EndlessSummer\n7. #TheOne\n8. #BuRangJianShan\n9. #WishYouAllTheBest\n\nWith so many promising titles on the horizon, 2027 could be another exciting year for C-drama fans!\n\n👀 Which drama are you adding to your must-watch list?\n\n#TencentDrama #ChineseDrama #CDrama2027 #UpcomingCDrama #CDramaUpdates #DramaWatchlist",
+        "image": "images/news-tencent-s-most-anticipated-chinese-dramas-of-2027-mxumknzf0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "lovestoryinthe1970s-wins-four-awards-at-the-2026-tencent-video-golden-penguin-a",
+        "title": "🏆🎉 #LoveStoryInThe1970s WINS FOUR AWARDS AT THE 2026 TENCENT VIDEO GOLDEN PENGUIN AWARDS!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "A huge congratulations to the entire team behind this beloved drama! ❤️👏 The series earned four prestigious honours, celebrating its popularity and the outstanding creativity of its production team.\n\n🏆 HERE ARE ITS FOUR WINS:\n\n1. Members' Favourite Drama of the Year\n2. Outstanding Director of the Year\n3. Outstanding Producer of the Year\n4. Best Editing of the Year\n\n✨ A fantastic achievement that recognizes the hard work and dedication behind the series. Congratulations to the cast, director, producers, editors, and everyone involved! 🥳\n\n#LoveStoryInThe1970s #TencentVideo #GoldenPenguinAwards #ChineseDrama #CDramaAwards #CDramaUpdates",
+        "image": "images/news-lovestoryinthe1970s-wins-four-awards-at-the-2026-tencent-video-golden-penguin-a-mxum9wmo.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "againstthecurrent-dominates-2026-with-8-golden-goose-honors-and-record-breaking",
+        "title": "🏆🔥 #AgainstTheCurrent DOMINATES 2026 WITH 8 GOLDEN GOOSE HONORS AND RECORD-BREAKING SUCCESS!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "What an incredible achievement! Starring #TanSongyun and #LiuXueyi, this acclaimed period drama emerged as the biggest winner at the 2026 #Tencent Video Golden Goose Honors, sweeping eight major awards across multiple categories! 🎉\n\n🏆 EIGHT MAJOR AWARDS\n\n1. Drama of the Year\n2. Annual Blockbuster Drama (shared with #ShineOnMe, #PursuitOfJade and #TheLead)\n3. Producer of the Year – Tang Panjing\n4. Adapted Screenwriters – Tong Hua & Xiao Lou\n5. Outstanding Directors – Huang Yingxiang & Chen Dan\n6. Best Styling – Liang Tingting\n7. Best Cinematography – Li Decheng\n8. Best Original Music – Chen Xi & Dong Dongdong\n\n📈 RECORD-BREAKING PERFORMANCE\n\nThe drama reached a peak Tencent Video heat index of 33,491, ranking No. 1 among 2026 dramas and No. 3 in platform history. It also topped the annual new-user acquisition and express-package sales charts, reaching 46.139 million at its peak.\n\nIts commercial success was equally impressive, with 195 advertisements across 29 brands. On Yunhe, it averaged 41.47 million views per episode and achieved a 46.6% peak market share.\n\n🌟 A MULTI-DIMENSIONAL SUCCESS\n\nFrom platform popularity and audience engagement to industry recognition, the series dominated multiple annual rankings. New Weekly also named it TV Drama of the Year.\n\n👏 Congratulations to #TanSongyun, #LiuXueyi, and the entire production team!\n\n#AgainstTheCurrent #GoldenGooseHonors #ChineseDrama #CDramaAwards #TencentVideo #CDramaUpdates",
+        "image": "images/news-againstthecurrent-dominates-2026-with-8-golden-goose-honors-and-record-breaking-mxultjll.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "shineonme-scores-four-major-wins-at-the-2026-golden-goose-honors",
+        "title": "🏆✨ #ShineOnMe SCORES FOUR MAJOR WINS AT THE 2026 GOLDEN GOOSE HONORS! 🎉",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "A huge congratulations to #SongWeilong, #ZhaoJinmai, and the entire team behind this hit modern romance drama! ❤️ The series celebrated an incredible year with four prestigious awards, recognizing excellence in writing, production, directing, and overall popularity.\n\n🏆 FOUR CONFIRMED AWARDS\n\n1. Screenwriter of the Year (Original) – #GuMan\n2. Producer of the Year – #YangXiaopei\n3. Director of the Year – #ChenZhoufei\n4. Hit Drama Series of the Year – #ShineOnMe\n\n📈 RECORD-BREAKING SUCCESS\n\nThe drama surpassed 30,000 popularity points on Tencent Video, becoming the only contemporary romance series on Tencent's 2026 hit-drama list to reach this milestone. It also reportedly set a new popularity record for a modern idol drama since 2024.\n\n🌟 Its achievements highlight the combined creativity and dedication of the entire team, from the original script to the final production.\n\n👏 Congratulations to #GuMan, #SongWeilong, #ZhaoJinmai, #YangXiaopei, and everyone behind this remarkable success!\n\n#ShineOnMe #GoldenGooseHonors #TencentVideo #ChineseDrama #CDramaAwards #CDramaUpdates",
+        "image": "images/news-shineonme-scores-four-major-wins-at-the-2026-golden-goose-honors-mxuls0pn0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "cheng-lei-wang-churan-just-close-co-stars-with-true-best-friend-energy",
+        "title": "🤝✨ CHENG LEI & WANG CHURAN: JUST CLOSE CO-STARS WITH TRUE BEST-FRIEND ENERGY!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Recent dating speculation surrounding #ChengLei and #WangChuran has sparked plenty of online discussion. However, no confirmed evidence establishes a romantic relationship between the two. Entertainment bloggers and industry sources reportedly clarified on December 8 that they developed a close friendship while working together.\n\n🔍 WHY THE RUMORS WERE CLARIFIED\n\nReports also claimed that paparazzi #LiuDachui spotted Cheng Lei returning directly to his agency after arriving in Beijing, without any reported private meeting. Both actors have also been described as single and focused on their careers.\n\n🎤 THEIR MEMORABLE SCREAM NIGHT MOMENTS\n\nAt the December 5 Scream Night, the pair celebrated winning Asia-Pacific Audience Favorite Actors of the Year for #HowDareYou?! They also performed a duet of \"One Life, One Thought\".\n\nFans loved Cheng Lei's thoughtful gestures, including helping Wang Churan with her chair and gown. Their hilarious livestream conversation about a funny incident during a flight also showed their comfortable friendship.\n\n💞 WHAT ABOUT FAN CLUES?\n\nInstagram follows, promotional posts, and livestream appearances have fueled fan discussions, but these moments are not proof of dating.\n\nSometimes, great chemistry simply means genuine friendship! \n\n#ChengLei #WangChuran #HowDareYou #ScreamNight #CDramaUpdates #CEent",
+        "image": "images/news-cheng-lei-wang-churan-just-close-co-stars-with-true-best-friend-energy-mxulms1q0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "pursuitofjade-scores-five-major-wins-at-the-2026-tencent-video-golden-penguin-a",
+        "title": "🏆🎉 #PursuitOfJade SCORES FIVE MAJOR WINS AT THE 2026 TENCENT VIDEO GOLDEN PENGUIN AWARDS!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "\nA huge congratulations to the entire team behind #PursuitOfJade for this incredible achievement! ❤️👏 The drama earned five prestigious honours, celebrating its popularity, creative excellence, and outstanding production across multiple categories.\n\n🏆 HERE ARE ITS FIVE MAJOR WINS:\n\n1. Hit Drama of the Year – #PursuitOfJade\n2. Director of the Year – Zeng Qingjie\n3. Producer of the Year – Liu Tao\n4. Best Original Music of the Year – Chen Xi & Dong Dongdong\n5. Best Cinematography of the Year – Li Decheng\n\n✨ From direction and production to music and cinematography, these awards highlight the dedication and creativity behind this successful series.\n\nCongratulations to the cast, crew, and everyone who made this achievement possible! 👏❤️\n\n#TencentVideo #GoldenPenguinAwards #ChineseDrama #CDramaAwards #CDramaUpdates",
+        "image": "images/news-pursuitofjade-scores-five-major-wins-at-the-2026-tencent-video-golden-penguin-a-mxulkzi0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "song-kang-kim-so-hyun-reunite-for-upcoming-romance-drama-white-scandal-on-mbc-a",
+        "title": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! ",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! ",
+        "related": [],
+        "body": "😍🔥 SONG KANG & KIM SO-HYUN REUNITE FOR UPCOMING ROMANCE DRAMA “WHITE SCANDAL” ON MBC AND DISNEY+! \n\nExciting news for K-drama fans! #SongKang and #KimSoHyun are officially heading toward another on-screen reunion with their upcoming romance drama White Scandal, which will air on MBC in South Korea, while Disney+ will handle its international distribution, according to The Korea Times.\n\nBased on a popular webtoon of the same name, the story follows Dan Yi-hyeok (Song Kang), a top actor and third-generation chaebol heir who wants to escape his family's succession battle.\n\nMeanwhile, Ji Eun-seol (Kim So-hyun) is a former child star whose promising career collapsed following an unfortunate incident. Their lives become unexpectedly connected when they enter a fake relationship to deceive the public. However, what begins as a carefully planned arrangement gradually develops into something deeper as hidden secrets and painful pasts resurface. 🥹✨\n\nThe project is particularly exciting because it reunites Song Kang and Kim So-hyun five years after their previous collaboration in Netflix's #LoveAlarm!\n\nDirected by Kim Cheol-gyu and written by Kim Ga-eun, White Scandal is among MBC's anticipated upcoming drama projects for 2027.\n\nWith a fake relationship, a complicated romance, buried secrets and two beloved stars sharing the screen again, this drama already has plenty of reasons to attract attention!\n\nAre you excited to see Song Kang and Kim So-hyun reunite? 😍🔥\n\n#WhiteScandal #SongKang #KimSoHyun #MBCDrama #DisneyPlus #KDrama2027",
+        "image": "images/news-song-kang-kim-so-hyun-reunite-for-upcoming-romance-drama-white-scandal-on-mbc-a-mxu0py85.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "2026-a-year-of-unexpected-celebrity-breakups-in-the-korean-entertainment-indust",
+        "title": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!",
+        "related": [],
+        "body": "💔🔥 2026: A YEAR OF UNEXPECTED CELEBRITY BREAKUPS IN THE KOREAN ENTERTAINMENT INDUSTRY!\n\n2026 has brought several heartbreaking relationship updates, as a number of beloved celebrity couples reportedly decided to go their separate ways. From relationships lasting over a decade to romances spanning several years, these announcements have left many fans surprised! 😢\n\n⭐ SIX CELEBRITY COUPLES WHO PARTED WAYS IN 2026:\n\n1. Sooyoung (Girls’ Generation) & Jung Kyung-ho – Reportedly ended their relationship in June after approximately 14 years together.\n\n2. IU & Lee Jong-suk – Reportedly parted ways in July after nearly four years of dating.\n\n3. Yoo Seung-ho & Lim Se-joo – Their reported breakup became known in October after approximately six years together.\n\n4. Lee Do-hyun & Lim Ji-yeon – Reportedly ended their three-year relationship in November.\n\n5. Kim Woo-seok & Kang Na-eon – Their agencies confirmed their breakup on December 17 after two years of dating.\n\n6. Jung Eun-chae & Kim Chung-jae – Their separation was confirmed on December 18 after three years together.\n\nFrom long-lasting relationships to relatively recent romances, each announcement brought its own share of surprise and emotional reactions from fans.\n\nAlthough relationships sometimes come to an end, we hope everyone involved finds happiness, peace and success in their next chapters. ❤️\n\nWhich breakup surprised you the most this year? 👀\n\n#KoreanCelebrities #CelebrityBreakups #IU #LeeJongSuk #KDrama #KEntertainment",
+        "image": "images/news-2026-a-year-of-unexpected-celebrity-breakups-in-the-korean-entertainment-indust-mxu0kd2t.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "top-10-highest-rated-netflix-k-dramas-of-2026-according-to-mydramalist-users",
+        "title": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️",
+        "date": "2026-12-19",
+        "category": "News",
+        "summary": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026, ACCORDING TO MYDRAMALIST USERS! 😍❤️\n\nKorean dramas have delivered another incredible year of entertainment, and #100DaysOfDeception has claimed the ultimate No. 1 position with an outstanding 9.2 rating! Starring #KimYooJung and #ParkJinYoung, the series has become the highest-rated Netflix K-drama of 2026 on MyDramaList's list! 👏✨\n\n⭐️ TOP 10 HIGHEST-RATED NETFLIX K-DRAMAS OF 2026:\n\n1. 100 Days of Deception – 9.2\n2. Teach You a Lesson – 9.0\n3. Bloodhounds Season 2 – 8.7\n4. Four Hands, Two Sonatas – 8.7\n5. Agent Kim Reactivated – 8.6\n6. We Are All Trying Here – 8.5\n7. The WONDERfools – 8.5\n8. Doctor X: Mafia in White – 8.4\n9. The East Palace – 8.4\n10. Can This Love Be Translated? – 8.4\n\nThese rankings are based on MyDramaList user ratings, celebrating the Korean series that received the strongest audience scores throughout the year.\n\nFrom gripping thrillers and emotional stories to unforgettable performances, this year's lineup showcases the incredible diversity of K-drama entertainment!\n\nCongratulations to all the talented casts and production teams! ❤️🎊\n\nWhich drama deserves the No. 1 spot in your opinion?\n\n#MyDramaList #NetflixKDrama #KDramaRankings ",
+        "image": "images/news-top-10-highest-rated-netflix-k-dramas-of-2026-according-to-mydramalist-users-mxu0hb8n0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "jung-eun-chae-and-kim-chung-jae-reportedly-end-their-three-year-relationship",
+        "title": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!",
+        "related": [],
+        "body": "💔👀 JUNG EUN-CHAE AND KIM CHUNG-JAE REPORTEDLY END THEIR THREE-YEAR RELATIONSHIP!\n\nSad news for fans as actress #JungEunChae and product designer and television personality #KimChungJae have reportedly gone their separate ways after three years of dating. 💔\n\nOn December 18, Jung Eun-chae’s agency, PROJECT HOSOO, confirmed the breakup, stating, “It’s true that they have broken up. They have agreed to root for one another’s futures.”\n\nThe couple began dating in 2023 and publicly acknowledged their relationship in March 2024.\n\nJung Eun-chae is known for her performances in The King: Eternal Monarch, #Pachinko, Anna and #FlexXCop2. Meanwhile, Kim Chung-jae gained recognition through his appearances on the popular variety show I Live Alone.\n\nAlthough their relationship has come to an end, we hope both find happiness and success in their future journeys. ❤️🫶\n\nWishing them both the very best!\n\n#JungEunChae #KimChungJae #KDrama #KoreanEntertainment #CelebrityNews #Pachinko",
+        "image": "images/news-jung-eun-chae-and-kim-chung-jae-reportedly-end-their-three-year-relationship-mxsi5ljk0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "100-days-of-deception-crowned-the-no-1-best-netflix-k-drama-of-2026-on-mydramal",
+        "title": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 100 DAYS OF DECEPTION CROWNED THE NO. 1 BEST NETFLIX K-DRAMA OF 2026 ON MYDRAMALIST! 😍❤️\n\ntvN’s #100DaysOfDeception has achieved another remarkable milestone, securing the top position on MyDramaList’s Best Netflix K-Dramas of 2026 list with an outstanding 9.2 rating! 👏✨\n\nSet in the 1930s during the Japanese occupation, the 16-episode series captivated viewers with its powerful combination of romance, espionage, suspense and emotional storytelling. Its compelling narrative, beautifully developed characters and unforgettable moments made it a standout drama of the year.\n\n#KimYooJung delivered an exceptional performance as Lee Ga-gyeong, also known as Geum Seo-hee, portraying a complex character filled with courage, strength and emotion. Meanwhile, #ParkJinYoung impressed audiences as Kim Tae-woong, bringing remarkable sincerity and depth to his role.\n\nTheir outstanding performances and captivating on-screen chemistry played a significant part in making the series so memorable. ❤️\n\nFrom its gripping storyline and emotional journey to its talented cast and unforgettable finale, the drama has clearly left a lasting impression on viewers.\n\n⭐ MYDRAMALIST RATING: 9.2/10\n\nThis No. 1 achievement is another wonderful recognition of the show's incredible success and the hard work of everyone involved.\n\nCongratulations to the entire cast, writer and production team! Truly well deserved! 🥹🏆🎉\n\n#100DaysOfDeception #KimYooJung #ParkJinYoung #MyDramaList #KDrama #NetflixKDrama",
+        "image": "images/news-100-days-of-deception-crowned-the-no-1-best-netflix-k-drama-of-2026-on-mydramal-mxsi42ly.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se",
+        "title": "📊 K-Drama Ratings Update: Nine To Six Drops, Happy Anding Ends & What A Boss Wants Sees Finale Boost! 🔥📉",
+        "date": "2026-12-18",
+        "category": "News",
+        "summary": "📊 K-Drama Ratings Update: Nine To Six Drops, Happy Anding Ends & What A Boss Wants Sees Finale Boost! 🔥📉",
+        "related": [],
+        "body": "📊 K-Drama Ratings Update: Nine To Six Drops, Happy Anding Ends & What A Boss Wants Sees Finale Boost! 🔥📉\n\nDecember 17 delivered mixed results for three Korean dramas! Here’s the latest Nielsen Korea ratings breakdown. 📺✨\n\n1. #NineToSix 📉\nEpisode 8 dropped to 3.3% nationwide and 2.9% in Seoul, falling 0.9 percentage points from its previous episode’s 4.2% peak.\n\n2. #HappyAnding 🏁\nThe tvN drama concluded with 1.2% nationwide and 1.3% in Seoul, finishing with a 1.3% average in both regions.\n\n3. #WhatABossWants 🎉\nThe MBN drama ended on a positive note, reaching 1.0% nationwide, up 0.2 percentage points.\n\nThree finales and updates, three different rating stories! 🔥\n\n#KDramaRatings #NielsenKorea #NineToSix #HappyAnding #WhatABossWants #KDramaUpdates\n\n\n\n",
+        "image": "images/news-k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se-mxsdhn0u.jpg",
+        "gallery": [
+          "images/news-k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se-mxsdhtjy.jpg",
+          "images/news-k-drama-ratings-update-nine-to-six-drops-happy-anding-ends-what-a-boss-wants-se-mxsdhtnt.jpg"
+        ]
+      },
+      {
+        "slug": "k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding",
+        "title": "🔥📊 K-Drama Ratings Update: Nine to Six, What a Boss Wants And Happy Anding 🏆📉",
+        "date": "2026-12-17",
+        "category": "Ratings ",
+        "summary": "🔥📊 K-Drama Ratings Update: Nine to Six, What a Boss Wants And Happy Anding 🏆📉",
+        "related": [],
+        "body": "🔥📊 K-Drama Ratings Update: Nine to Six Hits a New High, While What a Boss Wants Slips Further! 🏆📉\n\nDecember 16 brought mixed ratings results for three ongoing K-dramas, according to Nielsen Korea! ✨\n\n🏆 Nine to Six emerged as the biggest winner, achieving a personal best of 4.2% nationwide and in Seoul with Episode 7, attracting approximately 761,000 viewers! 📈🔥\n\n📉 What a Boss Wants struggled with another decline, recording 0.8% nationwide with Episode 11, ahead of its highly anticipated finale.\n\n💫 Meanwhile, Happy Anding maintained stability with Episode 11, securing 1.2% nationwide and in Seoul, with approximately 255,000 viewers.\n\nThree dramas, three different ratings journeys! 👀🔥\n\n#NineToSix #WhatABossWants #HappyAnding #KDramaRatings #NielsenKorea #KDramaUpdates",
+        "image": "images/news-k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding-mxqzc1qz0.jpg",
+        "gallery": [
+          "images/news-k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding-g-mxqzc9gc1.jpg",
+          "images/news-k-drama-ratings-update-nine-to-six-what-a-boss-wants-and-happy-anding-g-mxqzc9k42.jpg"
+        ]
+      },
+      {
+        "slug": "top-10-most-viewed-korean-male-actors-on-wikipedia-in-2026",
+        "title": "🔥 TOP 10 MOST-VIEWED KOREAN MALE ACTORS ON WIKIPEDIA IN 2026! 👀🏆",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🔥 TOP 10 MOST-VIEWED KOREAN MALE ACTORS ON WIKIPEDIA IN 2026! 👀🏆",
+        "related": [],
+        "body": "🔥 TOP 10 MOST-VIEWED KOREAN MALE ACTORS ON WIKIPEDIA IN 2026! 👀🏆\n\nWhich Korean actor attracted the most public curiosity this year? Wikipedia page views offer an interesting glimpse into the stars audiences have been searching for, especially following their popular dramas, films and variety appearances! ❤️\n\n⭐️ TOP 10 RANKINGS\n\n1. Park Jin-young – 176,834 views\n2. Byeon Woo-seok – 175,149 views\n3. Park Ji-hoon – 130,901 views\n4. Heo Nam-jun – 121,239 views\n5. So Ji-woon – 100,585 views\n6. Lee Seo-jin – 100,240 views\n7. Park Bo-gum – 93,473 views\n8. Jeong Ji-hoon – 88,138 views\n9. Jung Hae-in – 87,866 views\n10. Kim Moo-yeol – 76,628 views\n\nPark Jin-young takes the crown, narrowly beating Byeon Woo-seok by just 1,685 views! 🔥\n\nIs this the ranking you expected? Which actor impressed you the most in 2026? ❤️\n\n#KDrama #ParkJinYoung #ByeonWooSeok #ParkJiHoon #KoreanActors #Wikipedia",
+        "image": "images/news-top-10-most-viewed-korean-male-actors-on-wikipedia-in-2026-mxqoqqv80.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "gallup-korea-s-2026-talent-of-the-year-the-complete-top-10-who-defined-korean-e",
+        "title": "Gallup Korea’s 2026 Talent of the Year: The Complete Top 10 Who Defined Korean Entertainment 🏆🔥",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "Gallup Korea’s 2026 Talent of the Year: The Complete Top 10 Who Defined Korean Entertainment 🏆🔥",
+        "related": [],
+        "body": "Gallup Korea’s 2026 Talent of the Year: The Complete Top 10 Who Defined Korean Entertainment 🏆🔥\n\nIn one of the most closely watched and respected annual rankings in the Korean entertainment industry, Gallup Korea has officially released the results of its 2026 “Talents Who Shined This Year” survey. Conducted from November 12 to December 2 among 1,753 respondents aged 13 and older across the nation (excluding Jeju Island), the open-ended poll invited participants to name up to two television actors who left the strongest impression throughout the year.\n\nThe results once again reaffirm a powerful truth about Korean audiences: they reward not only breakout performances and high-profile dramas, but also enduring star power, consistency, and the emotional connection that lasts long after the final episode airs. This year’s list features a compelling mix of record-breaking veterans, actresses in peak form, and exciting new entrants into the Top 10.\n\nHere is the complete ranking, along with the full story behind every name that shone brightest in 2026:\n\n1. Park Bo-gum – 11.6% 👑\n\nPark Bo-gum has once again written his name into the history books. Securing first place with 11.6%, he claims his third No. 1 victory in Gallup Korea’s Talent of the Year survey (2016, 2025, and 2026) — the most first-place finishes by any actor in the poll’s 20-year history. Even more remarkably, this marks his second consecutive year at the top.\n\nWhat makes this achievement truly extraordinary is the fact that Park Bo-gum released no new drama or film in 2026. The lasting emotional impact of his deeply loved performance in Netflix’s When Life Gives You Tangerines (폭싹 속았수다), combined with his warm, approachable presence on the variety show The Village Barber (and its continuation), proved more than enough to keep him at the forefront of public affection. From his unforgettable roles in Reply 1988 and Love in the Moonlight to his continued cultural influence, Park Bo-gum remains a rare kind of star who transcends trends and generations.\n\n2. Kim Ji-won – 10.1% 🌟\n\nKim Ji-won delivers her highest-ever ranking and emerges as the top actress of 2026. With 10.1% of the votes, she not only claims second place overall but also becomes the highest-ranked female talent on the list. Her consistency is nothing short of remarkable: she has now secured a position in the Top 3 for three consecutive years (3rd in 2024 with 8.9%, 3rd in 2025 with 4.4%, and 2nd in 2026 with 10.1%).\n\nThis year’s recognition was fueled by her powerful and nuanced portrayal of surgeon Gye Su-jeong in SBS’s medical thriller Doctor X: The Age of the White Mafia. Kim once again demonstrated her exceptional ability to convey strength, vulnerability, and quiet intensity, further cementing her reputation as one of Korea’s most reliable and captivating leading actresses. From the global phenomenon of Queen of Tears to her latest success, her upward trajectory shows no signs of slowing down.\n\n3. Kim Yoo-jung – 8.6% ❤️\n\nKim Yoo-jung continues her inspiring evolution from beloved child star to one of the most compelling leading actresses of her generation. Securing third place with 8.6%, she stands as one of the strongest performers of the year. Ten years after making history in 2016 — when, at just 17 years old, she ranked 4th for her role in Love in the Moonlight and became the first teenage actor to enter the Top 10 — she has climbed even higher.\n\nIn 2026, her dual impact was undeniable. Her intense transformation in Dear X and her compelling turn as a spy in 100 Days of Deception showcased her expanding range and emotional depth. Particularly impressive were her results among younger audiences: she ranked joint-first among respondents aged 13–18 (13%) and second among those aged 19–29 (16%) — the highest figures achieved by any actress in the overall Top 10 across both age groups. Kim Yoo-jung’s journey is a powerful story of growth, versatility, and lasting connection with viewers.\n\n4. Byeon Woo-seok – 7.3% 🔥\n\nByeon Woo-seok continues his impressive rise and solidifies his place among Korea’s most popular male stars. Earning 7.3% of the votes, he secures a strong fourth-place finish and returns to the Top 5. His Gallup journey reflects both meteoric success and resilience: he ranked 4th in 2024 (5.5%) on the back of the global phenomenon Lovely Runner, slipped to 7th in 2025 (2.9%), and has now climbed back with a notable increase in support.\n\nHis chemistry with IU in MBC’s romantic fantasy Perfect Crown, where he played Grand Prince Yi-an, kept him highly visible throughout the year and reinforced the devoted fanbase he has built since his breakout. Byeon Woo-seok’s ability to maintain strong public recognition speaks to both his on-screen charm and his growing stature in the industry.\n\n 5. IU (Lee Ji-eun) – 6.4% ❤️\nIU secures her second consecutive Top 5 finish, ranking fifth with 6.4%. After an exceptional second-place result in 2025 (11.3%) driven by her dual role in When Life Gives You Tangerines, she remains firmly among the most recognized television talents of the year. In 2026, her performance as the determined and layered Seong Hui-ju in Perfect Crown opposite Byeon Woo-seok once again highlighted her natural acting ability and emotional authenticity.\n\nFew artists move as seamlessly between music and acting while maintaining such deep and consistent public affection. IU’s continued presence in the upper ranks is a testament to her unique position in Korean entertainment.\n\n6. So Ji-sub – 6.3% 💪\n\nVeteran actor So Ji-sub continues to command both respect and popularity, securing sixth place with 6.3%. His performance in the SBS drama Manager Kim delivered the steady charisma, quiet intensity, and screen authority that fans have long admired. In an industry that often prioritizes the newest faces, So Ji-sub’s strong showing proves that experience, presence, and genuine connection with audiences still carry significant weight.\n\n7. Shin Min-a – 4.8% 👏\n\nShin Min-a’s elegant screen presence and thoughtful role choices once again earned her a well-deserved place among the year’s most recognized talents. Ranking seventh with 4.8%, she was particularly noted for her work in The Remarried Empress, where her refined performance and emotional depth resonated with viewers. Shin Min-a consistently brings grace and substance to her projects, and her inclusion in the Top 10 reflects the steady admiration she continues to receive.\n\n8. Park Ji-hoon – 4.2% 🌟\n\nPark Ji-hoon makes a notable first appearance in the Gallup Korea Top 10, ranking eighth with 4.2%. Successfully transitioning from his idol roots into more substantial acting roles, he earned recognition for his energetic and committed performance in The Legend of Kitchen Soldier. This milestone marks an important step in his acting career and signals growing public appreciation for his versatility and dedication.\n\n9. Go Youn-jung – 3.4% 💖\nGo Youn-jung also enters the Top 10 for the first time, securing ninth place with 3.4%. Her luminous presence and steadily expanding filmography continue to capture attention. Appearances in projects such as Can This Love Be Translated? have helped solidify her rising status as one of the most promising and visually striking actresses of her generation. Her inclusion reflects both current momentum and strong future potential.\n\n10. Ju Ji-hoon – 2.6% \n\nJu Ji-hoon rounds out the Top 10 with 2.6%. Known for his intense screen presence and impressive range, he delivered another memorable performance in The Remarried Empress. Whether in high-stakes thrillers or character-driven dramas, Ju Ji-hoon consistently leaves a lasting impression, and his place on this year’s list reaffirms his status as a reliable and compelling force in Korean television and film.\n\nFrom Park Bo-gum’s historic third No. 1 finish and Kim Ji-won’s career-best ranking, to Kim Yoo-jung’s decade-spanning growth and the exciting first-time entries of Park Ji-hoon and Go Youn-jung, the 2026 Gallup Korea Talent of the Year list offers a rich portrait of the current Korean entertainment landscape.\n\nIt celebrates consistency and longevity alongside fresh breakthroughs, proving that true connection with audiences remains the most powerful measure of success. These ten talents did more than appear on screen in 2026 — they left an imprint that the public clearly remembered, appreciated, and celebrated.\n\nWho left the strongest impression on you this year? Share your favorite in the comments. 👀❤️\n\n#GallupKorea2026 #TalentOfTheYear #ParkBoGum #KimJiWon #KimYooJung #KDramaStars",
+        "image": "images/news-gallup-korea-s-2026-talent-of-the-year-the-complete-top-10-who-defined-korean-e-mxq2di7i.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "iu-secures-her-second-consecutive-top-5-finish-in-gallup-korea-s-2026-talent-of",
+        "title": "🏆🔥 IU SECURES HER SECOND CONSECUTIVE TOP 5 FINISH IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆🔥 IU SECURES HER SECOND CONSECUTIVE TOP 5 FINISH IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 IU SECURES HER SECOND CONSECUTIVE TOP 5 FINISH IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️\n\n#IU continues to shine among South Korea’s most recognized television talents, securing 5th place with 6.4% of the votes in Gallup Korea’s 2026 annual survey! 👏✨\n\nThis year, she earned recognition for her performance as Seong Hui-ju in MBC’s romantic fantasy drama #PerfectCrown, starring alongside #ByeonWooSeok. Her portrayal of a determined heiress showcased another memorable side of her acting talent and further strengthened her presence on television.\n\nLooking back, IU achieved an even higher position in 2025, ranking 2nd with an impressive 11.3% of the votes following her widely praised dual portrayal of Oh Ae-sun and Yang Geum-myeong in Netflix’s #WhenLifeGivesYouTangerines.\n\n⭐ **HER GALLUP KOREA JOURNEY :\n\n🏆 2025 – 2nd place (11.3%)\n\n🏆 2026 – 5th place (6.4%)\n\nAlthough her ranking has shifted this year, maintaining a position in the prestigious Top 5 for two consecutive years is an impressive achievement!\n\nFrom her unforgettable performances to her continued recognition, IU has once again demonstrated her lasting popularity and versatility as an actress.\n\nHer journey proves that her connection with audiences remains incredibly strong! ❤️\n\nTwo consecutive years in the Top 5! Congratulations, IU! Wishing you even more success ahead! 🥹🎉\n\n#IU #LeeJiEun #GallupKorea2026 #TalentOfTheYear #KDrama #PerfectCrown\n\n",
+        "image": "images/news-iu-secures-her-second-consecutive-top-5-finish-in-gallup-korea-s-2026-talent-of-mxq1j0uj.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "byeon-woo-seok-secures-4th-place-in-gallup-korea-s-2026-talent-of-the-year-surv",
+        "title": "🏆🔥 BYEON WOO-SEOK SECURES 4TH PLACE IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆🔥 BYEON WOO-SEOK SECURES 4TH PLACE IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 BYEON WOO-SEOK SECURES 4TH PLACE IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️\n\n#ByeonWooSeok continues his impressive rise, earning 7.3% of the votes and securing a spot among South Korea’s five most recognized television talents of 2026! 👏\n\nHis latest achievement highlights his growing popularity and remarkable connection with audiences. Looking back at his journey, Woo-seok ranked 4th with 5.5% in 2024, following the massive success of tvN’s #LovelyRunner, where he captured hearts as the unforgettable Ryu Sun-jae.\n\nIn 2025, he secured 7th place with 2.9% of the votes, before making another impressive comeback this year!\n\nHis 2026 recognition further strengthens his position among Korea’s most popular television stars. His latest drama, #PerfectCrown, featuring IU alongside him as Grand Prince Yi-an, has also brought renewed attention to his acting career and growing on-screen presence. ❤️\n\n⭐ HIS GALLUP KOREA RANKING JOURNEY:\n\n🏆 2024 – 4th place (5.5%)\n\n🏆 2025 – 7th place (2.9%)\n\n🏆 2026 – 4th place (7.3%)\n\nClimbing back into the Top 5 with an impressive increase in votes is another major milestone!\n\nFrom the unforgettable Ryu Sun-jae to his latest projects, Byeon Woo-seok continues to win hearts and strengthen his place in the Korean entertainment industry.\n\nCongratulations, Woo-seok! Another well-deserved achievement! 🎉\n\n#ByeonWooSeok #GallupKorea2026 #TalentOfTheYear #KDrama #LovelyRunner #PerfectCrown\n",
+        "image": "images/news-byeon-woo-seok-secures-4th-place-in-gallup-korea-s-2026-talent-of-the-year-surv-mxq0y682.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-yoo-jung-makes-history-again-ranking-3rd-in-gallup-korea-s-2026-talent-of-t",
+        "title": "🏆😍 KIM YOO-JUNG MAKES HISTORY AGAIN, RANKING 3RD IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆😍 KIM YOO-JUNG MAKES HISTORY AGAIN, RANKING 3RD IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥",
+        "related": [],
+        "body": "\n🏆😍 KIM YOO-JUNG MAKES HISTORY AGAIN, RANKING 3RD IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥\n\n#KimYooJung has achieved another incredible milestone, securing 3rd place overall with 8.6% of the votes and becoming the youngest actress in this year's Top 10! \n\nWhat makes this achievement even more special is her remarkable journey over the past decade. Back in 2016, at just 17 years old, she ranked 4th with 8.2% for her performance as Hong Ra-on in #LoveInTheMoonlight, becoming the first teenage actor to enter Gallup Korea’s Talent of the Year Top 10.\n\nTen years later, she has climbed even higher, earning recognition for her outstanding performances in #DearX as Baek Ah-jin and #100DaysOfDeception as Lee Ga-gyeong. Two contrasting characters, two memorable transformations, and another major career milestone! ❤️\n\nHer popularity among younger audiences is equally impressive!\n\n⭐ AGE-GROUP RESULTS :\n- Ages 13–18: 13%, tied for 1st place.\n- Ages 19–29: 16%, ranking 2nd.\n\nThese are the highest figures achieved by any actress in the overall Top 10 across both age groups!\n\nFrom a teenage sensation in 2016 to a Top 3 star in 2026, Kim Yoo-jung's journey reflects her incredible growth, versatility and lasting connection with audiences.\n\n**Ten years of talent, unforgettable performances and continued success!**\n\nCongratulations, Yoo-jung! You deserve every bit of this recognition! 🏆🎉\n\n#KimYooJung #GallupKorea2026 #TalentOfTheYear #KDrama #LoveInTheMoonlight #DearX\n\n",
+        "image": "images/news-kim-yoo-jung-makes-history-again-ranking-3rd-in-gallup-korea-s-2026-talent-of-t-mxq0wtqr.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "kim-ji-won-makes-history-with-her-highest-ever-ranking-in-gallup-korea-s-2026-t",
+        "title": "🏆😍 KIM JI-WON MAKES HISTORY WITH HER HIGHEST-EVER RANKING IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆😍 KIM JI-WON MAKES HISTORY WITH HER HIGHEST-EVER RANKING IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥",
+        "related": [],
+        "body": "🏆😍 KIM JI-WON MAKES HISTORY WITH HER HIGHEST-EVER RANKING IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! ❤️🔥\n\n#KimJiWon has achieved an outstanding milestone, securing 2nd place overall with 10.1% of the votes and becoming the highest-ranked actress on this year's prestigious list! 👏✨\n\nWhat makes this achievement even more special is her incredible consistency. Kim Ji-won has now maintained a position in Gallup Korea’s Top 3 for three consecutive years, proving her lasting popularity and strong connection with Korean audiences.\n\n⭐ HER REMARKABLE RANKING JOURNEY :\n\n🏆 2024 – 3rd place with 8.9%\n\n🏆 2025 – 3rd place with 4.4%\n\n🏆 2026 – 2nd place with 10.1%\n\nThis year marks a significant leap for the actress, as she moves up to her highest position yet, earning double-digit support and claiming the No. 1 spot among actresses! \n\nHer remarkable year was further highlighted by her powerful portrayal of Gye Soo-jung in SBS’s medical drama #DoctorXMafiaInWhite, where she once again showcased her impressive acting range and captivating screen presence.\n\nFrom her memorable performance in #QueenOfTears to her latest achievements, Kim Ji-won continues to strengthen her position as one of Korea's most celebrated actresses.\n\nThree consecutive years in the Top 3, and now a new personal record!\n\nCongratulations, Kim Ji-won! You truly deserve this recognition! 🏆🎉\n\n#KimJiWon #GallupKorea2026 #KDrama #TalentOfTheYear #QueenOfTears #DoctorXMafiaInWhite\n\n\n",
+        "image": "images/news-kim-ji-won-makes-history-with-her-highest-ever-ranking-in-gallup-korea-s-2026-t-mxq0igrh.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "park-bo-gum-makes-history-with-his-third-no-1-victory-in-gallup-korea-s-2026-ta",
+        "title": "🏆🔥 PARK BO-GUM MAKES HISTORY WITH HIS THIRD NO. 1 VICTORY IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "date": "2026-12-16",
+        "category": "News",
+        "summary": "🏆🔥 PARK BO-GUM MAKES HISTORY WITH HIS THIRD NO. 1 VICTORY IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️",
+        "related": [],
+        "body": "🏆🔥 PARK BO-GUM MAKES HISTORY WITH HIS THIRD NO. 1 VICTORY IN GALLUP KOREA’S 2026 TALENT OF THE YEAR SURVEY! 😍❤️\n\n#ParkBoGum has once again captured the hearts of Korean audiences, securing 1st place with an impressive 11.6% of the votes in Gallup Korea’s annual survey! 👏✨\n\nThis marks his third No. 1 victory, following his previous wins in 2016 and 2025. Even more remarkably, he has now entered the Top 5 seven times, demonstrating his extraordinary popularity and lasting influence.\n\n⭐ HIS IMPRESSIVE ACHIEVEMENT :\n\n🏆 2016 – No. 1\n\n🏆 2025 – No. 1\n\n🏆 2026 – No. 1\n\nHis latest victory is particularly special because he is the only actor in this year's Top 10 without a drama released in 2026!\n\nDespite having no new drama this year, Park Bo-gum continues to enjoy tremendous public recognition through his variety show The Village Barber and the lasting impact of his previous projects, especially #WhenLifeGivesYouTangerines.\n\nFrom his unforgettable performances in #Reply1988 and #LoveInTheMoonlight to his continued success, he has built an incredible connection with viewers across generations.\n\nThree No. 1 victories, seven Top 5 appearances, and another remarkable achievement! His popularity speaks for itself. \n\nCongratulations, Park Bo-gum! Truly well deserved! 🥹🏆🎉\n\n#ParkBoGum #GallupKorea2026 #TalentOfTheYear #KDrama #Reply1988 #WhenLifeGivesYouTangerines\n",
+        "image": "images/news-park-bo-gum-makes-history-with-his-third-no-1-victory-in-gallup-korea-s-2026-ta-mxq0gyv2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "double-victory-100-days-of-deception-and-kim-yoo-jung-top-tvn-s-2026-picks",
+        "title": "🏆 DOUBLE VICTORY! ‘100 DAYS OF DECEPTION’ AND KIM YOO-JUNG TOP tvN’S 2026 PICKS! 😍🔥",
+        "date": "2026-12-15",
+        "category": "News",
+        "summary": "🏆 DOUBLE VICTORY! ‘100 DAYS OF DECEPTION’ AND KIM YOO-JUNG TOP tvN’S 2026 PICKS! 😍🔥",
+        "related": [],
+        "body": "🏆 DOUBLE VICTORY! ‘100 DAYS OF DECEPTION’ AND KIM YOO-JUNG TOP tvN’S 2026 PICKS! 😍🔥\n\nA phenomenal achievement for Kim Yoo-jung and the entire team! 100 Days of Deception has been selected as tvN’s Drama of the Year 2026, securing first place with an impressive 42.8% of entertainment reporters’ votes in CJ ENM’s year-end survey. \n\nThe celebrations don’t stop there! Kim Yoo-jung has also been named the No. 1 Performer in tvN Dramas of 2026, receiving an outstanding 37.9% of the votes.\n\nHer portrayal of Lee Ga-gyeong captivated audiences with emotional depth, expressive acting and compelling character development. She brought the character’s complex emotions to life with remarkable nuance, showcasing her versatility and growth as an actress.\n\nHaving both the drama and its leading actress claim the top positions makes this recognition even more special. Their success reflects the lasting impression the series has made on tvN’s 2026 drama lineup.\n\nCongratulations to Kim Yoo-jung, Park Jin-young and the entire cast and production team! ❤️👏🏆\n\n#KimYooJung #ParkJinYoung #KDrama #100DaysOfDeception #tvN #KDramaLover\n\n",
+        "image": "images/news-double-victory-100-days-of-deception-and-kim-yoo-jung-top-tvn-s-2026-picks-mxoulynb2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "park-jin-young-claims-no-1-in-december-2026-actor-brand-reputation-rankings",
+        "title": "🏆 PARK JIN-YOUNG CLAIMS NO. 1 IN DECEMBER 2026 ACTOR BRAND REPUTATION RANKINGS! 😍🔥",
+        "date": "2026-12-15",
+        "category": "News",
+        "summary": "🏆 PARK JIN-YOUNG CLAIMS NO. 1 IN DECEMBER 2026 ACTOR BRAND REPUTATION RANKINGS! 😍🔥",
+        "related": [],
+        "body": "🏆 PARK JIN-YOUNG CLAIMS NO. 1 IN DECEMBER 2026 ACTOR BRAND REPUTATION RANKINGS! 😍🔥\n\nA fantastic achievement for Park Jin-young! The talented actor has secured the top position in the December 2026 Drama Actor Brand Reputation Rankings with an impressive index of 4,167,167! 🎉❤️\n\nAccording to the Korea Corporate Reputation Research Institute, Jinyoung recorded the highest Participation Index at 919,690 and Communication Index at 2,335,412 among the ranked actors.\n\nRising from No. 2 in November to No. 1 this month, his remarkable progress reflects the growing attention and positive engagement surrounding his name.\n\nHis captivating portrayal of Kim Tae-woong in tvN’s 100 Days of Deception has further highlighted his versatility, expressive acting and ability to bring memorable characters to life.\n\nThis latest recognition is another proud milestone in his acting journey and a wonderful reflection of the appreciation he continues to receive from viewers.\n\nCongratulations to Park Jin-young on this well-deserved No. 1 achievement! ❤️🏆\n\n#ParkJinYoung #100DaysOfDeception #BrandReputation #KDrama #KoreanActor #KDramaUpdates\n",
+        "image": "images/news-park-jin-young-claims-no-1-in-december-2026-actor-brand-reputation-rankings-mxoukdii1.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "2026-sbs-drama-awards-four-best-couple-nominees-revealed",
+        "title": "🏆 2026 SBS DRAMA AWARDS : FOUR BEST COUPLE NOMINEES REVEALED! 🔥😍",
+        "date": "2026-12-15",
+        "category": "News",
+        "summary": "🏆 2026 SBS DRAMA AWARDS : FOUR BEST COUPLE NOMINEES REVEALED! 🔥😍",
+        "related": [],
+        "body": "🏆 2026 SBS DRAMA AWARDS : FOUR BEST COUPLE NOMINEES REVEALED! 🔥😍\n\nThe excitement is building as the 2026 SBS Drama Awards officially announces its four Best Couple nominees! ❤️ From adorable romantic moments and playful arguments to natural chemistry and exciting character dynamics, these pairings have brought something special to their respective dramas.\n\n⭐️ BEST COUPLE NOMINEES\n\n1. Kim Hye-yoon & Lomon – No Tail to Tell 🦊\n\nKim Hye-yoon and Lomon bring an entertaining dynamic as Eun Ho, a free-spirited nine-tailed fox, and Kang Si-yeol, a world-class footballer. Their contrasting personalities create plenty of playful bickering, unexpected moments and sweet romantic interactions. Their chemistry adds a delightful charm to this fantasy romance, making their pairing especially enjoyable for viewers.\n\n2. Ahn Hyo-seop & Chae Won-bin – Sold Out on You 💕\n\nAs Matthew Lee, a hardworking farmer, and Dam Ye-jin, a successful home shopping host, the actors create a charming opposites-attract relationship. Their natural conversations, adorable exchanges and gradually growing affection bring warmth to the romantic storyline. Watching their different personalities come together makes their relationship one of the highlights of the drama.\n\n3. Lim Ji-yeon & Heo Nam-jun – *My Royal Nemesis ✨\n\nLim Ji-yeon and Heo Nam-jun showcase an engaging dynamic as Shin Seo-ri and Cha Se-gye. Their witty exchanges, playful tension and contrasting personalities bring plenty of entertainment to this fantasy romance. Their appealing on-screen chemistry makes their interactions memorable and keeps viewers invested in their story.\n\n4. Park Min-young & Yook Sung-jae – *Nine to Six ❤️\n\nPark Min-young and Yook Sung-jae are winning hearts as Kang Yi-ji and Han Sun-woo. Their natural interactions, charming moments and gradually developing romance bring a refreshing appeal to the ongoing drama. Viewers are looking forward to seeing how their relationship unfolds.\n\nThe 2026 SBS Drama Awards will take place on December 31, hosted by Shin Dong-yup, P.O and Jeon So-young. 🎉\n\n🔥 Which couple has your vote for Best Couple? Share your favourite pairing in the comments!\n\n#SBSDramaAwards #BestCouple #KimHyeYoon #ParkMinYoung #KDrama #KDramaAwards\n",
+        "image": "images/news-2026-sbs-drama-awards-four-best-couple-nominees-revealed-mxouczs50.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "xiao-zhan-s-small-town-remedy-achieves-a-historic-milestone",
+        "title": "🔥 XIAO ZHAN’S ‘SMALL TOWN REMEDY’ ACHIEVES A HISTORIC MILESTONE! 🏆❤️",
+        "date": "2026-12-15",
+        "category": "News",
+        "summary": "🔥 XIAO ZHAN’S ‘SMALL TOWN REMEDY’ ACHIEVES A HISTORIC MILESTONE! 🏆❤️",
+        "related": [],
+        "body": "🔥 XIAO ZHAN’S ‘SMALL TOWN REMEDY’ ACHIEVES A HISTORIC MILESTONE! 🏆❤️\n\nAnother remarkable achievement for #XiaoZhan! His medical drama #SmallTownRemedy has reportedly surpassed 1.2 billion effective views on Maoyan, making history as iQIYI’s first medical drama to cross the impressive 10,000 heat index milestone. 🎉\n\nAccording to performance figures shared on Weibo on December 13, 2026, the series reached a peak popularity score of 10,096 on iQIYI, securing its place in the platform’s prestigious Hall of Fame. The drama also reportedly accumulated more than one billion views on Lighthouse, further highlighting its impressive performance across major Chinese entertainment platforms.\n\n📺 IMPRESSIVE TELEVISION PERFORMANCE\n\nThe series also delivered strong results during its television broadcast on CCTV-8, recording:\n\n• Average viewership rating : 1.75%\n• Peak single-episode rating : 2.03%\n• Average market share : 9.96%\n\nThese figures add another significant achievement to the drama's growing list of accomplishments. Its performance across television and online platforms demonstrates its considerable reach among viewers.\n\n⭐ STRONG AUDIENCE RECEPTION\n\nBeyond its commercial success, Small Town Remedy also received encouraging audience scores on international and Chinese entertainment platforms.\n\n• Douban : 8.1 opening score\n• IMDb : 9.3 rating\n\nThese audience scores further reflect the positive reception reported across different viewing communities.\n\nFrom surpassing billion-view milestones to achieving a record-breaking popularity index on iQIYI, Small Town Remedy continues to attract attention with its impressive performance. Its achievements across Maoyan, Lighthouse, iQIYI, and CCTV-8 have made it one of the notable medical drama success stories highlighted in December 2026.\n\nFor #XiaoZhan, this is another exciting milestone to celebrate, while the drama's multi-platform performance gives fans plenty of reasons to feel proud! ❤️‍🔥\n\n👏 Congratulations to the cast and entire production team on this achievement!\n\n🩷🤍 If you enjoyed this update, don't forget to follow, share, like, or react! 🤍🩷\n\n#XiaoZhan #SmallTownRemedy #CDrama #iQIYI #ChineseDrama #DramaSuccess",
+        "image": "images/news-new-news-mxoua3b50.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "12-k-drama-actors-who-have-completed-their-military-service",
+        "title": "🎖️ 12 K-DRAMA ACTORS WHO HAVE COMPLETED THEIR MILITARY SERVICE! 💚🤍",
+        "date": "2026-12-15",
+        "category": "News",
+        "summary": "🎖️ 12 K-DRAMA ACTORS WHO HAVE COMPLETED THEIR MILITARY SERVICE! 💚🤍",
+        "related": [],
+        "body": "🎖️ 12 K-DRAMA ACTORS WHO HAVE COMPLETED THEIR MILITARY SERVICE! 💚🤍\n\nBehind their unforgettable performances and successful acting careers, these Korean stars have also completed an important chapter of their lives: mandatory military service! 🇰🇷✨\n\nHere are 12 popular K-drama actors and their enlistment and discharge dates.\n\n⭐️ ACTORS & THEIR MILITARY JOURNEYS\n\n1. Ji Chang-wook : Served from August 14, 2017, to April 27, 2019. ❤️\n\n2. Lee Min-ho : Served from May 12, 2017, to April 25, 2019.\n\n3. Song Kang : Served from April 2, 2024, to October 1, 2025.\n\n4. Park Hyung-sik : Served from June 10, 2019, to January 4, 2021.\n\n5. Lee Do-hyun : Served from August 14, 2023, to May 13, 2025.\n\n6. Gong Yoo : Served from January 14, 2008, to December 8, 2009.\n\n7. Hyun Bin : Served from March 7, 2011, to December 6, 2012.\n\n8. Lee Joon-gi : Served from May 3, 2010, to February 16, 2012.\n\n9. Song Joong-ki : Served from August 27, 2013, to May 26, 2015.\n\n10. Go Kyung-pyo : Served from May 21, 2018, to January 15, 2020.\n11. Ok Taecyeon : Served from September 4, 2017, to May 16, 2019.\n\n12. Ong Seong-wu : Served from April 17, 2023, to October 16, 2024.\n\nFrom romantic leads to action heroes, these actors have continued building memorable careers after completing their service. Their journeys remain a special part of their stories as entertainers. 🌟\n\n❤️ Which actor did you miss watching the most during his military service? Share your pick!\n\n#KDrama #JiChangWook #SongKang #GongYoo #KoreanActors #KDramaLovers\n",
+        "image": "images/news-12-k-drama-actors-who-have-completed-their-military-service-mxou0b260.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "a-tragic-loss-actress-zhao-zao-er-passes-away-at-just-26",
+        "title": "🕊️ A TRAGIC LOSS: ACTRESS ZHAO ZAO’ER PASSES AWAY AT JUST 26 💔",
+        "date": "2026-12-15",
+        "category": "News",
+        "summary": "🕊️ A TRAGIC LOSS: ACTRESS ZHAO ZAO’ER PASSES AWAY AT JUST 26 💔",
+        "related": [],
+        "body": "🕊️ A TRAGIC LOSS: ACTRESS ZHAO ZAO’ER PASSES AWAY AT JUST 26 💔\n\nThe Chinese entertainment industry is mourning the heartbreaking loss of short-drama actress #ZhaoZaoer, whose family officially announced her passing on December 15, 2026. According to the obituary, she died unexpectedly on October 31 following an accident while away from home. Her memorial service is scheduled for December 16 in her hometown of Xi’an, Shaanxi.\n\nAlthough she was only 26, Zhao had already built an impressive career and established herself as a familiar face among short-drama audiences.\n\n🎬 A TALENTED AND DEDICATED PERFORMER\n\nBorn on May 31, 2000, Zhao graduated from the Communication University of China in 2019. She had 12 years of training in ballet and Latin dance, demonstrating her dedication to performing arts from a young age.\n\nThroughout her career, she appeared in more than 60 vertical short dramas, including popular productions that reportedly surpassed one billion views, such as Zero-Degree Ambiguity and Who Says Divorce Is the End?\n\nShe also appeared in mainstream television productions. Her credits included the 2024 suspense series Regeneration, where she portrayed Wang Xue alongside Jing Boran, and Wanna Be (2025).\n\n💔 HER FINAL DAYS AND INDUSTRY REFLECTION\n\nOne particularly emotional detail shared in the reports is that Zhao was still interacting warmly with fans on social media just three days before her passing. She had also reportedly joked with a director friend about visiting Hengdian together for hotpot.\n\nHer sudden departure has prompted discussions online about the demanding filming schedules and intense working conditions experienced by young performers in the rapidly growing short-drama industry.\n\nBehind every performance is a person with dreams, dedication, and loved ones. Zhao's passing is a heartbreaking reminder of the importance of supporting the well-being of people working in entertainment.\n\n🕊️ Rest in peace, Zhao Zao’er. Her work and the memories she created on screen will remain with her audience. Deepest condolences to her family, friends, colleagues, and fans. 🙏\n\n#ZhaoZaoer #ChineseActress #ShortDrama #CDrama #EntertainmentNews #RestInPeace",
+        "image": "images/news-a-tragic-loss-actress-zhao-zao-er-passes-away-at-just-26-mxotvd5j1.jpg",
+        "gallery": [
+          "images/news-a-tragic-loss-actress-zhao-zao-er-passes-away-at-just-26-g-mxotv93w0.jpg"
+        ]
+      },
+      {
+        "slug": "xin-liao-zhai-december-16-premiere-six-stories",
+        "title": "Xin Liao Zhai: Six Supernatural Tales Set to Premiere on December 16",
+        "date": "2026-12-13",
+        "category": "Chinese Drama News",
+        "summary": "Zhang Miaoyi and Chang Huasen lead Tencent Video’s new fantasy anthology Xin Liao Zhai, featuring six stories inspired by classic Chinese supernatural folklore.",
+        "related": [],
+        "body": "Chinese fantasy fans have a new title to add to their December watchlist. Xin Liao Zhai (新聊斋), led by Zhang Miaoyi and Chang Huasen, is scheduled to premiere on December 16, 2026, with Tencent Video and WeTV listing the series for release.\n\nRather than telling one long story from beginning to end, the series is built around six separate supernatural story units: Mei Ren Shou, Su Qiu, Lu Pan, Nie Xiaoqian, Long Fei Xianggong and Xiao Xie. Each chapter introduces different characters and a new mystery, while the two leads connect the wider journey.\n\nThe drama takes inspiration from Pu Songling’s classic collection Strange Tales from a Chinese Studio. Its official trailer describes a world where humans, demons, gods and ghosts cross paths, while flowers, trees, birds and animals may also possess spirits. The stories explore the blurred line between human nature and the supernatural, and ask how good and evil can appear in unexpected forms.\n\nZhang Miaoyi plays Xi Yue, a fox spirit, while Chang Huasen plays Xia Feixue, a demon hunter. The announced ensemble includes Lin Yun, Ye Zuxin, Chen Yao, Yang Shize, Zhang Zhixi, Ma Wenyuan, Li Jiaqi, Chen Ruoxuan, He Shiyu, Gao Han, Song Zuer, Chen Xiaoyun, Zhang Chenxiao, Yang Xizi and Yang Yutong. Sha Weiqi is credited as chief director.\n\nOne familiar title among the six chapters is Nie Xiaoqian, a classic ghost story that has been adapted many times for screen. Its inclusion may especially interest viewers who enjoy Chinese folklore and supernatural romance.\n\nXin Liao Zhai is scheduled to premiere on December 16, 2026, on Tencent Video and WeTV. International availability and regional schedules may vary.\n\nWith six different tales, a folklore-inspired setting and a lead pairing at the centre of the series, Xin Liao Zhai offers a different format from a conventional single-plot costume drama. Which story unit are you most curious to watch?\n\nSource: Tencent Video and WeTV official promotional materials; cast and character details cross-checked against published drama listings.",
+        "image": "https://cdn.creativeclaw.co/u/e2c352e2/images/55ce24fa-dcdf-4415-a0b8-ab0c2305cee1.png",
+        "gallery": [],
+        "seoTitle": "Xin Liao Zhai Release Date, Cast and Six Stories – December 2026",
+        "seoDesc": "",
+        "cast": [
+          {
+            "name": "Zhang Miaoyi",
+            "role": "Xi Yue — fox spirit",
+            "photo": "https://cdn.creativeclaw.co/u/e2c352e2/images/ceaa3288-143e-44c6-aa77-9640be2125f7.jpg"
+          },
+          {
+            "name": "Chang Huasen",
+            "role": "Xia Feixue — demon hunter",
+            "photo": "https://cdn.creativeclaw.co/u/e2c352e2/images/6dd3467c-12a1-437a-8431-f966ae6806b3.jpg"
+          }
+        ],
+        "releaseDate": "16 December 2026",
+        "platform": "Tencent Video · WeTV"
+      },
+      {
+        "slug": "mbc-unveils-its-exciting-2027-k-drama-lineup",
+        "title": "MBC UNVEILS ITS EXCITING 2027 K-DRAMA LINEUP!",
+        "date": "2026-12-12",
+        "category": "News",
+        "summary": "MBC UNVEILS ITS EXCITING 2027 K-DRAMA LINEUP!",
+        "related": [],
+        "body": "🔥 MBC UNVEILS ITS EXCITING 2027 K-DRAMA LINEUP! 😍👑\n\nMBC is bringing eight upcoming productions featuring exciting star pairings and diverse stories across romance, action, medical, office, and historical genres!\n\n⭐ Here are the eight anticipated dramas:\n\n1. Law of the Line – Jang Ki-yong, Oh Jung-se\n2. Wed Thurs Fri – Shin Min-ah, Lee Jin-uk, Yoo Teo\n3. Mind Doctor – Kang Ha-neul, Kim Hye-jun\n4. The Wife – Kim Hee-sun, Go Soo\n5. t’s Just Business – Lee Sung-kyung, Kim Do-hoon\n6. The Palace Is Home to Dog Flowers – Park Eun-bin, Kim Jae-won\n7. Destroyer of Destruction – Lee Do-hyun, Jeon So-nee\n8. White Scandal – Song Kang, Kim So-hyun\n\nFrom second-chance romance and workplace rivalries to royal intrigue and thrilling action, this lineup has something for everyone! ❤️🔥\n\nWhich 2027 drama are you anticipating most?\n\n#MBC2027 #KDrama #SongKang #ShinMinAh #KDramaLineup #KDramaUpdates\n",
+        "image": "images/news-mbc-unveils-its-exciting-2027-k-drama-lineup-mxknpb4u1.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "from-child-star-to-daesang-winning-queen",
+        "title": "FROM CHILD STAR TO DAESANG-WINNING QUEEN",
+        "date": "2026-12-12",
+        "category": "News",
+        "summary": "FROM CHILD STAR TO DAESANG-WINNING QUEEN",
+        "related": [],
+        "body": "🏆 FROM CHILD STAR TO DAESANG-WINNING QUEEN! 😍❤️\n\nKim Yoo-jung began her entertainment journey in 2003 at just four years old, growing into one of Korea’s most beloved actresses. From Dong Yi and Moon Embracing the Sun to Love in the Moonlight, she captured hearts with her incredible talent.\n\nOver the years, she continued shining in Backstreet Rookie, Lovers of the Red Sky, My Demon*, *Dear X*, and *100 Days of Deception.\n\nNow, after more than two decades in the industry, she has won her first-ever Daesang – Actress of the Year (TV) at the 2026 Asia Artist Awards for portraying Lee Ga-gyeong! 🏆\n\nFrom childhood dreams to this extraordinary milestone, what a beautiful journey! Forever proud of Yoo-jung! \n\n#KimYooJung #100DaysOfDeception #AAA2026 #KoreanActress #KDrama #DaesangWinner\n",
+        "image": "images/news-from-child-star-to-daesang-winning-queen-mxkntofp2.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "the-lament-of-autumn-earns-another-exciting-recognition",
+        "title": "THE LAMENT OF AUTUMN EARNS ANOTHER EXCITING RECOGNITION! ",
+        "date": "2026-12-12",
+        "category": "News",
+        "summary": "THE LAMENT OF AUTUMN EARNS ANOTHER EXCITING RECOGNITION! ",
+        "related": [],
+        "body": "🏆 THE LAMENT OF AUTUMN EARNS ANOTHER EXCITING RECOGNITION! ❤️\n\nThe 2026 Weibo Annual Recommendations officially launched today, December 12, opening fan voting for the 2026 Weibo Netizens’ Favorite Drama of the Year! 🎉\n\nStarring #ChengLei and #XuRuohan, #TheLamentOfAutumn has secured a nomination in this prestigious category! 🌟 Another wonderful achievement for the drama, its talented cast, and dedicated production team.\n\nCongratulations to everyone involved! Wishing the series tremendous success in the upcoming voting! 🥰👏\n\n#TheLamentOfAutumn #ChengLei #XuRuohan #chinesedrama #CDrama #WeiboAnnualRecommendations",
+        "image": "images/news-the-lament-of-autumn-earns-another-exciting-recognition-mxkng90r0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "another-big-achievement-for-where-the-mask-ends",
+        "title": "ANOTHER BIG ACHIEVEMENT FOR WHERE THE MASK ENDS!",
+        "date": "2026-12-12",
+        "category": "News",
+        "summary": "ANOTHER BIG ACHIEVEMENT FOR WHERE THE MASK ENDS!",
+        "related": [],
+        "body": "🏆✨ ANOTHER BIG ACHIEVEMENT FOR WHERE THE MASK ENDS! ❤️\n\nCongratulations to #TianXiwei and #YanAn! 🎉 Their drama #WhereTheMaskEnds has officially been shortlisted for 2026 Weibo Netizens’ Favorite Drama of the Year at the prestigious 2026 Weibo Annual Recommendations! 🌟\n\nAnother wonderful recognition celebrating the drama's success and the hard work of its talented cast and production team. Wishing everyone involved even more achievements and exciting milestones ahead! 🔥👏\n\n#WhereTheMaskEnds #TianXiwei #YanAn #WeiboAnnualRecommendations #CDrama #ChineseDrama",
+        "image": "images/news-another-big-achievement-for-where-the-mask-ends-mxknd4860.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "9-must-watch-chinese-fantasy-romance-dramas-for-every-c-drama-fan",
+        "title": "9 MUST-WATCH CHINESE FANTASY ROMANCE DRAMAS FOR EVERY C-DRAMA FAN! ",
+        "date": "2026-12-12",
+        "category": "News",
+        "summary": "9 MUST-WATCH CHINESE FANTASY ROMANCE DRAMAS FOR EVERY C-DRAMA FAN! ",
+        "related": [],
+        "body": "🌸 9 MUST-WATCH CHINESE FANTASY ROMANCE DRAMAS FOR EVERY C-DRAMA FAN! ✨\n\nIf you love mythical kingdoms, breathtaking costumes, immortal heroes, and unforgettable love stories, these nine fantasy romances deserve a place on your watchlist! \n\n1. Love Between Fairy and Devil — #DylanWang & #EstherYu: An unlikely romance between a fairy and a feared devil lord.\n\n2. The Legend of Shen Li — #ZhaoLiying & #LinGengxin: A powerful goddess and mysterious hero find love among ancient gods.\n\n3. When Destiny Brings the Demon — #ArthurChen & #WangYinglu: A modern woman unexpectedly crosses paths with a sealed demon ancestor.\n\n4. Blossom in Darkness — #LiHongyi & #SunZhenni: Supernatural mysteries bring an unlikely duo together.\n\n5. Love in the Clouds — #HouMinghao & #LuYuxiao: Rivals enter a battle of wits that leads to romance.\n\n6. Till the End of the Moon — #LuoYunxi & #BaiLu: A heartbreaking love story across destinies.\n\n7. Ten Miles of Peach Blossoms — #YangMi & #MarkChao: An epic romance spanning thousands of years.\n\n8. Love and Redemption — #ChengYi & #YuanBingyan: Devotion survives countless lifetimes.\n\n9. The Starry Love — #ChenXingxu & #LiLandi: A bridal mix-up creates two magical romances.\n\nWhich fantasy drama is your all-time favourite? 🥰\n\n#CDramaRecommendations #FantasyRomance #ChineseDrama #CostumeDrama #Xianxia #CDramaFans",
+        "image": "images/news-9-must-watch-chinese-fantasy-romance-dramas-for-every-c-drama-fan-mxkn7qjw0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "k-drama-ratings-update-december-9-2026",
+        "title": "📊 K-DRAMA RATINGS UPDATE | DECEMBER 9, 2026 🇰🇷",
+        "date": "2026-12-10",
+        "category": "News",
+        "related": [],
+        "summary": "📊 K-DRAMA RATINGS UPDATE | DECEMBER 9, 2026 🇰🇷",
+        "body": "🔥📊 K-DRAMA RATINGS UPDATE | DECEMBER 9, 2026 🇰🇷✨\n\n📉 #WhatABossWants Episode 9 Holds Steady at 0.9% Nationwide!\n\nMBN’s Wednesday-Thursday drama What a Boss Wants recorded a nationwide household rating of 0.9% on December 9, according to Nielsen Korea.\n\n📊 Nationwide : 0.9% (No Change)\n📺 Seoul Metropolitan Area : Not Reported\n\nThe series maintained the same viewership figure as Episode 8, extending its challenging ratings run. Notably, Episode 9 marks its seventh consecutive episode below the 1% threshold. Can the upcoming episodes finally push the drama beyond this milestone? 👀\n\n\n✨📊 #HappyAnding Episode 9 Sees a Slight Nationwide Ratings Decline!\n\ntvN’s ongoing drama Happy Anding posted a nationwide rating of 1.2% and a Seoul metropolitan area rating of 1.3% on December 9, according to Nielsen Korea.\n\n📊 Nationwide : 1.2% (-0.1 percentage point)\n📺 Seoul Metropolitan Area : 1.3%\n\nAlthough the drama experienced a marginal 0.1 percentage-point decline compared with Episode 8, it continues to maintain its presence in the 1% ratings range for the fifth consecutive week. Despite the slight dip, its nationwide performance remains relatively stable. 📈💫\n\n\n\n🚀🔥 #NineToSix Episode 5 Matches Its Personal Best with 3.6% Nationwide!\n\nSBS’s Wednesday-Thursday office romance drama Nine to Six continues its impressive ratings performance. Its December 9 broadcast recorded a nationwide household rating of 3.6%, while the Seoul metropolitan area rating reached 3.7%, according to Nielsen Korea.\n\n📊 Nationwide : 3.6% (Personal Best)\n📺 Seoul Metropolitan Area : 3.7%\n\nMatching its premiere episode's nationwide viewership record, the drama has once again demonstrated its strong audience appeal. With its latest ratings holding at a personal best, Nine to Six continues to deliver a noteworthy performance in the Wednesday-Thursday drama lineup! 📈\n\n📌 Source : Nielsen Korea\n\n\n",
+        "image": "images/news-k-drama-ratings-update-december-9-2026-mxh21fsy.jpg"
+      },
+      {
+        "slug": "his-acting-was-so-convincing-even-his-own-kids-called-him-out",
+        "title": "HIS ACTING WAS SO CONVINCING, EVEN HIS OWN KIDS CALLED HIM OUT!",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "😂 HIS ACTING WAS SO CONVINCING, EVEN HIS OWN KIDS CALLED HIM OUT!\n\nThe actor recently shared a hilarious story about his family’s reaction to his role in 100 Days of Deception ! ❤️ While his wife praised his performance, his children had a completely different response.\n\nHis eldest revealed that classmates were discussing his character at school, while his younger child jokingly warned him after watching the drama with their grandmother. Their reactions prove just how believable his acting was! 👏\n\n#100DaysOfDeception #KDrama #KDramaUpdates #KoreanActor #BehindTheScenes #DramaMoments",
+        "image": "images/news-his-acting-was-so-convincing-even-his-own-kids-called-him-out-mxgi6ox2.jpg"
+      },
+      {
+        "slug": "top-10-tv-ott-dramas-generating-the-most-buzz",
+        "title": "🔥 TOP 10 TV & OTT DRAMAS GENERATING THE MOST BUZZ! 🏆",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": " FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "🔥 TOP 10 TV & OTT DRAMAS GENERATING THE MOST BUZZ! 🏆\n\nWhich dramas captured everyone's attention last week? Here are the Top 10 titles creating the biggest buzz across television and streaming platforms! 😍\n\n⭐ Weekly Buzz Rankings :\n\n1. Good Partner 2 (Ongoing)\n2. Sword & Silence (Ongoing)\n3. Gift (Ongoing)\n4. The Perfect Lie (Completed)\n5. Sacred Jewel (Ongoing)\n6. The Remarried Empress (Completed)\n7. The Blue Road (Completed)\n8. The Second Signal (Ongoing)\n9. Tantara (Upcoming)\n10. Love On The Menu (Ongoing)\n\nWhich drama deserves the No. 1 spot? ❤️\n\n#KDrama #DramaRankings #GoodPartner2 #Gift #KDramaBuzz #KoreanDramas",
+        "image": "images/news-top-10-tv-ott-dramas-generating-the-most-buzz-mxgi3w1v.jpg"
+      },
+      {
+        "slug": "five-stars-compete-for-apan-best-actor-award",
+        "title": "FIVE STARS COMPETE FOR APAN BEST ACTOR AWARD! ",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "🏆 FIVE STARS COMPETE FOR APAN BEST ACTOR AWARD! 😍🔥\n\nThe 2026 Danal APAN Star Awards have revealed five nominees for Top Excellence Actor (Mid-Length Drama), celebrating outstanding performances across Korean television!\n\n⭐ So Ji-sub – Agent Kim Reactivated, playing a former secret agent whose past resurfaces.\n\n⭐ Park Jin-young – 100 Days of Deception, portraying undercover agent Kim Tae-woong.\n\n⭐ Kim Mu-yeol – Teach You a Lesson, playing educational rights inspector Na Hwa-jin.\n\n⭐ Ji Sung – The Judge Returns and The Apartment Job, showcasing two very different characters.\n\n⭐ Heo Nam-jun – The Dream Life of Mr. Kim and My Royal Nemesis.\n\nThe ceremony will take place on December 23, 2026, at Sangmyung Art Center’s Gyedang Hall in Seoul.\n\nCongratulations to all five nominees! Who deserves the trophy? ❤️👏\n\n#APANStarAwards #SoJiSub #ParkJinYoung #KoreanActors #KDrama #AwardsSeason",
+        "image": "images/news-five-stars-compete-for-apan-best-actor-award-mxgh3g97.jpg"
+      },
+      {
+        "slug": "five-actresses-compete-for-apan-top-excellence-award",
+        "title": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! 😍🔥",
+        "date": "2026-12-09",
+        "category": "News",
+        "related": [],
+        "summary": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! ",
+        "body": "🏆 FIVE ACTRESSES COMPETE FOR APAN TOP EXCELLENCE AWARD! 😍🔥\n\nThe 2026 Danal APAN Star Awards have revealed five outstanding nominees for Top Excellence Actress (Mid-Length Drama)!\n\n⭐ Shin Hye-sun – The Art of Sarah and Filing for Love\n\n⭐ Kim Yoo-jung – Dear X and 100 Days of Deception\n\n⭐ Go Youn-jung – Can This Love Be Translated? and We Are All Trying Here\n\n⭐ Jin Ki-joo – Teach You a Lesson\n\n⭐ Lim Ji-yeon – My Royal Nemesis\n\nEach actress impressed audiences with distinctive characters and memorable performances across different genres. Now, all eyes are on the awards ceremony!\n\nThe event will take place on December 23, 2026, at Sangmyung Art Center’s Gyedang Hall in Seoul, with a live broadcast on tvN.\n\nCongratulations to all five nominees! ❤️👏\n\n#APANStarAwards #KimYooJung #GoYounJung #KoreanActresses #KDrama #AwardsSeason",
+        "image": "images/news-five-actresses-compete-for-apan-top-excellence-award-mxggyf0x.jpg"
+      },
+      {
+        "slug": "lee-chae-min-in-talks-for-new-rom-com-drama-drama-change",
+        "title": "LEE CHAE MIN IN TALKS FOR NEW ROM-COM DRAMA “DRAMA CHANGE”!",
+        "date": "2026-12-10",
+        "category": "News",
+        "related": [],
+        "summary": "LEE CHAE MIN IN TALKS FOR NEW ROM-COM DRAMA “DRAMA CHANGE”!",
+        "body": "😍🔥 LEE CHAE MIN IN TALKS FOR NEW ROM-COM DRAMA “DRAMA CHANGE”!\n\nAccording to MyDaily’s December 9 report, Lee Chae Min has received an offer to lead the upcoming romantic comedy, and his agency, VARO Entertainment, confirmed he is positively reviewing it.\n\nHe has been offered the role of Seo Hae Kang, a successful actor whose life takes an unexpected turn when a rookie screenwriter suddenly inhabits his body! 👀\n\nDirected by Jung Ji In (The Red Sleeve) and written by Yoo Ri Young, the series promises a fun mix of romance, comedy, and body-swapping chaos.\n\nFurther casting and broadcast details are yet to be announced! ❤️\n\n#LeeChaeMin #DramaChange #KDrama #KoreanActor #RomanticComedy #KDramaNews\n",
+        "image": "images/news-lee-chae-min-in-talks-for-new-rom-com-drama-drama-change-mxgiqko7.jpg"
+      },
+      {
+        "slug": "moonlight-over-hanok-street-ratings",
+        "title": "Moonlight Over Hanok Street hits a new viewer high",
+        "date": "2026-12-01",
+        "category": "Ratings",
+        "related": [],
+        "summary": "Sample article: the weekend romance keeps climbing.",
+        "body": "This is a sample article. Replace it with real news written by you, with the source named."
+      },
+      {
+        "slug": "best-dramas-of-2026-so-far",
+        "title": "10 best dramas of 2026 so far",
+        "date": "2026-11-25",
+        "category": "Lists",
+        "related": [],
+        "summary": "Sample article: our editors' picks for the year.",
+        "body": "This is a sample list article. Lists, reviews and recap posts bring steady search traffic. Write your own picks and reasons."
+      },
+      {
+        "slug": "park-ji-hoon-new-project",
+        "title": "Park Ji-hoon confirmed for Seoul Code Zero",
+        "date": "2026-11-18",
+        "category": "Casting",
+        "related": [],
+        "summary": "Sample article: the actor returns to action.",
+        "body": "This is a sample article about a fictional actor. Replace it with real casting news from official announcements."
+      },
+      {
+        "slug": "red-thread-promise-release-date",
+        "title": "Red Thread Promise sets January release",
+        "date": "2026-11-10",
+        "category": "Movies",
+        "related": [],
+        "summary": "Sample article: the romance film gets a date.",
+        "body": "This is a sample article. Replace it with your own reporting."
+      }
+    ],
+    "ratings.json": [
+      {
+        "slug": "signal-part-2-episode-7-maintains-its-no-1-time-slot-position",
+        "title": "📊🔥 Signal Part 2 Episode 7 Maintains Its No. 1 Time-Slot Position!",
+        "date": "2026-12-23",
+        "summary": "tvN’s thriller recorded 5.0% nationwide and 5.5% in the Seoul metropolitan area on December 22, 2026, according to Nielsen Korea.\n\n📈 Nationwide: 5.0% (up 0.1 percentage points)\n📈 Seoul: 5.5% (up 0.3 percentage points)\n\nThe drama maintained its top position in the Monday–Tuesday cable time slot, staying ahead of Crash 2’s finale. The highly anticipated series finale, Episode 8, is scheduled for December 28! 🏆\n\n#TheSecondSignalRatings #KDramaRatings\n#Signalpart2Episode7Ratings #NielsenKorea #KDramaUpdates\n",
+        "episodes": [
+          {
+            "drama": "Signal Part 2",
+            "episode": "7",
+            "nationwide": "5.0",
+            "seoul": "5.5"
+          }
+        ],
+        "image": "images/ratings-signal-part-2-episode-7-maintains-its-no-1-time-slot-position-mxzonnn90.jpg"
+      },
+      {
+        "slug": "crash2-fury-road-wraps-up-its-12-episode-run",
+        "title": "🏁🔥 Crash2 Fury Road Wraps Up Its 12-Episode Run!",
+        "date": "2026-12-23",
+        "summary": "ENA’s action-packed drama concluded on December 22, 2026, recording 4.0% nationwide and 3.4% in the Seoul metropolitan area, according to Nielsen Korea.\n\n📊 Nationwide: 4.0%\n📊 Seoul: 3.4%\n\nThe series achieved its highest nationwide rating of 4.4% in Episodes 4 and 6, while its Seoul peak reached 4.0% in Episodes 6 and 10. Although Season 2 opened stronger than Season 1, it couldn't surpass the original's 6.6% finale record.\n\n#Crash2 #ENADrama #KDramaRatings #NielsenKorea #KDramaUpdates\n",
+        "episodes": [
+          {
+            "drama": "Crash Season 2",
+            "episode": "12",
+            "nationwide": "4.0",
+            "seoul": "3.4"
+          }
+        ],
+        "image": "images/ratings-crash2-fury-road-wraps-up-its-12-episode-run-mxzojxhl0.jpg"
+      },
+      {
+        "slug": "signal-part2-episode-6-achieves-a-new-all-time-ratings-high",
+        "title": "📊✨ #SignalPart2 Sees a Slight Ratings Dip with Episode 6!",
+        "date": "2026-12-22",
+        "summary": "tvN’s thriller recorded 4.9% nationwide and 5.2% in the Seoul metropolitan area with Episode 6, aired December 21, 2026, according to Nielsen Korea.\n\n📈 Nationwide: 4.9%\n📈 Seoul: 5.2%\n\nRatings dipped from Episode 5’s series highs of 6.0% nationwide and 6.7% in Seoul. However, the drama bounced back with Episode 7, reaching 5.0% and 5.5%, respectively, ahead of its finale! 🔥\n\n#TheSecondSignal #tvNDrama #KDramaRatings #NielsenKorea #KDramaUpdates\n\n\n\n",
+        "episodes": [
+          {
+            "drama": "Signal Part 2",
+            "episode": "Episode 6",
+            "nationwide": "4.9",
+            "seoul": "5.2"
+          }
+        ],
+        "image": "images/ratings-signal-part2-episode-6-achieves-a-new-all-time-ratings-high-mxzo17od0.jpg"
+      },
+      {
+        "slug": "sword-and-silence-episode-11-ratings-nationwide-and-seoul",
+        "title": "Sword And Silence Episode 11 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "\n📊🔥 #SwordAndSilence Hits a New Seoul Ratings Record!\n\nThe K-drama recorded 5.0% nationwide and 4.8% in the Seoul metropolitan area with Episode 11, aired December 19, 2026, according to Nielsen Korea.\n\n\n📈 Nationwide : 5.0% (5th overall)\n\n📈 Seoul : 4.8% (4th overall, new series high)\n\n\nAlthough nationwide ratings dipped 0.1 percentage points from Episode 10, the drama remained in the 5% range for its fourth consecutive episode! ✨\n\n",
+        "episodes": [
+          {
+            "drama": "Sword And Silence",
+            "episode": "11",
+            "nationwide": "5.0",
+            "seoul": "4.8"
+          }
+        ],
+        "image": "images/ratings-sword-and-silence-episode-11-ratings-nationwide-and-seoul-mxvfjpoj0.jpg"
+      },
+      {
+        "slug": "love-on-the-menu-episode-40-ratings-nationwide-and-seoul",
+        "title": "Love On The Menu  Episode 40 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "\n🔥📊 #LoveOnTheMenu Remains No. 1 in Its Time Slot!\n\nKBS2’s hit weekend drama recorded 16.2% nationwide and 14.9% in the Seoul metropolitan area with Episode 40, aired December 19, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 16.2% (1st in its time slot)\n📈 Seoul : 14.9% (2nd overall)\n\nAlthough ratings dipped from Episode 39’s impressive 18.1% nationwide and 16.2% Seoul, the drama continues to attract strong viewership! 🏆\n\n",
+        "episodes": [
+          {
+            "drama": "Love On The Menu",
+            "episode": "40",
+            "nationwide": "16.2",
+            "seoul": "14.9"
+          }
+        ],
+        "image": "images/ratings-love-on-the-menu-episode-40-ratings-nationwide-and-seoul-mxvfbbk30.jpg"
+      },
+      {
+        "slug": "gift-kdrama-episode-5-ratings-nationwide-and-seoul",
+        "title": "Gift Kdrama Episode 5 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "🔥📊 #Gift Maintains Its No. 1 Position with Strong Saturday Ratings!\n\ntvN’s drama recorded 5.7% nationwide and an impressive 6.5% in the Seoul metropolitan area with Episode 5, aired December 19, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 5.7%\n📈 Seoul : 6.5%\n👥 Total Viewers: Approximately 1.333 million\n\nThe drama ranked No. 1 among all cable and general programming channels in its time slot, continuing its strong performance! 🏆\n",
+        "episodes": [
+          {
+            "drama": "Gift",
+            "episode": "Episode 5",
+            "nationwide": "5.7",
+            "seoul": "6.5"
+          }
+        ],
+        "image": "images/ratings-gift-kdrama-episode-5-ratings-nationwide-and-seoul-mxveuj1i0.jpg"
+      },
+      {
+        "slug": "good-partner-season-2-episode-10-ratings-nationwide-and-seoul",
+        "title": "Good Partner Season 2 Episode 10 Ratings Nationwide and Seoul ",
+        "date": "2026-12-20",
+        "summary": "🔥📈 #GoodPartner2 Makes a Powerful Ratings Comeback!\n\nSBS’s hit legal drama surged with Episode 10, aired December 19, 2026, recording 15.6% nationwide and 15.2% in Seoul, according to Nielsen Korea.\n\n📊 Nationwide : 15.6% (peak: 17.9%)\n📊 Seoul : 15.2%\n👥 2049 Rating : 4.7% (peak: 5.8%)\n\nThe drama ranked No. 1 among Saturday miniseries and weekly programs in the 20–49 demographic, rebounding from Episode 9’s 14.2%!\n\n",
+        "episodes": [
+          {
+            "drama": "Good Partner Season 2",
+            "episode": "10",
+            "nationwide": "15.6",
+            "seoul": "15.2"
+          }
+        ],
+        "image": "images/ratings-good-partner-season-2-episode-10-ratings-nationwide-and-seoul-mxvf0ns80.jpg"
+      },
+      {
+        "slug": "good-partner-2-episode-9-ratings-nationwide-and-seoul",
+        "episodes": [
+          {
+            "drama": "Good Partner Season 2",
+            "episode": "9",
+            "nationwide": "14.2%",
+            "seoul": "13.6%"
+          }
+        ],
+        "summary": "📊🔥 #GoodPartner2 Remains No. 1 Despite a Ratings Drop!\n\nSBS’s legal drama recorded 14.2% nationwide and 13.6% in Seoul with Episode 9, aired December 18, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 14.2% (peak: 15.6%)\n📈 Seoul : 13.6%\n👥 2049 Rating : 4.7% (peak: 5.78%)\n\nAlthough ratings fell from Episode 8’s season highs, the drama maintained No. 1 across all channels in its time slot and among weekly dramas! 🏆\n\n#GoodPartnerSeason2Ratings \n#KDramaRatings #NielsenKorea ",
+        "title": "Good Partner 2 Episode 9 Ratings Nationwide and seoul ",
+        "image": "images/ratings-good-partner-2-episode-9-ratings-nationwide-and-seoul-mxtxs0j60.jpg",
+        "date": "2026-12-19"
+      }
+    ],
+    "drafts.json": {
+      "titles": [],
+      "people": [],
+      "ratings": [],
+      "news": []
+    }
+  }
+}
