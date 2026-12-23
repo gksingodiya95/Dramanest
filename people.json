@@ -109,7 +109,7 @@
     "country": "",
     "born": "",
     "bio": "",
-    "photo": "images/cast-my-ghostly-running-mate-kim-seon-ho-mxzuseyu4.jpg",
+    "photo": "images/cast-portraits-of-delusion-kim-seon-ho-mxydo8ps1.jpg",
     "gallery": []
   },
   {
@@ -407,6 +407,72 @@
     "born": "",
     "bio": "",
     "photo": "images/cast-synaptic-romance-choi-woo-jin-my06766j5.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "chen-zhe-yuan",
+    "name": "Chen Zhe Yuan",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-chasing-dreams-chen-zhe-yuan-my0dud579.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "zhang-jing-yi",
+    "name": "Zhang Jing Yi",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-chasing-dreams-zhang-jing-yi-my0dv5oi10.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "liang-yong-qi",
+    "name": "Liang Yong Qi",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-chasing-dreams-liang-yong-qi-my0dwvfy11.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "lu-qi",
+    "name": "Lu Qi",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-chasing-dreams-lu-qi-my0dxj6n12.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "tania-chan",
+    "name": "Tania Chan",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-chasing-dreams-tania-chan-my0dz97i14.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "chen-cheng",
+    "name": "Chen Cheng",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-chasing-dreams-chen-cheng-my0e00t315.jpg",
     "gallery": []
   }
 ]

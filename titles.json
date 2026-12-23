@@ -1,5 +1,83 @@
 [
   {
+    "slug": "chasing-dreams",
+    "title": "Chasing Dreams",
+    "native": "梦花廷",
+    "alternativeTitle": "Flower in Novoland , Meng Hua Ting , Xie Luo etc.",
+    "type": "Drama",
+    "country": "China",
+    "status": "Upcoming",
+    "upcomingCategory": "C-Drama",
+    "release": "2027 - ?",
+    "premieresOn": "",
+    "year": 2027,
+    "episodes": 38,
+    "duration": "45 minutes ",
+    "network": "Tencent Video",
+    "screenwriter": "Xian Yu Ke",
+    "rating": null,
+    "director": "Yang Huan",
+    "genres": [
+      "Historical",
+      "Mystery",
+      "Romance",
+      "Fantasy"
+    ],
+    "watch": "WeTV (Subscription), TencentVideo  (Subscription)",
+    "cast": [
+      {
+        "person": "chen-zhe-yuan",
+        "role": "Main",
+        "character": "Tang Qian Zi",
+        "photo": "images/cast-chasing-dreams-chen-zhe-yuan-my0dud579.jpg"
+      },
+      {
+        "person": "zhang-jing-yi",
+        "role": "Main",
+        "character": "Ti Lan / Zi Zan",
+        "photo": "images/cast-chasing-dreams-zhang-jing-yi-my0dv5oi10.jpg"
+      },
+      {
+        "person": "liang-yong-qi",
+        "role": "Main",
+        "character": "Chu Zhong Xu",
+        "photo": "images/cast-chasing-dreams-liang-yong-qi-my0dwvfy11.jpg"
+      },
+      {
+        "person": "lu-qi",
+        "role": "Main",
+        "character": "Chu Ji Chang",
+        "photo": "images/cast-chasing-dreams-lu-qi-my0dxj6n12.jpg"
+      },
+      {
+        "person": "tania-chan",
+        "role": "Supporting",
+        "character": "Gong Ye",
+        "photo": "images/cast-chasing-dreams-tania-chan-my0dz97i14.jpg"
+      },
+      {
+        "person": "chen-cheng",
+        "role": "Supporting",
+        "character": "Gong Ye",
+        "photo": "images/cast-chasing-dreams-chen-cheng-my0e00t315.jpg"
+      }
+    ],
+    "synopsis": "Princess Ti Lan’s peaceful royal life is shattered overnight when a sudden coup forces her into an uncertain future. Blessed with the mysterious ability to foresee what lies ahead, she becomes known as the “Blind Songstress.” Fate brings her together with General Tang Qian Zhi, and an unexpected betrothal gradually blossoms into a deep and meaningful love.\n\nHowever, their happiness faces a dangerous threat when Prince Zhong Xu becomes obsessed with Ti Lan because she resembles his deceased consort. As political rivalries and war threaten the kingdom, Ti Lan must challenge destiny and fight for the love and future she refuses to surrender.\n\nSource: WeTV, Edit By DramaUpdates \n\n~~ Adapted from the novel \"Xie Luo\" (缬罗) by Xiao Ru Se (萧如瑟).\n\n",
+    "poster": "images/titles-new-titles-my0djuad0.jpg",
+    "gallery": [
+      "images/titles-chasing-dreams-g-my0dkbui1.jpg",
+      "images/titles-chasing-dreams-g-my0dkbxs2.jpg",
+      "images/titles-chasing-dreams-g-my0dkc183.jpg",
+      "images/titles-chasing-dreams-g-my0dkc6v4.jpg",
+      "images/titles-chasing-dreams-g-my0dkcav5.jpg",
+      "images/titles-chasing-dreams-g-my0dkcg06.jpg",
+      "images/titles-chasing-dreams-g-my0dkcpo7.jpg",
+      "images/titles-chasing-dreams-g-my0dkczu8.jpg"
+    ],
+    "thumb": "",
+    "hue": 159
+  },
+  {
     "slug": "synaptic-romance",
     "title": "Synaptic Romance",
     "native": "혹하는 로맨스",
