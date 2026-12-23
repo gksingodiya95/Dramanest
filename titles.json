@@ -1,5 +1,76 @@
 [
   {
+    "slug": "gold-digger",
+    "title": "Gold Digger",
+    "native": "골드디거",
+    "alternativeTitle": "Goldeu Digeo , 골드 디거",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "Jan 23, 2027 - Feb 28, 2027",
+    "premieresOn": "Saturday, Sunday",
+    "year": 2027,
+    "episodes": 12,
+    "duration": "70 minutes ",
+    "network": "jTBC",
+    "screenwriter": "Kang Eun Kyung, Sun Yeong",
+    "rating": null,
+    "director": "Im Hyun Wook",
+    "genres": [
+      "Thriller",
+      "Mystery",
+      "Romance",
+      "Melodrama"
+    ],
+    "watch": "",
+    "cast": [
+      {
+        "person": "kim-hee-ae",
+        "role": "Main",
+        "character": "Min Yeong Ju",
+        "photo": "images/cast-gold-digger-kim-hee-ae-my01qg2i0.jpg"
+      },
+      {
+        "person": "steve-noh",
+        "role": "Main",
+        "character": "Jung Jae Hui",
+        "photo": "images/cast-gold-digger-steve-noh-my01r2m81.jpg"
+      },
+      {
+        "person": "kim-ji-eun",
+        "role": "Supporting",
+        "character": "Seo Hyeon Seo [Yeong Ju’s eldest daughter]",
+        "photo": "images/cast-gold-digger-kim-ji-eun-my01s5f62.jpg"
+      },
+      {
+        "person": "cha-hak-yeon",
+        "role": "Supporting",
+        "character": "Seo Hyeon Cheol [Yeong Ju’s second son]",
+        "photo": "images/cast-gold-digger-cha-hak-yeon-my01uwx13.jpg"
+      },
+      {
+        "person": "park-soo-oh",
+        "role": "Supporting",
+        "character": "Seo Hyeon Min [Yeong Ju’s youngest son]",
+        "photo": "images/cast-gold-digger-park-soo-oh-my01xuji4.jpg"
+      }
+    ],
+    "synopsis": "Min Yeong Ju is a successful publishing company CEO whose keen instincts and creative vision have helped produce numerous bestselling books over the past decade. Intelligent, sophisticated, and deeply empathetic, she understands people exceptionally well. However, when confronted with injustice or something that challenges her principles, she reveals a completely different side — becoming firm, cold, and uncompromising in her decisions.\n\nOn the day of her 60th birthday, the wealthy divorcée finds herself alone until an unexpected encounter at an art museum changes her ordinary day. There, she meets Jung Jae Hui, a charming 33-year-old freelance designer whose striking appearance and irresistible personality leave a lasting impression. What begins as an unexpected meeting gradually opens the door to an intriguing new connection neither could have anticipated.\n\nSource: Naver, MyDramaList, Edit By DramaUpdates ",
+    "poster": "images/titles-gold-digger-my01ym0n5.jpg",
+    "gallery": [
+      "images/titles-gold-digger-g-my01zey86.jpg",
+      "images/titles-gold-digger-g-my01zf1d7.jpg",
+      "images/titles-gold-digger-g-my01zf4b8.jpg",
+      "images/titles-gold-digger-g-my020wbt9.jpg",
+      "images/titles-gold-digger-g-my020wff10.jpg",
+      "images/titles-gold-digger-g-my020wi711.jpg",
+      "images/titles-gold-digger-g-my0212yn12.jpg"
+    ],
+    "thumb": "",
+    "hue": 264
+  },
+  {
     "slug": "excitatio",
     "title": "Excitatio",
     "native": "각성",
