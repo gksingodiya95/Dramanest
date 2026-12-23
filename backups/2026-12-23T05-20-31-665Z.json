@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-21T16:01:38.831Z",
-  "head": "97683b4e9468b30aea0d18bf12cbaad659bababd",
+  "createdAt": "2026-12-23T05:20:32.835Z",
+  "head": "9c61afa0e76ecdf0fd148444549f5d00e9b907b7",
   "note": "Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.",
   "files": {
     "site.json": {
@@ -13,6 +13,253 @@
       "featured": "xin-liao-zhai"
     },
     "titles.json": [
+      {
+        "slug": "hometown-amor",
+        "title": "Hometown Amor",
+        "native": "시고르 아모르",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 4, 2027 - ?",
+        "year": 2027,
+        "episodes": 12,
+        "network": "TV Chosun",
+        "rating": null,
+        "director": "Kim Jung Min",
+        "genres": [
+          "Comedy",
+          "Romance",
+          "Life",
+          "Drama"
+        ],
+        "watch": "Kocowa (Subscription)",
+        "cast": [
+          {
+            "person": "kim-ji-hoon",
+            "role": "Main",
+            "character": "Ki Ho Tae",
+            "photo": "images/cast-hometown-amor-kim-ji-hoon-mxyn3k960.jpg"
+          },
+          {
+            "person": "park-ju-hyun",
+            "role": "Main",
+            "character": "Hong Mi Jin",
+            "photo": "images/cast-hometown-amor-park-ju-hyun-mxyn41a31.jpg"
+          },
+          {
+            "person": "jo-jae-yun",
+            "role": "Supporting",
+            "character": "Kim Il Bong",
+            "photo": "images/cast-hometown-amor-jo-jae-yun-mxyn5cpl2.jpg"
+          },
+          {
+            "person": "kwak-shi-yang",
+            "role": "Supporting",
+            "character": "Kwak Jeong Beom ",
+            "photo": "images/cast-hometown-amor-kwak-shi-yang-mxyn5sfn3.jpg"
+          }
+        ],
+        "synopsis": "Set in a traditional market in Myeongsan County, South Chungcheong Province, this heartwarming romantic comedy follows a practical debt collection lawyer whose life revolves around survival. However, after crossing paths with the market’s colorful residents, his perspective begins to change as he discovers unexpected connections, genuine love, and the importance of belonging to a community that feels like family.\n\n\nSource : Soompi, Edit By DramaUpdates ",
+        "poster": "images/titles-hometown-amor-mxyn67v34.jpg",
+        "gallery": [
+          "images/titles-hometown-amor-g-mxyn739z5.jpg",
+          "images/titles-hometown-amor-g-mxyn73ci6.jpg",
+          "images/titles-hometown-amor-g-mxyn73eo7.jpg",
+          "images/titles-hometown-amor-g-mxyn73gq8.jpg",
+          "images/titles-hometown-amor-g-mxyn73ko9.jpg",
+          "images/titles-hometown-amor-g-mxyn73ow10.jpg",
+          "images/titles-hometown-amor-g-mxyn73t111.jpg",
+          "images/titles-hometown-amor-g-mxyn73wm12.jpg",
+          "images/titles-hometown-amor-g-mxyn73yz13.jpg"
+        ],
+        "thumb": "",
+        "hue": 59
+      },
+      {
+        "slug": "r-p-m-retired-personnel-management",
+        "title": "R.P.M.: Retired Personnel Management",
+        "native": "은퇴요원+관리팀",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "Jan 4, 2027 - Feb 9, 2027",
+        "year": 2027,
+        "episodes": 12,
+        "network": "tvN",
+        "rating": null,
+        "director": "Jin Chang Gyu",
+        "genres": [
+          "Action",
+          "Mystery",
+          "Comedy",
+          "Crime"
+        ],
+        "watch": "TVING (Subscription ) , Wavve (Subscription ",
+        "cast": [
+          {
+            "person": "cha-seung-won",
+            "role": "Main",
+            "character": "Kim Cheol Su",
+            "photo": "images/cast-r-p-m-retired-personnel-management-cha-seung-won-mxylow221.jpg"
+          },
+          {
+            "person": "kim-do-hoon",
+            "role": "Main",
+            "character": "Ko Yo Han",
+            "photo": "images/cast-r-p-m-retired-personnel-management-kim-do-hoon-mxylphaa2.jpg"
+          },
+          {
+            "person": "jeon-so-young",
+            "role": "Supporting",
+            "character": "Lee Hyeon",
+            "photo": "images/cast-r-p-m-retired-personnel-management-jeon-so-young-mxylqoo53.jpg"
+          },
+          {
+            "person": "zoa",
+            "role": "Supporting",
+            "character": "Kim Yun Gang [Cheol Su’s eldest daughter]",
+            "photo": "images/cast-r-p-m-retired-personnel-management-zoa-mxylr1wc4.jpg"
+          }
+        ],
+        "synopsis": "The story follows an unlikely partnership between Kim Cheol Su, a retired Generation X intelligence agent, and Ko Yo Han, an ambitious Generation Z ace from the National Intelligence Service. Their paths cross when they join forces to expose a powerful insider secretly controlling a criminal organization for more than 25 years.\n\nBehind his quiet life as a car wash owner, Cheol Su hides a legendary past as the NIS black agent known as \"Phoenix.\" Meanwhile, Yo Han, despite his exceptional abilities, struggles with arrogance, perfectionism, and an overwhelming desire for recognition. As their contrasting personalities collide, the two must learn to trust each other, turning an unexpected partnership into a mission that could give one man a second chance at heroism and the other his long-awaited dream of becoming a field agent.\n\n\n\nSource : Naver, MyDramaList. ,Edit By DramaUpdates ",
+        "poster": "images/titles-r-p-m-retired-personnel-management-mxylk3gw0.jpg",
+        "gallery": [
+          "images/titles-r-p-m-retired-personnel-management-g-mxylsrt95.jpg",
+          "images/titles-r-p-m-retired-personnel-management-g-mxylss0u6.jpg",
+          "images/titles-r-p-m-retired-personnel-management-g-mxylss4w7.jpg"
+        ],
+        "thumb": "",
+        "hue": 209
+      },
+      {
+        "slug": "portraits-of-delusion",
+        "title": "Portraits of Delusion",
+        "native": "현혹",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "January 6, 2027 - January 20, 2027",
+        "year": 2027,
+        "episodes": 9,
+        "network": "Disney+",
+        "rating": null,
+        "director": "Han Jae Rim",
+        "genres": [
+          "Historical",
+          "Mystery",
+          "Horror",
+          "Fantasy"
+        ],
+        "watch": "Disney+",
+        "cast": [
+          {
+            "person": "bae-suzy",
+            "role": "Main",
+            "character": "Song Jeong Hwa",
+            "photo": "images/cast-portraits-of-delusion-bae-suzy-mxydnm510.jpg"
+          },
+          {
+            "person": "kim-seon-ho",
+            "role": "Main",
+            "character": "Yun I Ho",
+            "photo": "images/cast-portraits-of-delusion-kim-seon-ho-mxydo8ps1.jpg"
+          }
+        ],
+        "synopsis": "Set in 1935 Gyeongseong, the story follows Yun I Ho, a talented painter who receives an unusual commission to paint Song Jeong Hwa, a mysterious woman who has remained hidden from the public for more than fifty years. Surrounded by unsettling rumors, her existence becomes an intriguing mystery that I Ho cannot ignore.\n\nAs he enters the Nammoon Hotel, where Jeong Hwa resides, he finds himself surrounded by secrets, strange occurrences, and an atmosphere filled with fear. Yet, behind her captivating beauty and eerie presence lies a hidden past waiting to be uncovered. What begins as an artistic assignment soon turns into an obsession as I Ho becomes increasingly fascinated by her.\n\nSource : Soompi, Edit By DramaUpdates \n\nAdapted from: Delusion (현혹), a webtoon by Hongjacga (홍작가).",
+        "poster": "images/titles-portraits-of-delusion-mxydojz02.jpg",
+        "gallery": [
+          "images/titles-portraits-of-delusion-g-mxydoxvx3.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoxym4.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoy135.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoy3d6.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoy7v7.jpg",
+          "images/titles-portraits-of-delusion-g-mxydoyc78.jpg"
+        ],
+        "thumb": "",
+        "hue": 71
+      },
+      {
+        "slug": "love-you-as-love-life",
+        "title": "Love You as Love Life",
+        "native": "曾有一个人，爱我如生命",
+        "type": "Drama",
+        "country": "China",
+        "status": "Upcoming",
+        "upcomingCategory": "C-Drama",
+        "release": "2027 - ?",
+        "year": 2027,
+        "episodes": 30,
+        "network": "iQiyi",
+        "rating": null,
+        "director": "",
+        "genres": [],
+        "watch": "iQIYI (Subscription)",
+        "cast": [
+          {
+            "person": "xu-ruo-han",
+            "role": "Main",
+            "character": "Zhao Mei",
+            "photo": "images/cast-love-you-as-love-life-xu-ruo-han-mxydbuu11.jpg"
+          },
+          {
+            "person": "dylan-wang",
+            "role": "Main",
+            "character": "Sun Jia Yu",
+            "photo": "images/cast-love-you-as-love-life-dylan-wang-mxydcrsn2.jpg"
+          }
+        ],
+        "synopsis": "Set against the backdrop of a foreign country in 2002, Zhao Mei, a young woman from Beijing, arrives overseas with one dream: to pursue her passion for the cello. But her new beginning takes an unexpected turn when she becomes caught up in a violent incident. Just when everything seems uncertain, she is rescued by Sun Jia Yu, a charming Chinese businessman whose involvement in the shadowy waste-removal trade makes him a mysterious figure.\n\nWhat begins with misunderstandings gradually blossoms into an intense love story. However, their happiness is threatened when Zhao Mei accidentally discovers evidence connecting the powerful Elman Group, a transnational criminal syndicate, to the incident. As the organization tightens its grip, Sun Jia Yu faces an impossible choice when he is pressured to use his business clearance channels to smuggle a dangerous new drug into China.\n\nDetermined not to surrender, Sun Jia Yu takes a stand and joins forces with the local police and overseas Chinese community to confront the criminal network. But with powerful enemies closing in, their love faces its greatest test, where courage, betrayal, fate, and sacrifice will determine whether they can protect both their future and each other.\n\nSource : iQIYI, Baidu, Edit By DramaUpdates\n\nAdapted from : Ceng You Yi Ge Ren, Ai Wo Ru Sheng Ming (曾有一个人，爱我如生命) by Shu Yi (舒仪).",
+        "poster": "images/titles-new-titles-mxyd6whw0.jpg",
+        "gallery": [],
+        "thumb": "",
+        "hue": 134
+      },
+      {
+        "slug": "dash",
+        "title": "Dash",
+        "native": " 대시",
+        "type": "Drama",
+        "country": "South Korea",
+        "status": "Upcoming",
+        "upcomingCategory": "K-Drama",
+        "release": "2027 - ?",
+        "year": 2027,
+        "episodes": 12,
+        "network": "SBS",
+        "rating": null,
+        "director": "Kim Ji Yeon",
+        "genres": [
+          "Mystery",
+          "Law",
+          "Crime",
+          "Melodrama"
+        ],
+        "watch": "",
+        "cast": [
+          {
+            "person": "shin-hae-sun",
+            "role": "Main",
+            "character": "Min Hwa Yeong",
+            "photo": "images/cast-dash-actor-mxxiyabe1.jpg"
+          },
+          {
+            "person": "kim-jun-han",
+            "role": "Main",
+            "character": "Seo Dae Won",
+            "photo": "images/cast-dash-actor-mxxiz78b2.jpg"
+          }
+        ],
+        "synopsis": " Driven by the mysterious death of her mother, Min Hwa Yeong, Chief Prosecutor of Special Investigation Division 1 at the Seoul Central District Prosecutors’ Office, dedicates her life to uncovering the truth and fighting corruption. Despite facing powerful enemies and constant pressure, she rises to one of the prosecution’s most influential positions and takes on a massive corruption investigation. But just when she gets closer to exposing the truth, everything takes an unexpected turn as her own husband becomes the prime suspect in a murder case. ",
+        "poster": "images/titles-dash-mxxgyvr10.jpg",
+        "gallery": [],
+        "thumb": "",
+        "hue": 214,
+        "seoTitle": "Dash (2027) – Cast, Story, Release Date & Details",
+        "seoDesc": "Dash is an upcoming 2027 South Korean SBS mystery crime drama starring Shin Hae-sun and Kim Jun-han. Explore its story, cast, episodes and release details."
+      },
       {
         "slug": "virtual-love",
         "title": "Virtual Love",
@@ -34,12 +281,27 @@
           "Life"
         ],
         "watch": "",
-        "cast": [],
+        "cast": [
+          {
+            "person": "lee-min-ho",
+            "role": "Main",
+            "character": "Cha Uk Hyeon",
+            "photo": "images/cast-virtual-love-lee-min-ho-mxxgvgwk0.jpg"
+          },
+          {
+            "person": "park-gyu-young",
+            "role": "Main",
+            "character": "Tak So Na",
+            "photo": "images/cast-virtual-love-park-gyu-young-mxxk970q0.jpg"
+          }
+        ],
         "synopsis": "Imagine finding comfort in a virtual idol who makes your exhausting workdays brighter, only to discover that he is actually your strict and demanding boss! \n\nThis hilarious romantic comedy follows an ordinary office worker whose admiration for a virtual idol takes an unexpected turn when their boss secretly enters the virtual entertainment world. Struggling to balance corporate responsibilities and his hidden idol career, he finds himself caught in a series of amusing misunderstandings, workplace clashes, secret revelations, and surprising romantic moments. ",
         "poster": "images/titles-virtual-love-mxxg3vz40.jpg",
         "gallery": [],
         "thumb": "",
-        "hue": 103
+        "hue": 103,
+        "seoTitle": "Virtual Love (2027) – Cast, Story, Release Date & Details",
+        "seoDesc": "Virtual Love is an upcoming 2027 South Korean SBS romantic comedy starring Lee Min-ho and Park Gyu-young. Explore its story, cast, episodes and release details."
       },
       {
         "slug": "xin-liao-zhai",
@@ -152,9 +414,240 @@
         "country": "Thailand",
         "job": "Actor",
         "bio": "Sample profile. Replace with a real, original biography you have written yourself."
+      },
+      {
+        "slug": "lee-min-ho",
+        "name": "Lee Min Ho",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "shin-hae-sun",
+        "name": "Shin Hae Sun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "kim-jun-han",
+        "name": "Kim Jun Han",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "park-gyu-young",
+        "name": "Park Gyu Young",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "xu-ruo-han",
+        "name": "Xu Ruo Han",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "dylan-wang",
+        "name": "Dylan Wang",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "bae-suzy",
+        "name": "Bae Suzy",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "kim-seon-ho",
+        "name": "Kim Seon Ho",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "cha-seung-won",
+        "name": "Cha Seung Won",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "kim-do-hoon",
+        "name": "Kim Do Hoon",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "jeon-so-young",
+        "name": "Jeon So Young",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "zoa",
+        "name": "Zoa",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "kim-ji-hoon",
+        "name": "Kim Ji Hoon",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "park-ju-hyun",
+        "name": "Park Ju Hyun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "jo-jae-yun",
+        "name": "Jo Jae Yun",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
+      },
+      {
+        "slug": "kwak-shi-yang",
+        "name": "Kwak Shi Yang",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "",
+        "gallery": []
       }
     ],
     "news.json": [
+      {
+        "slug": "crash-2-complete-episode-1-12-ratings",
+        "title": "📊 Crash 2 – Complete Episode 1–12 Ratings!",
+        "date": "2026-12-23",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "ENA’s action-packed drama has officially concluded its 12-episode run! Here’s the complete Nielsen Korea viewership breakdown:\n\n📈 Nationwide & Seoul Ratings:\n\nEp 1: 2.8% & 2.4%\nEp 2: 3.7% & 3.2%\nEp 3: 3.6% & 2.9%\nEp 4: 4.4% & 3.6%\nEp 5: 3.6% & 3.2%\nEp 6: 4.4% & 4.0%\nEp 7: 3.6% & 3.3%\nEp 8: 4.0% & 3.6%\nEp 9: 3.7% & 3.1%\nEp 10: 4.3% & 4.0%\nEp 11: 4.1% & 3.4%\nEp 12: 4.0% & 3.4%\n\n🏆 Highest Nationwide: 4.4% | Highest Seoul: 4.0%\n\n#Crash2 #Crash2Ep12 #kdramaratings #KDramaUpdates",
+        "image": "images/news-crash-2-complete-episode-1-12-ratings-mxzogg3x0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "time-magazine-s-no-1-k-dramas-of-the-year-2024-2026",
+        "title": "🏆 TIME MAGAZINE’S NO. 1 K-DRAMAS OF THE YEAR (2024–2026)! 😍🔥",
+        "date": "2026-12-23",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Three consecutive years, three unforgettable dramas, and three remarkable stories that captured viewers’ hearts! ❤️\n\n⭐️ 1. 2024 — Lovely Runner\nStarring Byeon Woo-seok and Kim Hye-yoon, this romantic fantasy follows Im Sol, a devoted fan who travels back in time to change the fate of her favourite star, Ryu Sun-jae. A beautiful journey of love, destiny, and second chances.\n\n⭐️ 2. 2025 — When Life Gives You Tangerines\nStarring IU and Park Bo-gum, this heartfelt drama follows Ae-sun and Gwan-sik through decades of life on Jeju Island, exploring family, dreams, love, and resilience.\n\n⭐️ 3. 2026 — 100 Days of Deception\nStarring Kim Yoo-jung and Park Jin-young, this historical spy romance follows an undercover mission in Japanese-occupied Joseon, where unexpected feelings complicate everything.\n\nThree years, three No. 1 titles! Congratulations to all the casts and production teams! 👏❤️\n\n#LovelyRunner #WhenLifeGivesYouTangerines #100DaysOfDeception #TIME #KDrama2026 #KDramaUpdates",
+        "image": "images/news-time-magazine-s-no-1-k-dramas-of-the-year-2024-2026-mxznvqkq0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "100-days-of-deception-crowned-no-1-on-time-magazine-s-top-10-k-dramas-of-2026",
+        "title": "🏆 “100 DAYS OF DECEPTION” CROWNED NO. 1 ON TIME MAGAZINE’S TOP 10 K-DRAMAS OF 2026! 😍🔥",
+        "date": "2026-12-23",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Kim Yoo-jung and Park Jin-young’s hit drama has claimed the top position on TIME Magazine’s annual list of the best Korean dramas of 2026! 🎉❤️\n\nThe series leads an impressive lineup of ten productions that captured viewers’ attention with memorable performances, compelling stories, and outstanding entertainment.\n\n⭐ TIME Magazine’s Complete Top 10:\n\n1. 100 Days of Deception — Kim Yoo-jung & Park Jin-young\n2. The Affair Was Just the Beginning — Kim Hye-soo & Jo Woo-jin\n3. The Legend of the Kitchen Soldier — Park Ji-hoon & Yoon Kyung-ho\n4. Four Hands, Two Sonatas — Song Kang & Lee Jun-young\n5. *A Bonafide ****** — Gong Hyo-jin & Jung Jun-won\n6. The East Palace — Nam Joo-hyuk & Roh Yoon-seo\n7. In Your Radiant Season — Lee Sung-kyung & Chae Jong-hyeop\n8. Can This Love Be Translated? — Kim Seon-ho & Go Youn-jung\n9. Teach You a Lesson — Kim Mu-yeol & Lee Sung-min\n10. Love in Disguise — Im Si-wan & Seol In-ah\n\nA huge congratulations to the cast, crew, and production team of 100 Days of Deception for this incredible recognition! 👏❤️\n\n#100DaysOfDeception #KimYooJung #ParkJinYoung #TIMEMagazine #BestKDramas2026 #KDrama",
+        "image": "images/news-100-days-of-deception-crowned-no-1-on-time-magazine-s-top-10-k-dramas-of-2026-mxzngpty0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "ailee-and-choi-si-hun-part-ways-after-20-months-of-marriage",
+        "title": "💔 AILEE AND CHOI SI-HUN PART WAYS AFTER 20 MONTHS OF MARRIAGE.",
+        "date": "2026-12-22",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Singer Ailee and Single’s Inferno star Choi Si-hun have reportedly ended their marriage by mutual agreement. The couple tied the knot in April 2025 and previously shared glimpses of their newlywed life, including their IVF journey. Ailee also addressed pregnancy rumours in June 2026.\n\nIn a message posted on her fan cafe, Ailee revealed that they had decided to end their relationship as a married couple while continuing to support each other’s futures. She explained that the decision followed lengthy discussions and careful consideration.\n\nHer agency also confirmed that the divorce was finalized through mutual agreement, with both respecting each other’s opinions.\n\nWishing both of them peace and happiness as they begin separate chapters. ❤️\n\n#Ailee #ChoiSiHun #SinglesInferno #KoreanEntertainment #CelebrityNews #KDramaUpdates",
+        "image": "images/news-ailee-and-choi-si-hun-part-ways-after-20-months-of-marriage-mxyabsoi0.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "song-hye-kyo-retains-no-1-in-december-22-fundex-drama-performer-buzz-rankings",
+        "title": "👑 SONG HYE KYO RETAINS NO. 1 IN DECEMBER 22 FUNdex DRAMA PERFORMER BUZZ RANKINGS! 🔥👏",
+        "date": "2026-12-22",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "body": "Song Hye Kyo continues her winning streak, securing the top position for the second consecutive week with an impressive buzzworthiness score of 8.39%, up 3.50% from the previous week!\n\nHer Tantara co-star Gong Yoo follows closely at No. 2 with 6.10%, recording a 2.24% increase. Both leading stars are enjoying another strong week of audience attention! \n\n🌟 Complete Top 10 Drama Performer Buzzworthiness Rankings – December 22:\n\n1. Song Hye Kyo – 8.39% (+3.50%)\n2. Gong Yoo – 6.10% (+2.24%)\n3. Jang Na-ra – 3.96% (-0.48%)\n4. Kim Seol-hyun – 3.86%\n5. Kim Woo-bin – 3.27% (-1.15%)\n6. Kwon Hae-hyo – 2.28%\n7. Cha Seung-won – 2.04%\n8. Kim Hye-yoon – 1.97% (-0.22%)\n9. Bae Suzy – 1.69%\n10. Ahn Jae-hong – 1.64%\n\nCongratulations to all the stars making this week's Top 10! 🎉\n\n#FUNdexData #KDramaActors #KActors\n#WeeklyKDramaUpdates #SongHyeKyo #GongYoo #Tantara #KoreanActors",
+        "image": "images/news-song-hye-kyo-retains-no-1-in-december-22-fundex-drama-performer-buzz-rankings-mxy7mfiy0.jpg",
+        "gallery": []
+      },
       {
         "slug": "four-powerhouses-one-crown-the-2026-sbs-drama-awards-daesang-nominees-have-offi",
         "title": "🏆🔥 FOUR POWERHOUSES, ONE CROWN! THE 2026 SBS DRAMA AWARDS DAESANG NOMINEES HAVE OFFICIALLY BEEN REVEALED! 😍❤️",
@@ -655,6 +1148,36 @@
       }
     ],
     "ratings.json": [
+      {
+        "slug": "crash2-fury-road-wraps-up-its-12-episode-run",
+        "title": "🏁🔥 Crash2 Fury Road Wraps Up Its 12-Episode Run!",
+        "date": "2026-12-23",
+        "summary": "ENA’s action-packed drama concluded on December 22, 2026, recording 4.0% nationwide and 3.4% in the Seoul metropolitan area, according to Nielsen Korea.\n\n📊 Nationwide: 4.0%\n📊 Seoul: 3.4%\n\nThe series achieved its highest nationwide rating of 4.4% in Episodes 4 and 6, while its Seoul peak reached 4.0% in Episodes 6 and 10. Although Season 2 opened stronger than Season 1, it couldn't surpass the original's 6.6% finale record.\n\n#Crash2 #ENADrama #KDramaRatings #NielsenKorea #KDramaUpdates\n",
+        "episodes": [
+          {
+            "drama": "Crash Season 2",
+            "episode": "12",
+            "nationwide": "4.0",
+            "seoul": "3.4"
+          }
+        ],
+        "image": "images/ratings-crash2-fury-road-wraps-up-its-12-episode-run-mxzojxhl0.jpg"
+      },
+      {
+        "slug": "signal-part2-episode-6-achieves-a-new-all-time-ratings-high",
+        "title": "📊✨ #SignalPart2 Sees a Slight Ratings Dip with Episode 6!",
+        "date": "2026-12-22",
+        "summary": "tvN’s thriller recorded 4.9% nationwide and 5.2% in the Seoul metropolitan area with Episode 6, aired December 21, 2026, according to Nielsen Korea.\n\n📈 Nationwide: 4.9%\n📈 Seoul: 5.2%\n\nRatings dipped from Episode 5’s series highs of 6.0% nationwide and 6.7% in Seoul. However, the drama bounced back with Episode 7, reaching 5.0% and 5.5%, respectively, ahead of its finale! 🔥\n\n#TheSecondSignal #tvNDrama #KDramaRatings #NielsenKorea #KDramaUpdates\n\n\n\n",
+        "episodes": [
+          {
+            "drama": "Signal Part 2",
+            "episode": "Episode 6",
+            "nationwide": "4.9",
+            "seoul": "5.2"
+          }
+        ],
+        "image": "images/ratings-signal-part2-episode-6-achieves-a-new-all-time-ratings-high-mxzo17od0.jpg"
+      },
       {
         "slug": "sword-and-silence-episode-11-ratings-nationwide-and-seoul",
         "title": "Sword And Silence Episode 11 Ratings Nationwide and Seoul ",
