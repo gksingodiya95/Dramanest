@@ -820,7 +820,7 @@ function usage() {
   for (const type of Object.keys(TYPES)) {
     for (const it of S.data[type]) {
       const add = p => { if (!p) return; if (!map.has(p)) map.set(p, []); map.get(p).push(it[TYPES[type].label] || it.slug); };
-      add(it[TYPES[type].photo]); add(it.thumb); (it.gallery || []).forEach(add);
+      add(it[TYPES[type].photo]); add(it.thumb); (it.gallery || []).forEach(add); if (type === 'news') (it.bodyBlocks || []).forEach(b => add(b.image));
     }
   }
   return map;
