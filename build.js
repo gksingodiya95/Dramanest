@@ -114,7 +114,7 @@ write('upcoming.html', page({
 /* ---------- people directory ---------- */
 const peopleSorted = [...people].sort((a,b) => a.name.localeCompare(b.name));
 write('people.html', page({
-  rel: 'people.html', title: 'Actors & People', desc: 'Explore Asian drama and movie actors and entertainment professionals.', nav: 'people',
+  rel: 'people.html', title: 'Actors & People', desc: 'Explore Asian drama and movie actors and entertainment professionals.', nav: 'actors',
   body: `<h1 class="page-title">Actors &amp; People</h1><p class="lede">Browse cast members and their available profiles.</p>
 <div class="cast cast-photo-grid">${peopleSorted.map(p => `<a class="person person-photo" href="people/${esc(p.slug)}.html">${makeRenderer({site,titles,people,news,ratings}).avatar(p,'') }<span><b>${esc(p.name)}</b><small>${esc(p.job||'Cast & crew')} · ${esc(p.country||'')}</small></span></a>`).join('')}</div>
 ${people.length ? '' : '<p class="empty">People profiles will appear here as the database grows.</p>'}`
