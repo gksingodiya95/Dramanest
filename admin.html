@@ -1229,6 +1229,10 @@ async function save() {
         problems.push(`${title.title || 'Untitled'}: Enter an Actor Name or select an existing actor. Character Name is optional.`);
       } else {
         entry.person = actor.slug;
+        // Keep the uploaded cast portrait on the shared People profile as well.
+        // Only replace the profile photo when a new cast photo was uploaded;
+        // never clear an existing People photo when the cast entry has no photo.
+        if (String(entry.photo || '').trim()) actor.photo = entry.photo;
         delete entry.name; delete entry.actor; delete entry.native; delete entry.originalName;
       }
     }
