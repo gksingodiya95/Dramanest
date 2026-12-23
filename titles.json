@@ -1,5 +1,66 @@
 [
   {
+    "slug": "synaptic-romance",
+    "title": "Synaptic Romance",
+    "native": "혹하는 로맨스",
+    "alternativeTitle": "A Bonus Romance , A Tempting Romance , Addendum Romance , Bolppalgan Romaenseu etc..",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "Jan 25, 2027 - ?",
+    "premieresOn": "Monday, Tuesday",
+    "year": 2027,
+    "episodes": 12,
+    "duration": "70 Minutes ",
+    "network": "ENA Genie TV",
+    "screenwriter": "",
+    "rating": null,
+    "director": "Lee Chang Min",
+    "genres": [
+      "Comedy",
+      "Romance"
+    ],
+    "watch": "",
+    "cast": [
+      {
+        "person": "jung-kyung-ho",
+        "role": "Main",
+        "character": "Na I Jun",
+        "photo": "images/cast-synaptic-romance-jung-kyung-ho-my064oh01.jpg"
+      },
+      {
+        "person": "jeon-yeo-been",
+        "role": "Main",
+        "character": "Seo Hae Yun",
+        "photo": "images/cast-synaptic-romance-jeon-yeo-been-my06519x2.jpg"
+      },
+      {
+        "person": "choi-dae-hoon",
+        "role": "Main",
+        "character": "Ji Han Su",
+        "photo": "images/cast-synaptic-romance-choi-dae-hoon-my0662av3.jpg"
+      },
+      {
+        "person": "kang-mal-geum",
+        "role": "Main",
+        "character": "Heo Mi Eun",
+        "photo": "images/cast-synaptic-romance-kang-mal-geum-my066f494.jpg"
+      },
+      {
+        "person": "choi-woo-jin",
+        "role": "Supporting",
+        "character": "Han Do Yeong",
+        "photo": "images/cast-synaptic-romance-choi-woo-jin-my06766j5.jpg"
+      }
+    ],
+    "synopsis": "What happens when two people who believe they are beyond romance at forty unexpectedly find themselves falling in love? The story follows Na I Jun, a celebrated news anchor who became the youngest in his network's history. Despite his professional success, he faces an unexpected personal crisis as early-onset male menopause begins to shatter his confidence and self-esteem.\n\nHis life takes an unexpected turn when he reunites with Seo Hae Yun, a sharp-tongued news writer known for her obsession with ratings and sensational stories. Once professional rivals, the two are forced to work together to rescue a struggling television program from the bottom of the ratings. Amid workplace clashes and unexpected challenges, their forgotten romantic feelings slowly resurface, proving that love can arrive when least expected.\n\nSource: Naver, MyDramaList, edit by Drama Updates ",
+    "poster": "images/titles-new-titles-my05yv7u0.jpg",
+    "gallery": [],
+    "thumb": "",
+    "hue": 321
+  },
+  {
     "slug": "gold-digger",
     "title": "Gold Digger",
     "native": "골드디거",
