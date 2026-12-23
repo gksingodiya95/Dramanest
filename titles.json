@@ -1,5 +1,81 @@
 [
   {
+    "slug": "excitatio",
+    "title": "Excitatio",
+    "native": "각성",
+    "alternativeTitle": "Awakening , Gakseong",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "K-Drama",
+    "release": "Jan 15, 2027 - Feb 20, 2027",
+    "premieresOn": "Friday, Saturday",
+    "year": 2027,
+    "episodes": 12,
+    "duration": "1 hr. 10 min.",
+    "network": "SBS",
+    "screenwriter": "Jang Yoon Mi",
+    "rating": null,
+    "director": "Oh Jun Hyeok",
+    "genres": [
+      "Thriller",
+      "Mystery",
+      "Horror",
+      "Fantasy"
+    ],
+    "watch": "",
+    "cast": [
+      {
+        "person": "lee-jun-hyuk",
+        "role": "Main",
+        "character": "Antonio",
+        "photo": "images/cast-excitatio-lee-jun-hyuk-mxzvnnwg7.jpg"
+      },
+      {
+        "person": "oh-ye-ju",
+        "role": "Main",
+        "character": "Kong Ha Rang",
+        "photo": "images/cast-excitatio-oh-ye-ju-mxzvp3rc8.jpg"
+      },
+      {
+        "person": "yoon-se-ah",
+        "role": "Main",
+        "character": "Kang Hui Gyeong",
+        "photo": "images/cast-excitatio-yoon-se-ah-mxzvpxb29.jpg"
+      },
+      {
+        "person": "ryu-da-in",
+        "role": "Main",
+        "character": "Kim Ye Jin",
+        "photo": "images/cast-excitatio-ryu-da-in-mxzvqs5310.jpg"
+      },
+      {
+        "person": "woo-mi-hwa",
+        "role": "Supporting",
+        "character": "Kang Hui Jin [Hui Gyeong's mother]",
+        "photo": "images/cast-excitatio-woo-mi-hwa-mxzvse4h11.jpg"
+      },
+      {
+        "person": "lee-seung-jun",
+        "role": "Supporting",
+        "character": "Kim Jeong Su [Ye Jin's father]",
+        "photo": "images/cast-excitatio-lee-seung-jun-mxzvt59z12.jpg"
+      }
+    ],
+    "synopsis": "In the fiercely competitive world of Daechi-dong, where academic pressure, jealousy, and ambition push students to desperate extremes, a forbidden substance triggers a terrifying chain of events. After taking it in hopes of improving their grades, students begin hearing mysterious voices from the dead. As evil spirits take hold of their surroundings, exorcist priest Antonio faces a dangerous battle, risking his own soul to protect the children from an unimaginable supernatural nightmare.\n\nSource: Naver, MyDramaList, edit by Drama Updates ",
+    "poster": "images/titles-excitatio-mxzvh4xm0.jpg",
+    "gallery": [
+      "images/titles-excitatio-g-mxzvibwy1.jpg",
+      "images/titles-excitatio-g-mxzvibzq2.jpg",
+      "images/titles-excitatio-g-mxzvic2j3.jpg",
+      "images/titles-excitatio-g-mxzvic6b4.jpg",
+      "images/titles-excitatio-g-mxzvicb55.jpg",
+      "images/titles-excitatio-g-mxzvicfm6.jpg"
+    ],
+    "thumb": "",
+    "hue": 202
+  },
+  {
     "slug": "my-ghostly-running-mate",
     "title": "My Ghostly Running Mate",
     "native": "의원님이 보우하사",
