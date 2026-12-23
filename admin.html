@@ -131,6 +131,7 @@
     <div class="adm-brand"><span class="brand-mark">◐</span> Dramaupdates <small>admin</small></div>
     <div class="adm-head-actions">
       <span class="adm-state" id="saveState"></span>
+      <button class="btn btn-ghost" id="bulkSyncBtn" type="button">Bulk sync cast photos</button>
       <button class="btn" id="saveBtn" type="button">Save changes</button>
       <a class="btn btn-ghost" id="siteLink" href="/" target="_blank" rel="noopener">View site</a>
       <button class="btn btn-ghost" id="logoutBtn" type="button">Log out</button>
@@ -1180,6 +1181,37 @@ async function askDelete(title, text) {
   return true;
 }
 
+/* ---------------- bulk sync cast photos ---------------- */
+async function bulkSyncCastPhotos() {
+  if (S.busy) return;
+  const people = S.data.people || [];
+  const bySlug = new Map(people.map(person => [String(person.slug || '').trim(), person]));
+  const byName = new Map(people.map(person => [String(person.name || '').trim().toLowerCase(), person]).filter(([name]) => name));
+  let scanned = 0, matched = 0, updated = 0, alreadyHadPhoto = 0, unmatched = 0;
+  for (const title of (S.data.titles || [])) {
+    for (const entry of (Array.isArray(title.cast) ? title.cast : [])) {
+      scanned++;
+      const photo = String(entry.photo || '').trim();
+      if (!photo) continue;
+      const person = bySlug.get(String(entry.person || '').trim())
+        || byName.get(String(entry.name || entry.actor || '').trim().toLowerCase());
+      if (!person) { unmatched++; continue; }
+      matched++;
+      if (String(person.photo || '').trim()) { alreadyHadPhoto++; continue; }
+      person.photo = photo;
+      updated++;
+    }
+  }
+  if (!updated) {
+    toast(`Bulk sync complete: scanned ${scanned} cast entries; ${alreadyHadPhoto} profiles already had photos; ${unmatched} unmatched. No changes needed.`, 8000);
+    return;
+  }
+  markDirty();
+  setState('Bulk sync ready — save to publish');
+  toast(`Found ${updated} missing People photo(s). Saving them now…`, 5000);
+  await save();
+}
+
 /* ---------------- save ---------------- */
 async function save() {
   if (S.busy) return;
@@ -1302,6 +1334,7 @@ $('loginForm').addEventListener('submit', async e => {
 });
 $('logoutBtn').onclick = async () => { try { await api('logout', {}); } catch { /* ignore */ } location.reload(); };
 $('saveBtn').onclick = save;
+$('bulkSyncBtn').onclick = bulkSyncCastPhotos;
 $('addBtn').onclick = () => {
   const item = { ...blank(S.tab), _draft: true, _new: true };
   item.slug = nextFreeSlug(slugify(item[TYPES[S.tab].label] || 'new-' + S.tab), S.tab, item);
