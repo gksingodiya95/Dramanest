@@ -154,7 +154,7 @@ prose('terms.html', 'Terms of use', `<p>By using ${esc(site.name)}, you agree to
 const isPlaceholder = value => /sample (?:profile|synopsis|article|list)|replace with (?:a real|real|your own)|fictional actor/i.test(String(value || ''));
 const urls = [...new Set(['', 'browse.html', 'upcoming.html', 'ratings.html', 'news.html', 'about.html', 'contact.html', 'privacy.html', 'terms.html',
   ...titles.filter(t => !isPlaceholder(t.synopsis)).map(t => `titles/${t.slug}.html`),
-  ...people.filter(p => !isPlaceholder(p.bio)).map(p => `people/${p.slug}.html`),
+  ...people.filter(p => !isPlaceholder(p.bio) && (String(p.bio || '').trim() || titles.some(t => (t.cast || []).some(c => c.person === p.slug)))).map(p => `people/${p.slug}.html`),
   ...news.filter(n => !isPlaceholder(n.body) && !isPlaceholder(n.summary)).map(n => `news/${n.slug}.html`),
   ...ratings.map(r => `ratings/${r.slug}.html`)])];
 const base = site.url.replace(/\/$/, '');
