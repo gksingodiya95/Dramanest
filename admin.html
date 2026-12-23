@@ -61,6 +61,7 @@
   .fgrid input[type=checkbox] { width: auto; flex: none; }
   .fgrid textarea { min-height: 120px; resize: vertical; }
   .fgrid .hint { font-weight: 400; font-size: 12px; color: var(--muted); }
+  .article-block-editor{display:flex;flex-direction:column;gap:12px}.article-block-toolbar,.article-block-actions{display:flex;gap:7px;flex-wrap:wrap}.article-block{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:9px;background:var(--bg)}.article-block-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.article-block textarea{width:100%;min-height:105px;resize:vertical;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;line-height:1.6}.article-block img{max-width:100%;max-height:260px;object-fit:contain;align-self:flex-start;border-radius:9px}.article-block.spacer-block{min-height:72px;border-style:dashed}
   .photo-block { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; }
   .shot { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .shot img { width: 96px; height: 128px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
@@ -477,6 +478,7 @@ function renderForm() {
       el('button', { class: 'btn btn-danger', type: 'button', onclick: () => removeItem(it) }, 'Delete'))));
 
   pane.append(photoBlock(it, type));
+  if (type === 'news') pane.append(articleBlocksBlock(it));
   pane.append(fieldsBlock(it, type));
   if (type === 'titles') pane.append(castManagerBlock(it));
   if (type === 'ratings') pane.append(ratingsEpisodesBlock(it));
@@ -523,6 +525,7 @@ function photoBlock(it, type) {
 function fieldsBlock(it, type) {
   const g = el('div', { class: 'fgrid' });
   for (const f of fieldsFor(type)) {
+    if (type === 'news' && f.key === 'body') continue;
     // Keep the legacy cast field definition for CSV/XLSX imports, but edit cast only in Cast Management.
     if (type === 'titles' && f.key === 'cast') continue;
     let input;
@@ -545,6 +548,29 @@ function fieldsBlock(it, type) {
 }
 
 
+function articleBlocksBlock(it) {
+  if (!Array.isArray(it.bodyBlocks)) it.bodyBlocks = String(it.body || '').split(/\n\n+/).filter(p => p.length).map(text => ({ type:'paragraph', text }));
+  const wrap=el('section',{class:'article-block-editor wide'});
+  wrap.append(el('div',{},el('h3',{style:'margin:0;font-size:17px',text:'Article layout'}),el('p',{class:'note',text:'Add blocks in the exact order you want. Text line breaks and blank lines are preserved.'})));
+  const toolbar=el('div',{class:'article-block-toolbar'});
+  const add=type=>{it.bodyBlocks.push(type==='image'?{type,image:'',caption:''}:type==='spacer'?{type,height:32}:{type,text:''});delete it.body;markDirty();renderForm();};
+  [['heading','+ Heading'],['subheading','+ Subheading'],['paragraph','+ Paragraph'],['image','+ Image'],['spacer','+ Space']].forEach(([type,label])=>toolbar.append(el('button',{class:'btn btn-ghost',type:'button',onclick:()=>add(type)},label)));
+  wrap.append(toolbar); const list=el('div',{style:'display:flex;flex-direction:column;gap:10px'});
+  const names={heading:'Heading',subheading:'Subheading',paragraph:'Paragraph',image:'Image',spacer:'Spacing'};
+  it.bodyBlocks.forEach((b,i)=>{
+    const card=el('div',{class:'article-block'+(b.type==='spacer'?' spacer-block':'')}); const actions=el('div',{class:'article-block-actions'});
+    actions.append(el('button',{class:'btn btn-ghost',type:'button',disabled:i===0,onclick:()=>{[it.bodyBlocks[i-1],it.bodyBlocks[i]]=[it.bodyBlocks[i],it.bodyBlocks[i-1]];markDirty();renderForm();}},'↑'));
+    actions.append(el('button',{class:'btn btn-ghost',type:'button',disabled:i===it.bodyBlocks.length-1,onclick:()=>{[it.bodyBlocks[i+1],it.bodyBlocks[i]]=[it.bodyBlocks[i],it.bodyBlocks[i+1]];markDirty();renderForm();}},'↓'));
+    actions.append(el('button',{class:'btn btn-danger',type:'button',onclick:()=>{it.bodyBlocks.splice(i,1);markDirty();renderForm();}},'Delete'));
+    card.append(el('div',{class:'article-block-top'},el('strong',{text:names[b.type]||'Block'}),actions));
+    if(b.type==='image'){if(b.image)card.append(el('img',{src:imgUrl(b.image),alt:b.caption||''}));else card.append(el('p',{class:'note',text:'No image selected.'}));
+      card.append(el('label',{class:'btn btn-ghost'},b.image?'Change image':'Upload image',el('input',{type:'file',accept:'image/*',hidden:true,onchange:async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{b.image=await addImageFile(f,'news-block',it.slug||it.title,1600);markDirty();renderForm();toast('Image ready — press Save to upload it.');}catch(err){toast('Image not added: '+err.message,6000);}}})));
+      const cap=el('input',{type:'text',placeholder:'Image caption (optional)',value:b.caption||''});cap.oninput=()=>{b.caption=cap.value;markDirty();};card.append(cap);
+    }else if(b.type==='spacer'){const range=el('input',{type:'range',min:'8',max:'120',step:'4',value:String(b.height||32)});const val=el('span',{class:'note',text:String(b.height||32)+' px'});range.oninput=()=>{b.height=Number(range.value);val.textContent=range.value+' px';markDirty();};card.append(el('div',{style:'display:flex;align-items:center;gap:12px'},range,val));
+    }else{const input=el('textarea',{rows:b.type==='paragraph'?5:2,placeholder:b.type==='heading'?'Section heading':b.type==='subheading'?'Subheading':'Write paragraph text...'});input.value=b.text||'';input.oninput=()=>{b.text=input.value;markDirty();};card.append(input);} list.append(card);
+  });
+  if(!it.bodyBlocks.length)list.append(el('p',{class:'note',text:'No blocks yet. Add a heading, paragraph or image above.'}));wrap.append(list);return wrap;
+}
 function castManagerBlock(it) {
   it.cast ||= [];
   if (!it.cast.length && Array.isArray(it.castDetails) && it.castDetails.length) {
@@ -1102,6 +1128,7 @@ async function preview(it) {
       if (payload[key] && S.pending[payload[key]]) payload[key] = 'data:image/jpeg;base64,' + S.pending[payload[key]];
     }
     if (Array.isArray(payload.gallery)) payload.gallery = payload.gallery.map(g => S.pending[g] ? 'data:image/jpeg;base64,' + S.pending[g] : g);
+    if (Array.isArray(payload.bodyBlocks)) payload.bodyBlocks = payload.bodyBlocks.map(b => ({...b,image:S.pending[b.image]?'data:image/jpeg;base64,'+S.pending[b.image]:b.image}));
     const html = await api('preview', { type: S.tab, item: payload });
     const base = new URL('/', location.href).href;
     $('previewFrame').srcdoc = html.replace('<head>', `<head><base href="${base}">`);
