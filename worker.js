@@ -214,7 +214,7 @@ function validateItem(type, x, draft = false) {
         }
         if (textLength > 60000) errs.push('article text too long');
       }
-    } else if (typeof x.body !== 'string' || x.body.length > 60000) {
+    } else if (x.body !== undefined && (typeof x.body !== 'string' || x.body.length > 60000)) {
       errs.push('body must be text');
     }
     if (!realDate(x.date)) errs.push('date must be a real date (YYYY-MM-DD)');
