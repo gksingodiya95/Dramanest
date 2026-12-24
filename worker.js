@@ -186,7 +186,37 @@ function validateItem(type, x, draft = false) {
   }
   if (type === 'news') {
     if (!str(x.title, 200)) errs.push('headline is required');
-    if (typeof x.body !== 'string' || x.body.length > 60000) errs.push('body must be text');
+    // The current News editor stores structured Article Layout blocks. Keep legacy body
+    // text supported, but validate whichever representation the post actually uses.
+    if (x.bodyBlocks !== undefined) {
+      const blocks = x.bodyBlocks;
+      const allowedBlocks = ['heading', 'subheading', 'paragraph', 'image', 'spacer'];
+      if (!Array.isArray(blocks) || blocks.length > 200) {
+        errs.push('bodyBlocks must be a list of up to 200 article blocks');
+      } else {
+        let textLength = 0;
+        for (const block of blocks) {
+          if (!block || typeof block !== 'object' || !allowedBlocks.includes(block.type)) {
+            errs.push('bodyBlocks contains an unsupported block');
+            break;
+          }
+          if (['heading', 'subheading', 'paragraph'].includes(block.type)) {
+            if (typeof block.text !== 'string') errs.push('article text blocks must contain text');
+            else textLength += block.text.length;
+          }
+          if (block.type === 'image') {
+            if (!imageRef(block.image)) errs.push('article image path is not allowed');
+            if (!optStr(block.caption, 300)) errs.push('article image caption too long');
+          }
+          if (block.type === 'spacer' && block.height !== undefined && !intBetween(block.height, 8, 160)) {
+            errs.push('article spacing must be between 8 and 160 pixels');
+          }
+        }
+        if (textLength > 60000) errs.push('article text too long');
+      }
+    } else if (typeof x.body !== 'string' || x.body.length > 60000) {
+      errs.push('body must be text');
+    }
     if (!realDate(x.date)) errs.push('date must be a real date (YYYY-MM-DD)');
     if (!imageRef(x.image)) errs.push('image path is not allowed');
     if (!slugList(x.related)) errs.push('related must be a list of slugs');

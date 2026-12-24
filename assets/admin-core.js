@@ -127,7 +127,28 @@ export function validateItem(type, x) {
   if (type === 'news') {
     if (!String(x.title || '').trim()) errs.push('headline is required');
     if (!realDate(x.date || '')) errs.push('date must be a real date');
-    if (typeof x.body !== 'string') errs.push('body must be text');
+    // New Article Layout editor saves bodyBlocks; legacy posts may still use body.
+    if (x.bodyBlocks !== undefined) {
+      const blocks = x.bodyBlocks;
+      const allowedBlocks = ['heading', 'subheading', 'paragraph', 'image', 'spacer'];
+      if (!Array.isArray(blocks) || blocks.length > 200) errs.push('article layout must contain up to 200 blocks');
+      else {
+        let textLength = 0;
+        for (const block of blocks) {
+          if (!block || typeof block !== 'object' || !allowedBlocks.includes(block.type)) {
+            errs.push('article layout contains an unsupported block'); break;
+          }
+          if (['heading', 'subheading', 'paragraph'].includes(block.type)) {
+            if (typeof block.text !== 'string') errs.push('article text blocks must contain text');
+            else textLength += block.text.length;
+          }
+          if (block.type === 'image' && block.image && !IMAGE.test(block.image)) errs.push('article image path is not allowed');
+          if (block.type === 'image' && typeof (block.caption || '') !== 'string') errs.push('article image caption must be text');
+          if (block.type === 'spacer' && block.height !== undefined && (!Number.isInteger(block.height) || block.height < 8 || block.height > 160)) errs.push('article spacing must be between 8 and 160 pixels');
+        }
+        if (textLength > 60000) errs.push('article text is too long');
+      }
+    } else if (typeof x.body !== 'string') errs.push('body must be text');
     if (x.image && !IMAGE.test(x.image)) errs.push('image path is not allowed');
   }
   if (x.born !== undefined && x.born !== null && x.born !== '' && !realDate(x.born)) errs.push('date of birth must be a real date');
