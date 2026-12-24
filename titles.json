@@ -1,5 +1,73 @@
 [
   {
+    "slug": "love-in-red-dust",
+    "title": "Love in Red Dust",
+    "native": "红尘四合",
+    "alternativeTitle": "Hong Chen Si He , 紅塵四合",
+    "type": "Drama",
+    "country": "China",
+    "status": "Upcoming",
+    "upcomingCategory": "C-Drama",
+    "release": "2026- ?",
+    "premieresOn": "",
+    "year": 2026,
+    "episodes": 34,
+    "duration": "45 minutes ",
+    "network": "iQiyi",
+    "screenwriter": "Qin Wen",
+    "rating": null,
+    "director": "Chu Yui Bun",
+    "genres": [
+      "Historical",
+      "Mystery",
+      "Romance"
+    ],
+    "watch": "iQIYI (Subscription), Viki(Subscription)",
+    "cast": [
+      {
+        "person": "xu-ruo-han",
+        "role": "Main",
+        "character": "",
+        "photo": ""
+      },
+      {
+        "person": "wang-xing-yue",
+        "role": "Main",
+        "character": "Yuwen Hong Ce",
+        "photo": "images/cast-love-in-red-dust-wang-xing-yue-my1jfuvt6.jpg"
+      },
+      {
+        "person": "chang-long",
+        "role": "Supporting",
+        "character": "Yuwen Hong Tao",
+        "photo": "images/cast-love-in-red-dust-chang-long-my1jgumi7.jpg"
+      },
+      {
+        "person": "chen-shu-jun",
+        "role": "Supporting",
+        "character": "Bao Xiao Man",
+        "photo": "images/cast-love-in-red-dust-chen-shu-jun-my1jhr2x8.jpg"
+      },
+      {
+        "person": "cheng-hong-xin",
+        "role": "Supporting",
+        "character": "Yue Kun / Wen Ru Jian",
+        "photo": "images/cast-love-in-red-dust-cheng-hong-xin-my1jiil59.jpg"
+      }
+    ],
+    "synopsis": "On the night of the Mid-Autumn Festival, General Yuwen Hong Ce suffers a devastating ambush in Sailun Valley, losing his entire army. Determined to uncover the truth behind the corruption of military equipment, he retreats into hiding and patiently awaits his chance for justice. Meanwhile, Wen Ding Yi's world collapses when her father is falsely accused of treason, leading to the destruction of her family. Forced to abandon her identity, she assumes the name Mu Xiao Shu and disguises herself as a man to become an executioner's apprentice.\n\nEight years later, fate brings them together at an execution ground, where Hong Ce saves Xiao Shu from death. Neither realizes the other's true identity. Unaware that their pasts are connected by betrayal, revenge, and a devastating royal conspiracy, they are unknowingly drawn into a dangerous journey that could change both their destinies.\n\nSource: iQIYI, MyDramaList, Edit By DramaUpdates \n\nAdapted from: Hong Chen Si He (红尘四合) by You Si Jie (尤四姐).",
+    "poster": "images/titles-love-in-red-dust-my1jc7360.jpg",
+    "gallery": [
+      "images/titles-love-in-red-dust-g-my1jd4wy1.jpg",
+      "images/titles-love-in-red-dust-g-my1jd50s2.jpg",
+      "images/titles-love-in-red-dust-g-my1jd54l3.jpg",
+      "images/titles-love-in-red-dust-g-my1jd5a44.jpg",
+      "images/titles-love-in-red-dust-g-my1jd5ep5.jpg"
+    ],
+    "thumb": "",
+    "hue": 207
+  },
+  {
     "slug": "sweetest-rebellion",
     "title": "Sweetest Rebellion",
     "native": "一枕春华",
