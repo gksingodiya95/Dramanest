@@ -148,7 +148,7 @@ export function validateItem(type, x) {
         }
         if (textLength > 60000) errs.push('article text is too long');
       }
-    } else if (typeof x.body !== 'string') errs.push('body must be text');
+    } else if (x.body !== undefined && typeof x.body !== 'string') errs.push('body must be text');
     if (x.image && !IMAGE.test(x.image)) errs.push('image path is not allowed');
   }
   if (x.born !== undefined && x.born !== null && x.born !== '' && !realDate(x.born)) errs.push('date of birth must be a real date');
