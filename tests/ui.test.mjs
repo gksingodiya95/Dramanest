@@ -96,7 +96,7 @@ test('the admin page works at phone widths: no sideways scroll, hidden panels hi
       // manages episode-rating reports with Nationwide and Seoul fields.
       await evaluate(`[...document.querySelectorAll('#tabs .btn')].find(b => /Dramas & Movies/.test(b.textContent)).click()`);
       await sleep(150);
-      await evaluate(`document.querySelector('.rowline button').click()`);
+      await evaluate(`(() => { const row = [...document.querySelectorAll('.rowline')].find(r => r.querySelector('.r-title')?.textContent.trim() === 'Virtual Love'); if (!row) throw new Error('Virtual Love fixture is missing from the title list'); row.querySelector('button').click(); })()`);
       await sleep(150);
       const titleRating = await evaluate(`[...document.querySelectorAll('#formPane label')].some(l => l.textContent.includes('Rating 0-10'))`);
       assert.ok(titleRating, 'Dramas & Movies editor exposes the editable 0–10 score');
