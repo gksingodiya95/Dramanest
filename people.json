@@ -474,5 +474,60 @@
     "bio": "",
     "photo": "images/cast-chasing-dreams-chen-cheng-my0e00t315.jpg",
     "gallery": []
+  },
+  {
+    "slug": "daniel-zhou",
+    "name": "Daniel Zhou",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-sweetest-rebellion-daniel-zhou-my1hjxp64.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "liu-xie-ning",
+    "name": "Liu Xie Ning",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-sweetest-rebellion-liu-xie-ning-my1hnuff6.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "xu-hai-qiao",
+    "name": "Xu Hai Qiao",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-sweetest-rebellion-xu-hai-qiao-my1hqslj7.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "wu-man-si",
+    "name": "Wu Man Si",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-sweetest-rebellion-wu-man-si-my1hske88.jpg",
+    "gallery": []
+  },
+  {
+    "slug": "lv-chen-yue",
+    "name": "Lv Chen Yue",
+    "native": "",
+    "job": "Actor",
+    "country": "",
+    "born": "",
+    "bio": "",
+    "photo": "images/cast-sweetest-rebellion-lv-chen-yue-my1htqos9.jpg",
+    "gallery": []
   }
 ]

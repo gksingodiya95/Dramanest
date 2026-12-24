@@ -1,5 +1,76 @@
 [
   {
+    "slug": "sweetest-rebellion",
+    "title": "Sweetest Rebellion",
+    "native": "一枕春华",
+    "alternativeTitle": "Pillow of Spring Flowers , Yi Zhen Chun Hua etc.",
+    "type": "Drama",
+    "country": "South Korea",
+    "status": "Upcoming",
+    "upcomingCategory": "C-Drama",
+    "release": "2026 - ?",
+    "premieresOn": "",
+    "year": 2026,
+    "episodes": 34,
+    "duration": "45 minutes ",
+    "network": "iQiyi",
+    "screenwriter": "",
+    "rating": null,
+    "director": "Wang Wei ",
+    "genres": [
+      "Historical",
+      "Romance"
+    ],
+    "watch": "iQIYI",
+    "cast": [
+      {
+        "person": "daniel-zhou",
+        "role": "Main",
+        "character": "Sheng Lin Zhi",
+        "photo": "images/cast-sweetest-rebellion-daniel-zhou-my1hjxp64.jpg"
+      },
+      {
+        "person": "xu-ruo-han",
+        "role": "Main",
+        "character": "Feng Jiao Jiao",
+        "photo": "images/cast-sweetest-rebellion-xu-ruo-han-my1hl7wf5.jpg"
+      },
+      {
+        "person": "liu-xie-ning",
+        "role": "Supporting",
+        "character": "Mo Zi Jin",
+        "photo": "images/cast-sweetest-rebellion-liu-xie-ning-my1hnuff6.jpg"
+      },
+      {
+        "person": "xu-hai-qiao",
+        "role": "Supporting",
+        "character": "Jiang Zheng",
+        "photo": "images/cast-sweetest-rebellion-xu-hai-qiao-my1hqslj7.jpg"
+      },
+      {
+        "person": "wu-man-si",
+        "role": "Supporting",
+        "character": "Zhou Yao",
+        "photo": "images/cast-sweetest-rebellion-wu-man-si-my1hske88.jpg"
+      },
+      {
+        "person": "lv-chen-yue",
+        "role": "Supporting",
+        "character": "Sheng Xin",
+        "photo": "images/cast-sweetest-rebellion-lv-chen-yue-my1htqos9.jpg"
+      }
+    ],
+    "synopsis": "A powerful female CEO joins forces with a struggling “male Cinderella” to challenge social hierarchies and break through class barriers. Together, they rewrite the rules of the business world, overcome unexpected obstacles, and rise to success through ambition, resilience, and an unbreakable partnership! \n\nSource: Weibo, MyDramaList, Edit By DramaUpdates \n\n",
+    "poster": "images/titles-new-titles-my1heusa0.jpg",
+    "gallery": [
+      "images/titles-new-titles-g-my1hf0cs1.jpg",
+      "images/titles-new-titles-g-my1hf0g02.jpg",
+      "images/titles-new-titles-g-my1hf0j73.jpg"
+    ],
+    "thumb": "",
+    "hue": 334
+  },
+  {
     "slug": "chasing-dreams",
     "title": "Chasing Dreams",
     "native": "梦花廷",
