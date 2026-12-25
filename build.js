@@ -40,21 +40,12 @@ const upcoming = titles.filter(t => {
 }).sort((a, b) => a.release.localeCompare(b.release));
 const topRated = titles.filter(t => t.rating != null).sort((a, b) => b.rating - a.rating);
 const latestNews = [...news].sort(byDateDesc);
-const F = { ...(titles.find(t => t.slug === site.featured) || topRated[0] || titles[0]) };
 const row = (list, r) => `<div class="row">${list.map(t => card(t, r)).join('')}</div>`;
 
 write('index.html', page({
   rel: 'index.html', title: 'Asian Dramas, Movies & News', desc: 'Discover Asian dramas and movies, upcoming Korean and Chinese releases, actor profiles, episode ratings and entertainment news on DramaUpdates.',
   schema: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, potentialAction: { '@type': 'SearchAction', target: site.url + '/browse.html?q={q}', 'query-input': 'required name=q' } },
-  body: `${titles[0] ? `<section class="hero" style="--h:${F.hue}">
-  <div class="hero-text"><p class="eyebrow">${F.status === 'Airing' ? 'Now airing' : 'Featured'}</p>
-  <h1>${esc(F.title)}</h1><p class="hero-native">${esc(F.native)}</p>
-  <p>${esc(F.synopsis)}</p>
-  <div class="hero-meta">${rating(F)}<span>${F.episodes} ${F.episodes === 1 ? 'film' : 'episodes'}</span><span>${F.genres.map(esc).join(', ')}</span></div>
-  <a class="btn" href="titles/${F.slug}.html">Cast, rating & details</a></div>
-  ${poster(F, '', 'poster-lg')}
-</section>` : ''}
-<section class="sec"><div class="sec-head"><h2>Airing now</h2><a href="browse.html?status=Airing">See all</a></div>${row(airing, '')}</section>
+  body: `<section class="sec"><div class="sec-head"><h2>Airing now</h2><a href="browse.html?status=Airing">See all</a></div>${row(airing, '')}</section>
 ${ad()}
 <section class="sec"><div class="sec-head"><h2>Top rated</h2><a href="browse.html?sort=rating">See all</a></div>${row(topRated.slice(0, 8), '')}</section>
 <section class="split">
