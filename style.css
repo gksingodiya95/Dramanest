@@ -530,3 +530,13 @@ body{
   height:auto;
   object-fit:contain;
 }
+
+/* Poster thumbnails in the home-page Coming soon list */
+.up-list a{grid-template-columns:76px 110px minmax(0,1fr) auto;align-items:center;gap:4px 14px}
+.up-list .up-poster{width:76px;aspect-ratio:3/4;grid-row:1/span 3;overflow:hidden;border-radius:8px}
+.up-list .up-poster img{width:100%;height:100%;object-fit:cover;display:block}
+.up-list .up-date{grid-column:2;grid-row:1/span 2;align-self:center}
+.up-list .up-title{grid-column:3;grid-row:1}
+.up-list .up-meta{grid-column:3;grid-row:2}
+.up-list .countdown{grid-column:4;grid-row:1/span 2}
+@media(max-width:560px){.up-list a{grid-template-columns:64px 1fr;gap:3px 12px}.up-list .up-poster{width:64px;grid-column:1;grid-row:1/span 3}.up-list .up-date{grid-column:2;grid-row:1}.up-list .up-title{grid-column:2;grid-row:2}.up-list .up-meta{grid-column:2;grid-row:3}.up-list .countdown{grid-column:2;grid-row:4;justify-self:start}}
