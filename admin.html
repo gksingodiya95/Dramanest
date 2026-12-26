@@ -1318,8 +1318,10 @@ async function save() {
       const name = it[TYPES[type].label] || 'Untitled';
       if (errs.length) problems.push(`${name} (${TYPES[type].noun}): ${errs.join(', ')}`);
       if (!it.slug) problems.push(`${name}: URL name is empty`);
-      if (seen.has(it.slug)) problems.push(`Two posts share the URL name “${it.slug}”: ${seen.get(it.slug)} and ${name}`);
-      seen.set(it.slug, name);
+      if (type !== 'news') {
+        if (seen.has(it.slug)) problems.push(`Two posts share the URL name “${it.slug}”: ${seen.get(it.slug)} and ${name}`);
+        seen.set(it.slug, name);
+      }
     }
   }
   if (problems.length) {
@@ -1377,7 +1379,7 @@ $('logoutBtn').onclick = async () => { try { await api('logout', {}); } catch { 
 $('saveBtn').onclick = save;
 $('bulkSyncBtn').onclick = bulkSyncCastPhotos;
 $('addBtn').onclick = () => {
-  const item = { ...blank(S.tab), _draft: true, _new: true };
+  const item = { ...blank(S.tab), _draft: S.tab !== 'news', _new: true };
   item.slug = nextFreeSlug(slugify(item[TYPES[S.tab].label] || 'new-' + S.tab), S.tab, item);
   S.data[S.tab].unshift(item); S.sel = 0; markDirty(); renderAll();
   const first = document.querySelector('.fgrid input, .fgrid textarea');
