@@ -195,7 +195,7 @@
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" defer></script>
 <script type="module">
-import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core-v6.js?v=20261226-admin-save-fix1';
+import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core-v6.js?v=20261226-news-optional-fix2';
 
 // Defensive fallback for older cached core modules: keep the independent Ratings editor available.
 if (!TYPES.ratings) {
@@ -1312,7 +1312,8 @@ async function save() {
   for (const type of Object.keys(TYPES)) {
     const seen = new Map();
     for (const it of S.data[type]) {
-      it.slug = slugify(it.slug || it[TYPES[type].label]);
+      it.slug = slugify(it.slug || it[TYPES[type].label] || (type === 'news' ? 'news-post' : '')); 
+      if (type === 'news' && !it.slug) it.slug = 'news-post';
       const errs = validateItem(type, it);
       const name = it[TYPES[type].label] || 'Untitled';
       if (errs.length) problems.push(`${name} (${TYPES[type].noun}): ${errs.join(', ')}`);
