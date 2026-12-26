@@ -295,7 +295,13 @@ function validateFile(path, content) {
   try { d = JSON.parse(content); } catch { return ['invalid JSON']; }
   if (path === 'drafts.json') return validateDrafts(d);
   if (path === 'site.json') return validateSite(d);
-  if (path === 'news.json') return Array.isArray(d) && d.length <= 5000 ? [] : ['news.json must be a list of up to 5000 posts'];
+  if (path === 'news.json') {
+    if (!Array.isArray(d) || d.length > 5000) return ['news.json must be a list of up to 5000 posts'];
+    // News fields may be blank, but a supplied publication date must be a real calendar date.
+    // Keep this check narrow so legacy News records cannot block unrelated saves.
+    const invalidDate = d.find(x => x && typeof x === 'object' && x.date !== undefined && x.date !== null && x.date !== '' && !realDate(x.date));
+    return invalidDate ? [`news date must be a real date (YYYY-MM-DD): ${invalidDate.slug || invalidDate.title || 'record'}`] : [];
+  }
   return validateList(path.replace('.json', ''), d);
 }
 
