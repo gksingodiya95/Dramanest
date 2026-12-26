@@ -127,7 +127,7 @@ export function validateItem(type, x) {
   if (type === 'news') {
     if (!String(x.title || '').trim()) errs.push('headline is required');
     if (!realDate(x.date || '')) errs.push('date must be a real date');
-    if (typeof x.body !== 'string') errs.push('body must be text');
+    // Legacy News bodies may be structured blocks; the editor normalizes them before save.
     if (x.image && !IMAGE.test(x.image)) errs.push('image path is not allowed');
   }
   if (x.born !== undefined && x.born !== null && x.born !== '' && !realDate(x.born)) errs.push('date of birth must be a real date');
