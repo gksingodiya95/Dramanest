@@ -2,5 +2,28 @@
   "titles": [],
   "people": [],
   "ratings": [],
-  "news": []
+  "news": [
+    {
+      "slug": "ffdghjjk-kvfyujh",
+      "title": "Ffdghjjk kvfyujh ",
+      "date": "2026-12-26",
+      "category": "News",
+      "summary": "",
+      "related": [],
+      "image": "images/news-new-news-my4ok06a1.jpg",
+      "gallery": [
+        "images/news-new-news-g-my4ojtu90.jpg"
+      ],
+      "bodyBlocks": [
+        {
+          "type": "paragraph",
+          "text": "Pass ho gaya test aage ki process karovjgfghhh"
+        },
+        {
+          "type": "subheading",
+          "text": "Chhhhgftyhhb\n"
+        }
+      ]
+    }
+  ]
 }
