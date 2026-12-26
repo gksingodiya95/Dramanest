@@ -2,5 +2,19 @@
   "titles": [],
   "people": [],
   "ratings": [],
-  "news": []
+  "news": [
+    {
+      "slug": "new-drama",
+      "title": "New drama",
+      "date": "2026-12-26",
+      "category": "News",
+      "summary": "",
+      "related": [],
+      "body": "",
+      "image": "images/news-new-news-my4f317w0.jpg",
+      "gallery": [],
+      "bodyBlocks": [],
+      "seoTitle": "Newdrama"
+    }
+  ]
 }
