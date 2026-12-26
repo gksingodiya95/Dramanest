@@ -679,9 +679,9 @@ export default {
         for (const f of files) {
           if (!f || f.delete || typeof f.content !== 'string') continue;
           if (f.path === 'news.json') {
-            try { const rows = JSON.parse(f.content); if (Array.isArray(rows)) rows.forEach(normalizeLegacyNewsBody); f.content = JSON.stringify(rows, null, 2) + '\\n'; } catch {}
+            try { const rows = JSON.parse(f.content); if (Array.isArray(rows)) rows.forEach(normalizeLegacyNewsBody); f.content = JSON.stringify(rows, null, 2) + '\n'; } catch {}
           } else if (f.path === 'drafts.json') {
-            try { const drafts = JSON.parse(f.content); if (Array.isArray(drafts.news)) drafts.news.forEach(normalizeLegacyNewsBody); f.content = JSON.stringify(drafts, null, 2) + '\\n'; } catch {}
+            try { const drafts = JSON.parse(f.content); if (Array.isArray(drafts.news)) drafts.news.forEach(normalizeLegacyNewsBody); f.content = JSON.stringify(drafts, null, 2) + '\n'; } catch {}
           }
         }
         if (!files.length && !deletes.length) return json({ error: 'Nothing to save' }, 400);
