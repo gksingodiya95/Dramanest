@@ -139,7 +139,37 @@ const realDate = v => {
 const intBetween = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
 const numOrEmpty = (v, lo, hi) => v === null || v === undefined || intBetween(v, lo, hi);
 
+// Convert older structured article-body values into the current Article Layout format.
+function normalizeLegacyNewsBody(item) {
+  if (!item || typeof item !== 'object' || item.bodyBlocks !== undefined || item.body === undefined || typeof item.body === 'string') return item;
+  const allowed = new Set(['heading', 'subheading', 'paragraph', 'image', 'spacer']);
+  const raw = item.body;
+  const candidates = Array.isArray(raw) ? raw : raw && typeof raw === 'object'
+    ? (raw.blocks || raw.children || raw.paragraphs || raw.ops || null) : null;
+  if (Array.isArray(candidates) && candidates.every(b => b && typeof b === 'object' && allowed.has(b.type))) {
+    item.bodyBlocks = candidates.map(b => ({ ...b }));
+  } else {
+    const extract = value => {
+      if (typeof value === 'string') return value;
+      if (typeof value === 'number') return String(value);
+      if (Array.isArray(value)) return value.map(extract).filter(Boolean).join('\n\n');
+      if (value && typeof value === 'object') {
+        for (const key of ['text', 'content', 'markdown', 'html', 'value', 'insert', 'paragraphs', 'children', 'ops', 'blocks']) {
+          if (value[key] !== undefined) { const out = extract(value[key]); if (out) return out; }
+        }
+        return JSON.stringify(value);
+      }
+      return '';
+    };
+    const text = extract(raw);
+    item.bodyBlocks = text ? [{ type: 'paragraph', text }] : [];
+  }
+  delete item.body;
+  return item;
+}
+
 function validateItem(type, x, draft = false) {
+  if (type === 'news') normalizeLegacyNewsBody(x);
   const errs = [];
   if (!x || typeof x !== 'object') return ['not an object'];
   if (!SLUG.test(x.slug || '')) errs.push('slug must be lowercase letters, numbers and dashes');
@@ -645,6 +675,15 @@ export default {
         if (b.head !== head) return json({ error: 'Repository changed elsewhere. Reload the page, then redo your edit.' }, 409);
         const files = Array.isArray(b.files) ? b.files : [];
         const deletes = Array.isArray(b.deletes) ? b.deletes : [];
+        // Normalize legacy structured news bodies before validation and before committing JSON.
+        for (const f of files) {
+          if (!f || f.delete || typeof f.content !== 'string') continue;
+          if (f.path === 'news.json') {
+            try { const rows = JSON.parse(f.content); if (Array.isArray(rows)) rows.forEach(normalizeLegacyNewsBody); f.content = JSON.stringify(rows, null, 2) + '\n'; } catch {}
+          } else if (f.path === 'drafts.json') {
+            try { const drafts = JSON.parse(f.content); if (Array.isArray(drafts.news)) drafts.news.forEach(normalizeLegacyNewsBody); f.content = JSON.stringify(drafts, null, 2) + '\n'; } catch {}
+          }
+        }
         if (!files.length && !deletes.length) return json({ error: 'Nothing to save' }, 400);
         if (files.length + deletes.length > MAX_FILES) return json({ error: `Too many files in one save (max ${MAX_FILES})` }, 400);
         const problems = [];
