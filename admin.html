@@ -195,7 +195,7 @@
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" defer></script>
 <script type="module">
-import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core-v6.js';
+import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core-v6.js?v=20261226-admin-save-fix1';
 
 // Defensive fallback for older cached core modules: keep the independent Ratings editor available.
 if (!TYPES.ratings) {
@@ -299,6 +299,8 @@ async function load() {
     const drafts = (Array.isArray(d['drafts.json']?.[type]) ? d['drafts.json'][type] : []).map(x => ({ ...x, _draft: true, _lock: true }));
     const live = d[file].map(x => ({ ...x, _lock: true }));
     S.data[type] = [...drafts, ...live];
+    // Normalize every legacy News record immediately after loading, including drafts.
+    if (type === 'news') S.data[type].forEach(normalizeLegacyNewsBody);
   }
   S.dirty = false;
   S.checked.clear();
@@ -550,7 +552,13 @@ function fieldsBlock(it, type) {
 
 
 function normalizeLegacyNewsBody(item) {
-  if (!item || typeof item !== 'object' || item.bodyBlocks !== undefined || item.body === undefined || typeof item.body === 'string') return item;
+  if (!item || typeof item !== 'object') return item;
+  // Article Layout is canonical when present; discard only a malformed legacy body.
+  if (item.bodyBlocks !== undefined) {
+    if (item.body !== undefined && typeof item.body !== 'string') delete item.body;
+    return item;
+  }
+  if (item.body === undefined || typeof item.body === 'string') return item;
   const allowed = new Set(['heading', 'subheading', 'paragraph', 'image', 'spacer']);
   const raw = item.body;
   const candidates = Array.isArray(raw) ? raw : raw && typeof raw === 'object'
@@ -1298,6 +1306,9 @@ async function save() {
       }
     }
   }
+  // Normalize all News rows before validation so one old record cannot block
+  // unrelated edits or draft deletions from being saved.
+  (S.data.news || []).forEach(normalizeLegacyNewsBody);
   for (const type of Object.keys(TYPES)) {
     const seen = new Map();
     for (const it of S.data[type]) {
