@@ -127,7 +127,11 @@ function normalizeLegacyNewsBody(item) {
 
 /** Problems that block a save. The Worker re-checks everything; this is for instant feedback. */
 export function validateItem(type, x) {
-  if (type === 'news') normalizeLegacyNewsBody(x);
+  if (!x || typeof x !== 'object') return ['not an object'];
+  if (type === 'news') {
+    normalizeLegacyNewsBody(x);
+    return []; // News posts are optional-field content; legacy rows never block saves.
+  }
   const errs = [];
   if (!SLUG.test(x.slug || '')) errs.push('URL name must be lowercase letters, numbers and dashes');
   if (type === 'titles') {
