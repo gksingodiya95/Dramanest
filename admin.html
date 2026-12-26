@@ -195,7 +195,7 @@
 
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" defer></script>
 <script type="module">
-import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG, normalizeLegacyNewsBody } from './assets/admin-core-v6.js';
+import { TYPES, fieldsFor, slugify, blank, validateItem, commitFiles, normaliseRows, csvTemplate, internal, toISODate, SLUG } from './assets/admin-core-v6.js';
 
 // Defensive fallback for older cached core modules: keep the independent Ratings editor available.
 if (!TYPES.ratings) {
@@ -548,6 +548,34 @@ function fieldsBlock(it, type) {
   return wrap;
 }
 
+
+function normalizeLegacyNewsBody(item) {
+  if (!item || typeof item !== 'object' || item.bodyBlocks !== undefined || item.body === undefined || typeof item.body === 'string') return item;
+  const allowed = new Set(['heading', 'subheading', 'paragraph', 'image', 'spacer']);
+  const raw = item.body;
+  const candidates = Array.isArray(raw) ? raw : raw && typeof raw === 'object'
+    ? (raw.blocks || raw.children || raw.paragraphs || raw.ops || null) : null;
+  if (Array.isArray(candidates) && candidates.every(b => b && typeof b === 'object' && allowed.has(b.type))) {
+    item.bodyBlocks = candidates.map(b => ({ ...b }));
+  } else {
+    const extract = value => {
+      if (typeof value === 'string') return value;
+      if (typeof value === 'number') return String(value);
+      if (Array.isArray(value)) return value.map(extract).filter(Boolean).join('\n\n');
+      if (value && typeof value === 'object') {
+        for (const key of ['text', 'content', 'markdown', 'html', 'value', 'insert', 'paragraphs', 'children', 'ops', 'blocks']) {
+          if (value[key] !== undefined) { const out = extract(value[key]); if (out) return out; }
+        }
+        return JSON.stringify(value);
+      }
+      return '';
+    };
+    const text = extract(raw);
+    item.bodyBlocks = text ? [{ type: 'paragraph', text }] : [];
+  }
+  delete item.body;
+  return item;
+}
 
 function articleBlocksBlock(it) {
   normalizeLegacyNewsBody(it);
