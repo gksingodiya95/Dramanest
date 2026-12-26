@@ -97,7 +97,7 @@ export function realDate(v) {
 }
 
 // Convert older structured article-body values into the current Article Layout format.
-export function normalizeLegacyNewsBody(item) {
+function normalizeLegacyNewsBody(item) {
   if (!item || typeof item !== 'object' || item.bodyBlocks !== undefined || item.body === undefined || typeof item.body === 'string') return item;
   const allowed = new Set(['heading', 'subheading', 'paragraph', 'image', 'spacer']);
   const raw = item.body;
