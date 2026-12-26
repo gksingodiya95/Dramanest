@@ -96,8 +96,38 @@ export function realDate(v) {
   return !isNaN(d) && d.toISOString().slice(0, 10) === v;
 }
 
+// Convert older structured article-body values into the current Article Layout format.
+function normalizeLegacyNewsBody(item) {
+  if (!item || typeof item !== 'object' || item.bodyBlocks !== undefined || item.body === undefined || typeof item.body === 'string') return item;
+  const allowed = new Set(['heading', 'subheading', 'paragraph', 'image', 'spacer']);
+  const raw = item.body;
+  const candidates = Array.isArray(raw) ? raw : raw && typeof raw === 'object'
+    ? (raw.blocks || raw.children || raw.paragraphs || raw.ops || null) : null;
+  if (Array.isArray(candidates) && candidates.every(b => b && typeof b === 'object' && allowed.has(b.type))) {
+    item.bodyBlocks = candidates.map(b => ({ ...b }));
+  } else {
+    const extract = value => {
+      if (typeof value === 'string') return value;
+      if (typeof value === 'number') return String(value);
+      if (Array.isArray(value)) return value.map(extract).filter(Boolean).join('\n\n');
+      if (value && typeof value === 'object') {
+        for (const key of ['text', 'content', 'markdown', 'html', 'value', 'insert', 'paragraphs', 'children', 'ops', 'blocks']) {
+          if (value[key] !== undefined) { const out = extract(value[key]); if (out) return out; }
+        }
+        return JSON.stringify(value);
+      }
+      return '';
+    };
+    const text = extract(raw);
+    item.bodyBlocks = text ? [{ type: 'paragraph', text }] : [];
+  }
+  delete item.body;
+  return item;
+}
+
 /** Problems that block a save. The Worker re-checks everything; this is for instant feedback. */
 export function validateItem(type, x) {
+  if (type === 'news') normalizeLegacyNewsBody(x);
   const errs = [];
   if (!SLUG.test(x.slug || '')) errs.push('URL name must be lowercase letters, numbers and dashes');
   if (type === 'titles') {
