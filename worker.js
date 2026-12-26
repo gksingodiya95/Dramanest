@@ -215,8 +215,40 @@ function validateItem(type, x, draft = false) {
     if (!imageRef(x.image)) errs.push('image path is not allowed');
   }
   if (type === 'news') {
-    // News content fields are optional. Existing malformed legacy posts/drafts
-    // are isolated from new post saves; only collection structure is enforced.
+    // News fields are optional: blank values are accepted, but supplied values
+    // still need to be safe and well-formed. Legacy non-text body is normalized
+    // above so old records cannot block an unrelated new post save.
+    if (x.title !== undefined && !optStr(x.title, 200)) errs.push('headline must be text');
+    if (x.date !== undefined && x.date !== null && x.date !== '' && !realDate(x.date)) errs.push('date must be a real date (YYYY-MM-DD)');
+    if (x.body !== undefined && typeof x.body !== 'string') errs.push('body must be text');
+    if (x.body !== undefined && typeof x.body === 'string' && x.body.length > 60000) errs.push('body too long');
+    if (x.bodyBlocks !== undefined) {
+      const blocks = x.bodyBlocks;
+      const allowedBlocks = ['heading', 'subheading', 'paragraph', 'image', 'spacer'];
+      if (!Array.isArray(blocks) || blocks.length > 200) errs.push('bodyBlocks must be a list of up to 200 article blocks');
+      else {
+        let textLength = 0;
+        for (const block of blocks) {
+          if (!block || typeof block !== 'object' || !allowedBlocks.includes(block.type)) {
+            errs.push('bodyBlocks contains an unsupported block'); break;
+          }
+          if (['heading', 'subheading', 'paragraph'].includes(block.type)) {
+            if (block.text !== undefined && typeof block.text !== 'string') errs.push('article text blocks must contain text');
+            else textLength += (block.text || '').length;
+          }
+          if (block.type === 'image') {
+            if (block.image !== undefined && block.image !== '' && !imageRef(block.image)) errs.push('article image path is not allowed');
+            if (!optStr(block.caption, 300)) errs.push('article image caption too long');
+          }
+          if (block.type === 'spacer' && block.height !== undefined && !intBetween(block.height, 8, 160)) errs.push('article spacing must be between 8 and 160 pixels');
+        }
+        if (textLength > 60000) errs.push('article text too long');
+      }
+    }
+    if (x.image !== undefined && x.image !== '' && !imageRef(x.image)) errs.push('image path is not allowed');
+    if (x.gallery !== undefined && (!Array.isArray(x.gallery) || x.gallery.length > 12 || !x.gallery.every(imageRef))) errs.push('gallery must be up to 12 images');
+    if (x.related !== undefined && !slugList(x.related)) errs.push('related must be a list of slugs');
+    if (!optStr(x.summary, 400)) errs.push('summary too long');
   }
   if (!optStr(x.category, 60)) errs.push('category too long');
   return errs;
