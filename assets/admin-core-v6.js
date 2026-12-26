@@ -56,6 +56,7 @@ export const TYPES = {
       { key: 'date', label: 'Date', kind: 'date', required: true },
       { key: 'category', label: 'Category', kind: 'text' },
       { key: 'summary', label: 'One-line summary', kind: 'text', wide: true },
+      { key: 'description', label: 'Description', kind: 'textarea', wide: true },
       { key: 'related', label: 'Related title slugs (comma separated)', kind: 'list' },
       { key: 'body', label: 'Full story (blank line between paragraphs)', kind: 'textarea', wide: true },
       { key: 'slug', label: 'URL name', kind: 'text' },
