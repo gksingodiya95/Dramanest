@@ -550,6 +550,7 @@ function fieldsBlock(it, type) {
 
 
 function articleBlocksBlock(it) {
+  normalizeLegacyNewsBody(it);
   if (!Array.isArray(it.bodyBlocks)) it.bodyBlocks = String(it.body || '').split(/\n\n+/).filter(p => p.length).map(text => ({ type:'paragraph', text }));
   const wrap=el('section',{class:'article-block-editor wide'});
   wrap.append(el('div',{},el('h3',{style:'margin:0;font-size:17px',text:'Article layout'}),el('p',{class:'note',text:'Add blocks in the exact order you want. Text line breaks and blank lines are preserved.'})));
