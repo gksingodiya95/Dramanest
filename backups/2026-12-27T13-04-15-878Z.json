@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-26T05:14:52.841Z",
-  "head": "6b830ec8e5ef94a7a3d766867520a9eae2e1a193",
+  "createdAt": "2026-12-27T13:04:18.220Z",
+  "head": "5819d46f0c8b5a3bf3e1936b384d9968d0aef0b7",
   "note": "Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.",
   "files": {
     "site.json": {
@@ -1493,6 +1493,102 @@
     ],
     "news.json": [
       {
+        "slug": "key-to-the-phoenix-heart-season-2-is-reportedly-in-preparation",
+        "title": "❤️ Key To The Phoenix Heart SEASON 2 IS REPORTEDLY IN PREPARATION!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-key-to-the-phoenix-heart-season-2-is-reportedly-in-preparation-my5gmptz0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting news for fans of Key To The Phoenix Heart! The second season of the drama, titled 雀骨第二季, is reportedly in preparation, bringing fresh hope for viewers eager to revisit this story. 🎬✨\n\nOriginal leads #HouMinghao and #AiMi are also rumored to reprise their roles, raising expectations for a possible reunion.\n\nAlthough production details and the returning cast have not yet been officially confirmed, fans are already looking forward to another chapter with the original pairing.\n\nHoping for more exciting updates soon! 🥰\n"
+          }
+        ]
+      },
+      {
+        "slug": "the-winner-cdrama-again-eyes-a-2027-premiere",
+        "title": "The Winner Cdrama Again EYES A 2027 PREMIERE!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-the-green-wind-blows-again-eyes-a-2027-premiere-my5gg20r0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting news for C-drama fans! The upcoming Youku drama #TheGreenWindBlowsAgain, also known as #TheWinner, starring #TianXiwei and #WeiDaxun, is reportedly tentatively scheduled to premiere in Q2 2027! 🎬\n\nFans are eagerly waiting to see this exciting duo share the screen in the highly anticipated series. ❤️\n\n📅 Expected Release: April–June 2027 (Q2).\n\nThe countdown to another promising C-drama begins! 🥰\n\n"
+          }
+        ]
+      },
+      {
+        "slug": "almostlovers-takes-another-step-toward-its-premiere",
+        "title": "🎉❤️ #AlmostLovers TAKES ANOTHER STEP TOWARD ITS PREMIERE!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-almostlovers-takes-another-step-toward-its-premiere-my5ge17z0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting updates for fans of #ZhaoLusi and #PengGuanying! Their upcoming Youku drama #AlmostLovers has officially launched a new Douyin account and appeared in Youku’s Coming Soon section! 📺✨\n\n🍉 Rumored Premiere Date: January 8, 2027.\n\nAlthough the release date is still tentative, these latest updates have sparked fresh excitement among viewers eagerly waiting for the series.\n\nFans are looking forward to seeing Zhao Lusi and Peng Guanying share the screen in this highly anticipated production!\n\nAre you ready for #AlmostLovers? 🥰\n"
+          }
+        ]
+      },
+      {
+        "slug": "2026-radio-and-television-variety-report-most-influential-drama-series",
+        "title": "2026 RADIO AND TELEVISION VARIETY REPORT – MOST INFLUENTIAL DRAMA SERIES!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-2026-radio-and-television-variety-report-most-influential-drama-series-my5g43zj0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "The 2026 Radio and Television Variety Report has recognized several talented actresses and their dramas, celebrating their contributions and growing influence across different generations! \n\n🌸 90 Flowers\n\n- Yang Zi – Born To Be Alive and Family Business\n- Tan Songyun – Against The Current\n\n🌷 95 Flowers\n\n- Tian Xiwei – Born With Luck and Where The Mask Ends\n- Yang Chaoyue – Sunshine Through The Rain\n- Zhang Ruonan – Live Up To Your Youth\n\n🌟 00s Actresses\n\n- Liu Haocun – Leading Role\n\nCongratulations to all the actresses and their dedicated teams! 🎉 Their performances continue to captivate audiences and bring memorable stories to television. ❤️👏\n\n#YangZi #TanSongyun #TianXiwei #ZhangRuonan #LiuHaocun #ChineseDramas"
+          }
+        ]
+      },
+      {
+        "slug": "xiaomi-tv-announces-the-2026-top-10-artists-of-the-year",
+        "title": "🏆✨ XIAOMI TV ANNOUNCES THE 2026 TOP 10 ARTISTS OF THE YEAR!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-xiaomi-tv-announces-the-2026-top-10-artists-of-the-year-my5g04rl0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Xiaomi TV has officially revealed its 2026 Artist of the Year winners, celebrating ten outstanding actors and actresses across five major categories. Here are all the winners and their recognized works!\n\n🏆 Winners by Category:\n\n1. Influential Actress / Actor of the Year\n   \n   - Yang Zi — Born to Be Alive, The Heir\n   - Xiao Zhan — Small Town Remedy\n\n2. Screen Domination of the Year\n   \n   - Tian Xiwei — Genius Girlfriend, Pursuit of Jade\n   - Huang Jingyu — The Punishment, Forging Justice\n\n3. Star Appeal of the Year\n   \n   - Xu Ruohan — The Lament of Autumn\n   - Zhang Linghe — Pursuit of Jade, Overdo\n\n4. Acting Talent of the Year\n   \n   - Ren Suxi — The Devil Between Us\n   - Wang Xiao — Born with Luck, The Devil Between Us\n\n5. Period/Costume Drama Star of the Year\n   \n   - Wang Churan — Overdo\n   - Cheng Yi — River of No Return\n\nCongratulations to all ten stars on their wonderful achievements! ❤️🎉\n\n#XiaomiTV #ArtistOfTheYear #YangZi #XiaoZhan #ZhangLinghe #CDrama"
+          }
+        ]
+      },
+      {
+        "slug": "9-upcoming-costume-romance-c-dramas-to-watch-in-2027-part-1",
+        "title": "9 UPCOMING COSTUME ROMANCE C-DRAMAS TO WATCH IN 2027! (PART 1)",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-9-upcoming-costume-romance-c-dramas-to-watch-in-2027-part-1-my5fwyx00.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "\nChinese costume dramas are bringing an exciting mix of historical romance, court conspiracies, revenge, literary adaptations, and fantasy adventures to the anticipated 2027 lineup! From powerful royal figures to mysterious supernatural worlds, these nine upcoming productions feature promising storylines and highly anticipated lead pairings. Here’s a closer look! 🎬\n\n1. Dancing with the Tide (MGTV)\nStarring Tan Jianci and Lu Yuxiao, this historical romance is adapted from Why Not Cross the River Together. Two adversaries become allies as they navigate shifting loyalties, court politics, and challenges threatening their homeland. The drama is rumored to premiere in January 2027.\n\n2. Sea of No Return (Youku)\nLi Yunrui and Liu Xiening star in this adaptation of Jin Yin Cuo. An ambitious lord and an imperial princess become entangled in revenge and a century-old feud, gradually discovering devotion amid conflict.\n\n3. Empress Reborn (Tencent Video)\nMeng Ziyi and Wang Hedi lead this revenge-driven historical drama. A reborn heroine joins forces with a young marquis to confront conspiracies, settle past grievances, and restore order.\n\n4. Chasing Dreams (Tencent Video)\nStarring Zhang Jingyi and Chen Zheyuan, this fantasy romance follows Princess Ti Lan and General Tang Qian Zi as palace conspiracies and political turmoil challenge their relationship.\n\n5. The Road to Glory (Tencent Video)\nZhang Linghe and Lin Yun star as Xiao Li and Wen Yu. After helping a princess reclaim her throne, Xiao Li rises from humble beginnings to become the King of Wei.\n\n6. Love in Red Dust (iQIYI)\nWang Xingyue and Xu Ruohan headline this historical mystery-romance, featuring hidden identities, disguises, investigations, and complicated palace secrets.\n\n7. Fated Master and Disciple / Let's Fight (iQIYI, Tencent Video)\nJu Jingyi and Zhang Yunlong star in this fantasy romance about a hardworking disciple and her laid-back immortal master, whose clashes gradually develop into a strong partnership.\n\n8. Love in the Shell (iQIYI)\nEsther Yu and Hou Minghao lead this fantasy adaptation of Shen Xian Rou. A clam spirit and a demon hunter overcome their differences while investigating supernatural mysteries.\n\n9. The Palace Stewardess (Tencent Video)\nDing Yuxi and Song Zuer star in a story combining culinary craft, palace mysteries, romance, and political intrigue.\n\n✨ These nine titles are tentatively scheduled for 2027, making them exciting additions to the upcoming C-drama lineup. Which one are you most excited to watch? ❤️\n\n#CDrama #UpcomingCDrama #CostumeDrama #ChineseDrama2027 #CDramaUpdates #2027Dramas"
+          }
+        ]
+      },
+      {
         "slug": "crash-2-complete-episode-1-12-ratings",
         "title": "📊 Crash 2 – Complete Episode 1–12 Ratings!",
         "date": "2026-12-23",
@@ -1503,7 +1599,29 @@
         "image": "images/news-crash-2-complete-episode-1-12-ratings-mxzogg3x0.jpg",
         "gallery": [],
         "seoTitle": "Crash 2 – Complete Episode 1–12 Ratings!",
-        "seoDesc": "ENA’s action-packed drama has officially concluded its 12-episode run! Here’s the complete Nielsen Korea viewership breakdown:"
+        "seoDesc": "ENA’s action-packed drama has officially concluded its 12-episode run! Here’s the complete Nielsen Korea viewership breakdown:",
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "ENA’s action-packed drama has officially concluded its 12-episode run! Here’s the complete Nielsen Korea viewership breakdown:"
+          },
+          {
+            "type": "paragraph",
+            "text": "📈 Nationwide & Seoul Ratings:"
+          },
+          {
+            "type": "paragraph",
+            "text": "Ep 1: 2.8% & 2.4%\n\nEp 2: 3.7% & 3.2%\n\nEp 3: 3.6% & 2.9%\n\nEp 4: 4.4% & 3.6%\n\nEp 5: 3.6% & 3.2%\n\nEp 6: 4.4% & 4.0%\n\nEp 7: 3.6% & 3.3%\n\nEp 8: 4.0% & 3.6%\n\nEp 9: 3.7% & 3.1%\n\nEp 10: 4.3% & 4.0%\n\nEp 11: 4.1% & 3.4%\n\nEp 12: 4.0% & 3.4%"
+          },
+          {
+            "type": "paragraph",
+            "text": "🏆 Highest Nationwide: 4.4% | Highest Seoul: 4.0%"
+          },
+          {
+            "type": "paragraph",
+            "text": "#Crash2 #Crash2Ep12 #kdramaratings #KDramaUpdates "
+          }
+        ]
       },
       {
         "slug": "time-magazine-s-no-1-k-dramas-of-the-year-2024-2026",
@@ -2143,6 +2261,96 @@
       }
     ],
     "ratings.json": [
+      {
+        "slug": "on-your-ground-episode-2-sees-a-ratings-decline",
+        "title": "📉 On Your Ground Episode 2 Sees a Ratings Decline!",
+        "date": "2026-12-27",
+        "summary": "MBC’s new drama recorded 1.1% nationwide on December 26, 2026, according to Nielsen Korea. Seoul metropolitan ratings were not reported.\n\n📊 Nationwide : 1.1% (47th overall)\n📊 Seoul: Not reported\n\nViewership dropped 0.5 percentage points from the premiere’s 1.6% nationwide rating. The episode also faced strong competition from SBS’s Good Partner 2 in the Saturday night time slot.\n\n",
+        "episodes": [
+          {
+            "drama": "On Your Ground",
+            "episode": "2",
+            "nationwide": "1.1%",
+            "seoul": "N/A"
+          }
+        ],
+        "image": "images/ratings-on-your-ground-episode-2-sees-a-ratings-decline-my5d8c1h0.jpg"
+      },
+      {
+        "slug": "sacred-jewel-episode-7-delivers-strong-saturday-ratings",
+        "title": "🔥📊 Sacred Jewel Episode 7 Delivers Strong Saturday Ratings!",
+        "date": "2026-12-27",
+        "summary": "🔥📊 Sacred Jewel Episode 7 Delivers Strong Saturday Ratings!\n\nJTBC’s weekend drama recorded 5.6% nationwide and 5.3% in the Seoul metropolitan area on December 26, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 5.6%\n📈 Seoul : 5.3%\n🔥 Peak Rating : 6.9%\n\nThe latest episode matched Episode 6’s nationwide rating and marked a strong Saturday comeback, coming just shy of the drama’s all-time nationwide high of 5.7%! \n",
+        "episodes": [
+          {
+            "drama": "Sacred Jewel",
+            "episode": "7",
+            "nationwide": "5.6",
+            "seoul": "5.3"
+          }
+        ],
+        "image": "images/ratings-sacred-jewel-episode-7-delivers-strong-saturday-ratings-my5b5z7e0.jpg"
+      },
+      {
+        "slug": "loveonthemenu-records-a-ratings-dip-with-episode-42",
+        "title": "📊🔥 #LoveOnTheMenu Records a Ratings Dip with Episode 42!",
+        "date": "2026-12-27",
+        "summary": "KBS2’s weekend drama recorded 15.7% nationwide and 14.6% in the Seoul metropolitan area on December 26, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 15.7% (2nd overall)\n📈 Seoul : 14.6% (2nd overall)\n\nCompared to Episode 41’s 17.1% nationwide and 15.3% in Seoul, ratings declined in both regions. Nevertheless, the drama remains among the weekend’s leading broadcasts! \n\n",
+        "episodes": [
+          {
+            "drama": "Love On The Menu",
+            "episode": "Episode 42",
+            "nationwide": "15.7",
+            "seoul": "14.6"
+          }
+        ],
+        "image": ""
+      },
+      {
+        "slug": "gift-episode-7-maintains-its-no-1-time-slot-position",
+        "title": "📊🔥 Gift Episode 7 Maintains Its No. 1 Time-Slot Position!",
+        "date": "2026-12-27",
+        "summary": "tvN’s drama recorded 6.0% nationwide and 6.5% in the Seoul metropolitan area on December 26, 2026, according to Nielsen Korea.\n\n📈 Nationwide: 6.0% (No. 1 in its time slot)\n📈 Seoul: 6.5% (No. 1 in its time slot)\n\nAlthough ratings declined from Episode 6’s series highs of 7.4% nationwide and 8.0% in Seoul, the drama continues to dominate its weekend time slot! 🏆\n\n\n\n",
+        "episodes": [
+          {
+            "drama": "Gift",
+            "episode": "Episode 7",
+            "nationwide": "6.0",
+            "seoul": "6.5"
+          }
+        ],
+        "image": "images/ratings-gift-episode-7-maintains-its-no-1-time-slot-position-my59r5rw0.jpg"
+      },
+      {
+        "slug": "good-partner-2-episode-12-smashes-its-own-ratings-record",
+        "title": "🏆🔥 Good Partner 2 Episode 12 Smashes Its Own Ratings Record!",
+        "date": "2026-12-27",
+        "summary": "\nSBS’s hit legal drama achieved a new series high on December 26, 2026, recording 17.5% nationwide and 17.3% in the Seoul metropolitan area, according to Nielsen Korea.\n\n📊 Nationwide: 17.5% (new series high)\n📊 Seoul: 17.3% (new series high)\n🔥 Peak Rating: 20.1%\n👥 2049 Rating: 5.4% (peak: 6.0%)\n\nThe episode ranked No. 1 across all channels in its time slot and among Friday–Saturday dramas! 🎉\n\n\n",
+        "episodes": [
+          {
+            "drama": "Good Partner 2",
+            "episode": "Episode 12",
+            "nationwide": "17.5",
+            "seoul": "17.3"
+          }
+        ],
+        "image": "images/ratings-good-partner-2-episode-12-smashes-its-own-ratings-record-my5960rj0.jpg"
+      },
+      {
+        "slug": "goodpartner2-sets-a-new-friday-ratings-record-with-episode-11",
+        "title": " 🔥📈 #GoodPartner2 Sets a New Friday Ratings Record with Episode 11!",
+        "date": "2026-12-26",
+        "summary": "SBS’s hit legal drama recorded 14.3% nationwide and 14.6% in the Seoul metropolitan area on December 25, 2026, according to Nielsen Korea.\n\n📊 Nationwide: 14.3%\n📊 Seoul: 14.6% (new Friday broadcast high)\n🔥 Peak Rating: 16.2%\n👥 2049 Demographic Peak: 5.3% (No. 1 among Friday and weekly programs)\n\nThe drama continues its impressive run, attracting strong viewership and dominating its key target demographic! 🏆\n\n#GoodPartner2Ratings #KDramaRatings \n#GoodPartner2Episode11Ratings #SBSDrama #NielsenKorea #KDramaUpdates\n\n\n",
+        "episodes": [
+          {
+            "drama": "Good Partner Season 2",
+            "episode": "Episode 11",
+            "nationwide": "14.3",
+            "seoul": "14.6"
+          }
+        ],
+        "image": "images/ratings-goodpartner2-sets-a-new-friday-ratings-record-with-episode-11-my3ysgb00.jpg"
+      },
       {
         "slug": "onyourground-begins-its-run-with-a-1-6-premiere-rating",
         "title": "🎬📊 #OnYourGround Begins Its Run with a 1.6% Premiere Rating!",

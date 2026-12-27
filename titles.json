@@ -1,5 +1,51 @@
 [
   {
+    "slug": "almost-lover",
+    "title": "Almost Lover",
+    "native": "Deng Ke",
+    "alternativeTitle": "Lian Ren , Liu Yu , 流魚 etc.",
+    "type": "Drama",
+    "country": "China",
+    "status": "Upcoming",
+    "upcomingCategory": "C-Drama",
+    "release": "2027 - ?",
+    "premieresOn": "",
+    "year": 2027,
+    "episodes": 14,
+    "duration": "45 minutes ",
+    "network": "Youku",
+    "screenwriter": "",
+    "rating": null,
+    "director": "Deng Ke",
+    "genres": [
+      "Romance",
+      "Life"
+    ],
+    "watch": "YOUKU (优酷)  Subscription ",
+    "cast": [
+      {
+        "person": "zhao-lu-si",
+        "role": "Main",
+        "character": "Ruan Yu",
+        "photo": "images/cast-almost-lover-zhao-lu-si-my5utxxe5.jpg"
+      },
+      {
+        "person": "peng-guan-ying",
+        "role": "Main",
+        "character": "Teng Yi",
+        "photo": "images/cast-almost-lover-peng-guan-ying-my5uukov6.jpg"
+      }
+    ],
+    "synopsis": "What happens when two people meet at the wrong time but destiny keeps bringing them back together? On the eve of graduation, Ruan Yu meets Teng Yi through a part-time tutoring job. Both are chasing different dreams, with Ruan Yu determined to build a future in the big city and Teng Yi desperate to escape his family's expectations. Their unexpected connection soon turns into love, but a sudden family tragedy forces them apart.\n\nFour years later, fate reunites them through a college sports league. As they work together, both rediscover their ambitions and find new directions in life. Ruan Yu eventually leaves to pursue further studies abroad, while their paths separate once again.\n\nFour years later, another unexpected reunion gives them one final chance to choose love over distance. This time, neither is willing to let go.\n\nSource : Weibo, MyDramaList, Edit By DramaUpdates \n\nAdapted from : Liu Yu Wu Yang (流鱼无恙) by Hera Qing Qing (Hera轻轻).\n\n",
+    "poster": "images/titles-new-titles-my5ufatb0.jpg",
+    "gallery": [
+      "images/titles-new-titles-g-my5ufqpb2.jpg",
+      "images/titles-new-titles-g-my5ufqs33.jpg"
+    ],
+    "thumb": "",
+    "hue": 152
+  },
+  {
     "slug": "love-in-red-dust",
     "title": "Love in Red Dust",
     "native": "红尘四合",
