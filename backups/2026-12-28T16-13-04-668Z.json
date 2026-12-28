@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-26T12:51:21.255Z",
-  "head": "22311901c758ec70de2066a2a6a8007275ea7fea",
+  "createdAt": "2026-12-28T16:13:06.661Z",
+  "head": "946a3dd5a7f6379648bd209467ddb07f71f9d4a1",
   "note": "Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.",
   "files": {
     "site.json": {
@@ -13,6 +13,52 @@
       "featured": "xin-liao-zhai"
     },
     "titles.json": [
+      {
+        "slug": "almost-lover",
+        "title": "Almost Lover",
+        "native": "恋人",
+        "alternativeTitle": "Lian Ren , Liu Yu , 流魚 etc.",
+        "type": "Drama",
+        "country": "China",
+        "status": "Upcoming",
+        "upcomingCategory": "C-Drama",
+        "release": "2027 - ?",
+        "premieresOn": "",
+        "year": 2027,
+        "episodes": 14,
+        "duration": "45 minutes ",
+        "network": "Youku",
+        "screenwriter": "",
+        "rating": null,
+        "director": "Deng Ke",
+        "genres": [
+          "Romance",
+          "Life"
+        ],
+        "watch": "YOUKU (优酷)  Subscription ",
+        "cast": [
+          {
+            "person": "zhao-lu-si",
+            "role": "Main",
+            "character": "Ruan Yu",
+            "photo": "images/cast-almost-lover-zhao-lu-si-my5utxxe5.jpg"
+          },
+          {
+            "person": "peng-guan-ying",
+            "role": "Main",
+            "character": "Teng Yi",
+            "photo": "images/cast-almost-lover-peng-guan-ying-my5uukov6.jpg"
+          }
+        ],
+        "synopsis": "What happens when two people meet at the wrong time but destiny keeps bringing them back together? On the eve of graduation, Ruan Yu meets Teng Yi through a part-time tutoring job. Both are chasing different dreams, with Ruan Yu determined to build a future in the big city and Teng Yi desperate to escape his family's expectations. Their unexpected connection soon turns into love, but a sudden family tragedy forces them apart.\n\nFour years later, fate reunites them through a college sports league. As they work together, both rediscover their ambitions and find new directions in life. Ruan Yu eventually leaves to pursue further studies abroad, while their paths separate once again.\n\nFour years later, another unexpected reunion gives them one final chance to choose love over distance. This time, neither is willing to let go.\n\nSource : Weibo, MyDramaList, Edit By DramaUpdates \n\nAdapted from : Liu Yu Wu Yang (流鱼无恙) by Hera Qing Qing (Hera轻轻).\n\n",
+        "poster": "images/titles-new-titles-my5ufatb0.jpg",
+        "gallery": [
+          "images/titles-new-titles-g-my5ufqpb2.jpg",
+          "images/titles-new-titles-g-my5ufqs33.jpg"
+        ],
+        "thumb": "",
+        "hue": 152
+      },
       {
         "slug": "love-in-red-dust",
         "title": "Love in Red Dust",
@@ -1489,9 +1535,154 @@
         "gallery": [],
         "seoTitle": "Cheng Hong Xin – Actor Profile & Drama Filmography",
         "seoDesc": "Cheng Hong Xin actor profile. Explore Love in Red Dust, character roles and drama information on DramaUpdates."
+      },
+      {
+        "slug": "zhao-lu-si",
+        "name": "Zhao Lu Si",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-almost-lover-zhao-lu-si-my5utxxe5.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "peng-guan-ying",
+        "name": "Peng Guan Ying",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-almost-lover-peng-guan-ying-my5uukov6.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "wang-tian-chen",
+        "name": "Wang Tian Chen",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-almost-lover-wang-tian-chen-my5uv7uc7.jpg",
+        "gallery": []
       }
     ],
     "news.json": [
+      {
+        "slug": "dragon-tv-confirms-star-studded-lineup-for-its-2027-new-year-s-eve-gala",
+        "title": "🩵✨ DRAGON TV CONFIRMS STAR-STUDDED LINEUP FOR ITS 2027 NEW YEAR’S EVE GALA!",
+        "date": "2026-12-28",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-dragon-tv-confirms-star-studded-lineup-for-its-2027-new-year-s-eve-gala-my7h611k0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Several popular C-drama stars are confirmed to appear at Dreams Come True in the East: 2027 Dragon TV New Year’s Eve Gala, bringing an exciting entertainment lineup to the year-end celebration! 🎉\n\nThe annual event will broadcast live on December 31, 2026, at 19:30 CST from Shanghai’s Mercedes-Benz Arena, featuring musical performances, special appearances, and countdown festivities.\n\n🌸 Confirmed Actresses:\n\n- Yang Zi\n- Tian Xiwei\n- Wang Yuwen\n- Jin Chen\n- Jelly Lin\n\n🔥 Confirmed Actors:\n\n- Gong Jun\n- William Chan\n- Bai Jingting\n- Yu Shi\n- He Yu\n- Lin Muran\n- Deng Kai\n\nAdditional guests are expected to be announced closer to the broadcast.\n\nWith so many familiar faces from the Chinese entertainment industry coming together, the gala promises an exciting evening of performances and celebrations as audiences welcome 2027! 🥳\n"
+          }
+        ]
+      },
+      {
+        "slug": "key-to-the-phoenix-heart-season-2-is-reportedly-in-preparation",
+        "title": "❤️ Key To The Phoenix Heart SEASON 2 IS REPORTEDLY IN PREPARATION!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-key-to-the-phoenix-heart-season-2-is-reportedly-in-preparation-my5gmptz0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting news for fans of Key To The Phoenix Heart! The second season of the drama, titled 雀骨第二季, is reportedly in preparation, bringing fresh hope for viewers eager to revisit this story. 🎬✨\n\nOriginal leads #HouMinghao and #AiMi are also rumored to reprise their roles, raising expectations for a possible reunion.\n\nAlthough production details and the returning cast have not yet been officially confirmed, fans are already looking forward to another chapter with the original pairing.\n\nHoping for more exciting updates soon! 🥰\n"
+          }
+        ]
+      },
+      {
+        "slug": "the-winner-cdrama-again-eyes-a-2027-premiere",
+        "title": "The Winner Cdrama Again EYES A 2027 PREMIERE!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-the-green-wind-blows-again-eyes-a-2027-premiere-my5gg20r0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting news for C-drama fans! The upcoming Youku drama #TheGreenWindBlowsAgain, also known as #TheWinner, starring #TianXiwei and #WeiDaxun, is reportedly tentatively scheduled to premiere in Q2 2027! 🎬\n\nFans are eagerly waiting to see this exciting duo share the screen in the highly anticipated series. ❤️\n\n📅 Expected Release: April–June 2027 (Q2).\n\nThe countdown to another promising C-drama begins! 🥰\n\n"
+          }
+        ]
+      },
+      {
+        "slug": "almostlovers-takes-another-step-toward-its-premiere",
+        "title": "🎉❤️ #AlmostLovers TAKES ANOTHER STEP TOWARD ITS PREMIERE!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-almostlovers-takes-another-step-toward-its-premiere-my5ge17z0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting updates for fans of #ZhaoLusi and #PengGuanying! Their upcoming Youku drama #AlmostLovers has officially launched a new Douyin account and appeared in Youku’s Coming Soon section! 📺✨\n\n🍉 Rumored Premiere Date: January 8, 2027.\n\nAlthough the release date is still tentative, these latest updates have sparked fresh excitement among viewers eagerly waiting for the series.\n\nFans are looking forward to seeing Zhao Lusi and Peng Guanying share the screen in this highly anticipated production!\n\nAre you ready for #AlmostLovers? 🥰\n"
+          }
+        ]
+      },
+      {
+        "slug": "2026-radio-and-television-variety-report-most-influential-drama-series",
+        "title": "2026 RADIO AND TELEVISION VARIETY REPORT – MOST INFLUENTIAL DRAMA SERIES!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-2026-radio-and-television-variety-report-most-influential-drama-series-my5g43zj0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "The 2026 Radio and Television Variety Report has recognized several talented actresses and their dramas, celebrating their contributions and growing influence across different generations! \n\n🌸 90 Flowers\n\n- Yang Zi – Born To Be Alive and Family Business\n- Tan Songyun – Against The Current\n\n🌷 95 Flowers\n\n- Tian Xiwei – Born With Luck and Where The Mask Ends\n- Yang Chaoyue – Sunshine Through The Rain\n- Zhang Ruonan – Live Up To Your Youth\n\n🌟 00s Actresses\n\n- Liu Haocun – Leading Role\n\nCongratulations to all the actresses and their dedicated teams! 🎉 Their performances continue to captivate audiences and bring memorable stories to television. ❤️👏\n\n#YangZi #TanSongyun #TianXiwei #ZhangRuonan #LiuHaocun #ChineseDramas"
+          }
+        ]
+      },
+      {
+        "slug": "xiaomi-tv-announces-the-2026-top-10-artists-of-the-year",
+        "title": "🏆✨ XIAOMI TV ANNOUNCES THE 2026 TOP 10 ARTISTS OF THE YEAR!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-xiaomi-tv-announces-the-2026-top-10-artists-of-the-year-my5g04rl0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Xiaomi TV has officially revealed its 2026 Artist of the Year winners, celebrating ten outstanding actors and actresses across five major categories. Here are all the winners and their recognized works!\n\n🏆 Winners by Category:\n\n1. Influential Actress / Actor of the Year\n   \n   - Yang Zi — Born to Be Alive, The Heir\n   - Xiao Zhan — Small Town Remedy\n\n2. Screen Domination of the Year\n   \n   - Tian Xiwei — Genius Girlfriend, Pursuit of Jade\n   - Huang Jingyu — The Punishment, Forging Justice\n\n3. Star Appeal of the Year\n   \n   - Xu Ruohan — The Lament of Autumn\n   - Zhang Linghe — Pursuit of Jade, Overdo\n\n4. Acting Talent of the Year\n   \n   - Ren Suxi — The Devil Between Us\n   - Wang Xiao — Born with Luck, The Devil Between Us\n\n5. Period/Costume Drama Star of the Year\n   \n   - Wang Churan — Overdo\n   - Cheng Yi — River of No Return\n\nCongratulations to all ten stars on their wonderful achievements! ❤️🎉\n\n#XiaomiTV #ArtistOfTheYear #YangZi #XiaoZhan #ZhangLinghe #CDrama"
+          }
+        ]
+      },
+      {
+        "slug": "9-upcoming-costume-romance-c-dramas-to-watch-in-2027-part-1",
+        "title": "9 UPCOMING COSTUME ROMANCE C-DRAMAS TO WATCH IN 2027! (PART 1)",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-9-upcoming-costume-romance-c-dramas-to-watch-in-2027-part-1-my5fwyx00.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "\nChinese costume dramas are bringing an exciting mix of historical romance, court conspiracies, revenge, literary adaptations, and fantasy adventures to the anticipated 2027 lineup! From powerful royal figures to mysterious supernatural worlds, these nine upcoming productions feature promising storylines and highly anticipated lead pairings. Here’s a closer look! 🎬\n\n1. Dancing with the Tide (MGTV)\nStarring Tan Jianci and Lu Yuxiao, this historical romance is adapted from Why Not Cross the River Together. Two adversaries become allies as they navigate shifting loyalties, court politics, and challenges threatening their homeland. The drama is rumored to premiere in January 2027.\n\n2. Sea of No Return (Youku)\nLi Yunrui and Liu Xiening star in this adaptation of Jin Yin Cuo. An ambitious lord and an imperial princess become entangled in revenge and a century-old feud, gradually discovering devotion amid conflict.\n\n3. Empress Reborn (Tencent Video)\nMeng Ziyi and Wang Hedi lead this revenge-driven historical drama. A reborn heroine joins forces with a young marquis to confront conspiracies, settle past grievances, and restore order.\n\n4. Chasing Dreams (Tencent Video)\nStarring Zhang Jingyi and Chen Zheyuan, this fantasy romance follows Princess Ti Lan and General Tang Qian Zi as palace conspiracies and political turmoil challenge their relationship.\n\n5. The Road to Glory (Tencent Video)\nZhang Linghe and Lin Yun star as Xiao Li and Wen Yu. After helping a princess reclaim her throne, Xiao Li rises from humble beginnings to become the King of Wei.\n\n6. Love in Red Dust (iQIYI)\nWang Xingyue and Xu Ruohan headline this historical mystery-romance, featuring hidden identities, disguises, investigations, and complicated palace secrets.\n\n7. Fated Master and Disciple / Let's Fight (iQIYI, Tencent Video)\nJu Jingyi and Zhang Yunlong star in this fantasy romance about a hardworking disciple and her laid-back immortal master, whose clashes gradually develop into a strong partnership.\n\n8. Love in the Shell (iQIYI)\nEsther Yu and Hou Minghao lead this fantasy adaptation of Shen Xian Rou. A clam spirit and a demon hunter overcome their differences while investigating supernatural mysteries.\n\n9. The Palace Stewardess (Tencent Video)\nDing Yuxi and Song Zuer star in a story combining culinary craft, palace mysteries, romance, and political intrigue.\n\n✨ These nine titles are tentatively scheduled for 2027, making them exciting additions to the upcoming C-drama lineup. Which one are you most excited to watch? ❤️\n\n#CDrama #UpcomingCDrama #CostumeDrama #ChineseDrama2027 #CDramaUpdates #2027Dramas"
+          }
+        ]
+      },
       {
         "slug": "crash-2-complete-episode-1-12-ratings",
         "title": "📊 Crash 2 – Complete Episode 1–12 Ratings!",
@@ -2165,6 +2356,111 @@
       }
     ],
     "ratings.json": [
+      {
+        "slug": "gift-episode-8-smashes-its-own-ratings-record-with-a-new-series-high",
+        "title": "🔥🏆 Gift Episode 8 Smashes Its Own Ratings Record with a New Series High!",
+        "date": "2026-12-28",
+        "summary": "tvN’s hit drama achieved an impressive 8.1% nationwide and 8.1% in the Seoul metropolitan area on December 27, 2026, according to Nielsen Korea.\n\n📊 Nationwide: 8.1% (peak: 8.9%)\n📊 Seoul: 8.1% (peak: 9.1%)\n👥 Total Viewers: Approximately 1.984 million\n\nUp 2.1 percentage points from Episode 7, the drama ranked No. 1 across cable and general programming channels in its time slot! 🎉\n\n\n\n",
+        "episodes": [
+          {
+            "drama": "Gift",
+            "episode": "8",
+            "nationwide": "8.1",
+            "seoul": "8.1"
+          }
+        ],
+        "image": ""
+      },
+      {
+        "slug": "love-on-the-menu-episode-43-makes-a-strong-ratings-comeback",
+        "title": "🔥📈 Love on the Menu Episode 43 Makes a Strong Ratings Comeback!",
+        "date": "2026-12-28",
+        "summary": "KBS2’s weekend drama recorded 17.2% nationwide and 15.2% in the Seoul metropolitan area on December 27, 2026, according to Nielsen Korea.\n\n📊 Nationwide: 17.2% (1st in its time slot)\n📊 Seoul: 15.2% (1st in its time slot)\n\nRatings climbed 1.5 percentage points nationwide and 0.6 points in Seoul compared to Episode 42. The drama is now approaching its series high of 18.1%! 🏆\n\n",
+        "episodes": [
+          {
+            "drama": "Love On The Menu",
+            "episode": "43",
+            "nationwide": "17.2",
+            "seoul": "15.2"
+          }
+        ],
+        "image": "images/ratings-love-on-the-menu-episode-43-makes-a-strong-ratings-comeback-my6s8lho0.jpg"
+      },
+      {
+        "slug": "on-your-ground-episode-2-sees-a-ratings-decline",
+        "title": "📉 On Your Ground Episode 2 Sees a Ratings Decline!",
+        "date": "2026-12-27",
+        "summary": "MBC’s new drama recorded 1.1% nationwide on December 26, 2026, according to Nielsen Korea. Seoul metropolitan ratings were not reported.\n\n📊 Nationwide : 1.1% (47th overall)\n📊 Seoul: Not reported\n\nViewership dropped 0.5 percentage points from the premiere’s 1.6% nationwide rating. The episode also faced strong competition from SBS’s Good Partner 2 in the Saturday night time slot.\n\n",
+        "episodes": [
+          {
+            "drama": "On Your Ground",
+            "episode": "2",
+            "nationwide": "1.1%",
+            "seoul": "N/A"
+          }
+        ],
+        "image": "images/ratings-on-your-ground-episode-2-sees-a-ratings-decline-my5d8c1h0.jpg"
+      },
+      {
+        "slug": "sacred-jewel-episode-7-delivers-strong-saturday-ratings",
+        "title": "🔥📊 Sacred Jewel Episode 7 Delivers Strong Saturday Ratings!",
+        "date": "2026-12-27",
+        "summary": "🔥📊 Sacred Jewel Episode 7 Delivers Strong Saturday Ratings!\n\nJTBC’s weekend drama recorded 5.6% nationwide and 5.3% in the Seoul metropolitan area on December 26, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 5.6%\n📈 Seoul : 5.3%\n🔥 Peak Rating : 6.9%\n\nThe latest episode matched Episode 6’s nationwide rating and marked a strong Saturday comeback, coming just shy of the drama’s all-time nationwide high of 5.7%! \n",
+        "episodes": [
+          {
+            "drama": "Sacred Jewel",
+            "episode": "7",
+            "nationwide": "5.6",
+            "seoul": "5.3"
+          }
+        ],
+        "image": "images/ratings-sacred-jewel-episode-7-delivers-strong-saturday-ratings-my5b5z7e0.jpg"
+      },
+      {
+        "slug": "loveonthemenu-records-a-ratings-dip-with-episode-42",
+        "title": "📊🔥 #LoveOnTheMenu Records a Ratings Dip with Episode 42!",
+        "date": "2026-12-27",
+        "summary": "KBS2’s weekend drama recorded 15.7% nationwide and 14.6% in the Seoul metropolitan area on December 26, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 15.7% (2nd overall)\n📈 Seoul : 14.6% (2nd overall)\n\nCompared to Episode 41’s 17.1% nationwide and 15.3% in Seoul, ratings declined in both regions. Nevertheless, the drama remains among the weekend’s leading broadcasts! \n\n",
+        "episodes": [
+          {
+            "drama": "Love On The Menu",
+            "episode": "Episode 42",
+            "nationwide": "15.7",
+            "seoul": "14.6"
+          }
+        ],
+        "image": ""
+      },
+      {
+        "slug": "gift-episode-7-maintains-its-no-1-time-slot-position",
+        "title": "📊🔥 Gift Episode 7 Maintains Its No. 1 Time-Slot Position!",
+        "date": "2026-12-27",
+        "summary": "tvN’s drama recorded 6.0% nationwide and 6.5% in the Seoul metropolitan area on December 26, 2026, according to Nielsen Korea.\n\n📈 Nationwide: 6.0% (No. 1 in its time slot)\n📈 Seoul: 6.5% (No. 1 in its time slot)\n\nAlthough ratings declined from Episode 6’s series highs of 7.4% nationwide and 8.0% in Seoul, the drama continues to dominate its weekend time slot! 🏆\n\n\n\n",
+        "episodes": [
+          {
+            "drama": "Gift",
+            "episode": "Episode 7",
+            "nationwide": "6.0",
+            "seoul": "6.5"
+          }
+        ],
+        "image": "images/ratings-gift-episode-7-maintains-its-no-1-time-slot-position-my59r5rw0.jpg"
+      },
+      {
+        "slug": "good-partner-2-episode-12-smashes-its-own-ratings-record",
+        "title": "🏆🔥 Good Partner 2 Episode 12 Smashes Its Own Ratings Record!",
+        "date": "2026-12-27",
+        "summary": "\nSBS’s hit legal drama achieved a new series high on December 26, 2026, recording 17.5% nationwide and 17.3% in the Seoul metropolitan area, according to Nielsen Korea.\n\n📊 Nationwide: 17.5% (new series high)\n📊 Seoul: 17.3% (new series high)\n🔥 Peak Rating: 20.1%\n👥 2049 Rating: 5.4% (peak: 6.0%)\n\nThe episode ranked No. 1 across all channels in its time slot and among Friday–Saturday dramas! 🎉\n\n\n",
+        "episodes": [
+          {
+            "drama": "Good Partner 2",
+            "episode": "Episode 12",
+            "nationwide": "17.5",
+            "seoul": "17.3"
+          }
+        ],
+        "image": "images/ratings-good-partner-2-episode-12-smashes-its-own-ratings-record-my5960rj0.jpg"
+      },
       {
         "slug": "goodpartner2-sets-a-new-friday-ratings-record-with-episode-11",
         "title": " 🔥📈 #GoodPartner2 Sets a New Friday Ratings Record with Episode 11!",
