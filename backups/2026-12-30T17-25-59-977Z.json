@@ -1,6 +1,6 @@
 {
-  "createdAt": "2026-12-27T03:49:32.350Z",
-  "head": "e23986d0affa2216af9f9b5b9ca9c4b7d2dbfd8c",
+  "createdAt": "2026-12-30T17:26:01.951Z",
+  "head": "2f27f4f45ca04525968e5f43b5094c5eff95fa09",
   "note": "Automatic backup taken by the admin panel before a save. Restore with scripts/restore.mjs or POST /api/restore.",
   "files": {
     "site.json": {
@@ -13,6 +13,54 @@
       "featured": "xin-liao-zhai"
     },
     "titles.json": [
+      {
+        "slug": "almost-lover",
+        "title": "Almost Lover",
+        "native": "恋人",
+        "alternativeTitle": "Lian Ren , Liu Yu , 流魚 etc.",
+        "type": "Drama",
+        "country": "China",
+        "status": "Upcoming",
+        "upcomingCategory": "C-Drama",
+        "release": "2027 - ?",
+        "premieresOn": "",
+        "year": 2027,
+        "episodes": 14,
+        "duration": "45 minutes ",
+        "network": "Youku",
+        "screenwriter": "",
+        "rating": null,
+        "director": "Deng Ke",
+        "genres": [
+          "Romance",
+          "Life"
+        ],
+        "watch": "YOUKU (优酷)  Subscription ",
+        "cast": [
+          {
+            "person": "zhao-lu-si",
+            "role": "Main",
+            "character": "Ruan Yu",
+            "photo": "images/cast-almost-lover-zhao-lu-si-my5utxxe5.jpg"
+          },
+          {
+            "person": "peng-guan-ying",
+            "role": "Main",
+            "character": "Teng Yi",
+            "photo": "images/cast-almost-lover-peng-guan-ying-my5uukov6.jpg"
+          }
+        ],
+        "synopsis": "What happens when two people meet at the wrong time but destiny keeps bringing them back together? On the eve of graduation, Ruan Yu meets Teng Yi through a part-time tutoring job. Both are chasing different dreams, with Ruan Yu determined to build a future in the big city and Teng Yi desperate to escape his family's expectations. Their unexpected connection soon turns into love, but a sudden family tragedy forces them apart.\n\nFour years later, fate reunites them through a college sports league. As they work together, both rediscover their ambitions and find new directions in life. Ruan Yu eventually leaves to pursue further studies abroad, while their paths separate once again.\n\nFour years later, another unexpected reunion gives them one final chance to choose love over distance. This time, neither is willing to let go.\n\nSource : Weibo, MyDramaList, Edit By DramaUpdates \n\nAdapted from : Liu Yu Wu Yang (流鱼无恙) by Hera Qing Qing (Hera轻轻).\n\n",
+        "poster": "images/titles-new-titles-my5ufatb0.jpg",
+        "gallery": [
+          "images/titles-new-titles-g-my5ufqpb2.jpg",
+          "images/titles-new-titles-g-my5ufqs33.jpg"
+        ],
+        "thumb": "",
+        "hue": 152,
+        "seoTitle": "Almost Lover (2027) – Cast, Story & Release Details",
+        "seoDesc": "Discover Almost Lover, a 2027 Chinese romance drama starring Zhao Lu Si and Peng Guan Ying. Explore the story, cast, episode details and release updates."
+      },
       {
         "slug": "love-in-red-dust",
         "title": "Love in Red Dust",
@@ -1489,9 +1537,250 @@
         "gallery": [],
         "seoTitle": "Cheng Hong Xin – Actor Profile & Drama Filmography",
         "seoDesc": "Cheng Hong Xin actor profile. Explore Love in Red Dust, character roles and drama information on DramaUpdates."
+      },
+      {
+        "slug": "zhao-lu-si",
+        "name": "Zhao Lu Si",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-almost-lover-zhao-lu-si-my5utxxe5.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "peng-guan-ying",
+        "name": "Peng Guan Ying",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-almost-lover-peng-guan-ying-my5uukov6.jpg",
+        "gallery": []
+      },
+      {
+        "slug": "wang-tian-chen",
+        "name": "Wang Tian Chen",
+        "native": "",
+        "job": "Actor",
+        "country": "",
+        "born": "",
+        "bio": "",
+        "photo": "images/cast-almost-lover-wang-tian-chen-my5uv7uc7.jpg",
+        "gallery": []
       }
     ],
     "news.json": [
+      {
+        "slug": "perfect-crown-wins-best-drama-of-the-year-at-the-2026-mbc-drama-awards",
+        "title": "🏆🔥 ‘PERFECT CROWN’ WINS BEST DRAMA OF THE YEAR AT THE 2026 MBC DRAMA AWARDS! 👑",
+        "date": "2026-12-30",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-perfect-crown-wins-best-drama-of-the-year-at-the-2026-mbc-drama-awards-myaej6s70.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Congratulations to IU, Byeon Woo-seok and the entire team of Perfect Crown on this incredible achievement! 😍❤️\n\nStarring IU as Seong Hui-ju, an ambitious chaebol heiress, and Byeon Woo-seok as Grand Prince Yi-an, the romantic drama captivated viewers with its unique storyline and royal setting.\n\nSet in an alternative modern Korea where a constitutional monarchy still exists, the series explored love, ambition, family expectations and the challenges of royal life.\n\nThis award celebrates the cast and production team's wonderful work and the drama's success.\n\n"
+          }
+        ]
+      },
+      {
+        "slug": "2026-mbc-drama-awards-major-winners",
+        "title": "🏆✨ 2026 MBC DRAMA AWARDS — MAJOR WINNERS!",
+        "date": "2026-12-30",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-2026-mbc-drama-awards-major-winners-myaeffj30.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "A spectacular night celebrating the outstanding talent and unforgettable performances that made this year's K-dramas special! 👏🎉\n\n🏆 MAJOR AWARD WINNERS:\n\n1. Ji Sung — Grand Prize (Daesang) for The Judge Returns.\n2. Yoo Yeon-seok — Top Excellence Award (Miniseries) for The Perfect Lie.\n3. Kong Hyo-jin — Top Excellence Award (Miniseries) for A Bona Fide Killer.\n4. Jung Jun-won — Excellence Award (Miniseries) for A Bona Fide Killer.\n5. Chae Jong-hyeop — Excellence Award (Miniseries) for In Your Radiant Season.\n\nEach winner brought something memorable to the screen, making this a wonderful celebration of Korean television. ❤️\n\nCongratulations to all the winners and their teams! 🎊💫\n"
+          }
+        ]
+      },
+      {
+        "slug": "9-popular-modern-romance-c-dramas-featuring-campus-sports-workplace-stories",
+        "title": "🌸💗 9 POPULAR MODERN ROMANCE C-DRAMAS FEATURING CAMPUS, SPORTS & WORKPLACE STORIES!",
+        "date": "2026-12-28",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-9-popular-modern-romance-c-dramas-featuring-campus-sports-workplace-stories-my7hyula0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "From university friendships and school-day crushes to professional sports and workplace relationships, these nine Chinese romance dramas celebrate love, personal growth, and emotional connections. Whether you enjoy sweet coming-of-age stories, second chances, or supportive couples, this collection has something for every C-drama fan! ✨\n\n📺 9 DRAMAS & LEAD CASTS\n\n1. Shine On Me (Tencent Video) – Song Weilong, Zhao Jinmai\n2. Amidst a Snowstorm of Love (Tencent Video) – Wu Lei, Zhao Jinmai\n3. Falling Into Your Smile (Youku, Tencent Video) – Xu Kai, Cheng Xiao\n4. The First Frost (Youku, Netflix) – Bai Jingting, Zhang Ruonan\n5. Never Ending Summer (iQIYI, Mango TV) – Bao Shangen, Zhou Keyu\n6. Sunshine Through the Rain (MGTV) – Yang Chaoyue, Dong Sicheng\n7. Hidden Love (Netflix, Youku) – Zhao Lusi, Chen Zheyuan\n8. Speed and Love (iQIYI) – Yu Shuxin, He Yu\n9. When I Fly Towards You (Youku) – Zhang Miaoyi, Zhou Yiran\n\n❤️ STORY HIGHLIGHTS\n\n1. Shine On Me (2025): Zhao Jinmai and Song Weilong portray Nie Xiguang and former surgeon Lin Yusen. Their workplace connection develops into a supportive romance as they navigate careers and new beginnings in the clean energy industry.\n\n2. Amidst a Snowstorm of Love (2024): Wu Lei and Zhao Jinmai star in a snowy sports romance about former billiards prodigy Lin Yiyang and rising player Yin Guo.\n\n3. Falling Into Your Smile (2021): Xu Kai and Cheng Xiao bring esports romance to life as talented gamer Tong Yao joins a professional team led by captain Lu Sicheng.\n\n4. The First Frost (2025): Bai Jingting and Zhang Ruonan reunite as former classmates who unexpectedly become roommates six years after high school.\n\n5. Never Ending Summer (2026): Bao Shangen and Zhou Keyu explore youthful dreams, family changes, friendship, and growing affection.\n\n6. Sunshine Through the Rain: Yang Chaoyue and Dong Sicheng lead an uplifting youth romance about everyday challenges and emotional support.\n\n7. Hidden Love (2023): Zhao Lusi and Chen Zheyuan portray Sang Zhi and Duan Jiaxu in a heartwarming romance that grows from a school-day admiration into genuine love.\n\n8. Speed and Love (2025): Yu Shuxin and He Yu reunite as Jiang Mu and Jin Zhao, discovering love and rebuilding their connection after years apart.\n\n9. When I Fly Towards You (2023): Zhang Miaoyi and Zhou Yiran star in a charming high-school romance filled with friendship, laughter, and personal growth.\n\n🌷 Which of these nine modern romance dramas is your favorite?\n\n"
+          }
+        ]
+      },
+      {
+        "slug": "part-2-9-upcoming-modern-c-dramas-to-watch-in-2027-mystery-fantasy-romance",
+        "title": "💗✨ PART 2: 9 UPCOMING MODERN C-DRAMAS TO WATCH IN 2027 – MYSTERY, FANTASY & ROMANCE!",
+        "date": "2026-12-28",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-part-2-9-upcoming-modern-c-dramas-to-watch-in-2027-mystery-fantasy-romance-my7hx4sh1.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Looking for something beyond ordinary romance? The anticipated 2027 C-drama lineup brings comic-book worlds, mysterious challenges, time loops, supernatural twists, and metropolitan power struggles! Featuring popular actors and intriguing storylines, these nine upcoming productions combine romance with suspense, adventure, and fantasy. 🎬\n\n🌸 UPCOMING DRAMAS & LEAD CASTS\n\n1. One Day in July (Mango TV) – Shen Yue, Edward Chen\n2. Love Song in Summer (iQIYI) – Huang Jingyu, Xu Ruohan\n3. The Leading Stars (iQIYI) – Cheng Lei, Shen Yujie\n4. The Doll Game (Youku) – Chen Duling, Chen Jingke\n5. The Last Bloom Fades (Tencent Video) – Bai Lu, Chang Huasen\n6. Rainbound (Tencent Video) – Zhou Ye, Hu Xianxu\n7. Touch Me Like You Lied (iQIYI) – Cai Wenjing, Chen Jingke\n8. A Chan (Youku) – Lin Yi, Ai Mi\n9. The Winner (Youku) – Tian Xiwei, Wei Daxun\n\n🎬 PLOT HIGHLIGHTS\n\n1. One Day in July: Shen Yue and Edward Chen enter a comic-book world where their unexpected connection creates mysterious glitches, challenging the story's predetermined fate.\n\n2. Love Song in Summer: Huang Jingyu and Xu Ruohan star in a romance involving a forest ranger, conservation, mystery, and a journey into the past.\n\n3. The Leading Stars: Cheng Lei and Shen Yujie portray a rescue captain and expedition leader who uncover a mysterious connection between their families during a wilderness mission.\n\n4. The Doll Game: Chen Duling and Chen Jingke face a dangerous series of mysterious challenges where failure can turn participants into dolls.\n\n5. The Last Bloom Fades: Bai Lu, Chang Huasen, and Samantha Ko explore betrayal, heartbreak, resilience, and rebuilding life after a seemingly perfect romance falls apart.\n\n6. Rainbound: Zhou Ye and Hu Xianxu reunite in a fantasy romance involving mysterious visions, a major flood, and a journey through the rainy season.\n\n7. Touch Me Like You Lied: Cai Wenjing and Chen Jingke portray two people whose lives become connected through unexpected butterfly-effect twists.\n\n8. A Chan: Lin Yi and Ai Mi star in a suspense romance involving a mysterious antique watch, exchanged souls, and repeated time loops.\n\n9. The Winner: Tian Xiwei and Wei Daxun navigate a wealthy family's power struggles, testing each other's motives in a competitive metropolitan romance.\n\n✨ With mystery, fantasy, suspense, and romance combined, which of these nine upcoming dramas are you most excited about?\n\n"
+          }
+        ]
+      },
+      {
+        "slug": "liu-haocun-yan-an-rumored-for-a-new-historical-drama",
+        "title": "🍉🏯 LIU HAOCUN & YAN AN RUMORED FOR A NEW HISTORICAL DRAMA!",
+        "date": "2026-12-28",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-liu-haocun-yan-an-rumored-for-a-new-historical-drama-my7h93ev0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting casting rumors for C-drama fans! Liu Haocun and Yan An are reportedly being considered for Tencent’s upcoming historical series #HuShanwei! 🎬✨\n\nThe story follows a woman who enters the imperial palace as a female historian to escape an arranged remarriage. Using her intelligence, courage, and determination, she gradually rises through the ranks while navigating dangerous palace intrigues, forming meaningful friendships, and discovering love along the way. ❤️\n\nWith an intriguing heroine and a palace-centered storyline, this rumored project is worth watching!\n\n"
+          }
+        ]
+      },
+      {
+        "slug": "esther-yu-cheng-lei-rumored-for-a-new-xianxia-fantasy-drama",
+        "title": "🍉✨ ESTHER YU & CHENG LEI RUMORED FOR A NEW XIANXIA FANTASY DRAMA!",
+        "date": "2026-12-28",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-esther-yu-cheng-lei-rumored-for-a-new-xianxia-fantasy-drama-my7ha3gj0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting news for C-drama fans! Esther Yu and Cheng Lei are rumored to headline iQIYI’s upcoming costume fantasy drama #BingDengYou (#秉灯游), directed by Zhu Ruibin! 🎬❤️\n\nThe intriguing story follows a clever female swindler and a mysterious male ghost who steals hearts. Together, they embark on an unusual adventure to uncover the hidden dark secrets behind the Three Realms’ merit system. 👻🔥\n\nWith fantasy, mystery, and an unexpected lead pairing, this rumored project is already attracting attention!\n"
+          }
+        ]
+      },
+      {
+        "slug": "dragon-tv-confirms-star-studded-lineup-for-its-2027-new-year-s-eve-gala",
+        "title": "🩵✨ DRAGON TV CONFIRMS STAR-STUDDED LINEUP FOR ITS 2027 NEW YEAR’S EVE GALA!",
+        "date": "2026-12-28",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-dragon-tv-confirms-star-studded-lineup-for-its-2027-new-year-s-eve-gala-my7h611k0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Several popular C-drama stars are confirmed to appear at Dreams Come True in the East: 2027 Dragon TV New Year’s Eve Gala, bringing an exciting entertainment lineup to the year-end celebration! 🎉\n\nThe annual event will broadcast live on December 31, 2026, at 19:30 CST from Shanghai’s Mercedes-Benz Arena, featuring musical performances, special appearances, and countdown festivities.\n\n🌸 Confirmed Actresses:\n\n- Yang Zi\n- Tian Xiwei\n- Wang Yuwen\n- Jin Chen\n- Jelly Lin\n\n🔥 Confirmed Actors:\n\n- Gong Jun\n- William Chan\n- Bai Jingting\n- Yu Shi\n- He Yu\n- Lin Muran\n- Deng Kai\n\nAdditional guests are expected to be announced closer to the broadcast.\n\nWith so many familiar faces from the Chinese entertainment industry coming together, the gala promises an exciting evening of performances and celebrations as audiences welcome 2027! 🥳\n"
+          }
+        ]
+      },
+      {
+        "slug": "key-to-the-phoenix-heart-season-2-is-reportedly-in-preparation",
+        "title": "❤️ Key To The Phoenix Heart SEASON 2 IS REPORTEDLY IN PREPARATION!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-key-to-the-phoenix-heart-season-2-is-reportedly-in-preparation-my5gmptz0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting news for fans of Key To The Phoenix Heart! The second season of the drama, titled 雀骨第二季, is reportedly in preparation, bringing fresh hope for viewers eager to revisit this story. 🎬✨\n\nOriginal leads #HouMinghao and #AiMi are also rumored to reprise their roles, raising expectations for a possible reunion.\n\nAlthough production details and the returning cast have not yet been officially confirmed, fans are already looking forward to another chapter with the original pairing.\n\nHoping for more exciting updates soon! 🥰\n"
+          }
+        ]
+      },
+      {
+        "slug": "the-winner-cdrama-again-eyes-a-2027-premiere",
+        "title": "The Winner Cdrama Again EYES A 2027 PREMIERE!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-the-green-wind-blows-again-eyes-a-2027-premiere-my5gg20r0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting news for C-drama fans! The upcoming Youku drama #TheGreenWindBlowsAgain, also known as #TheWinner, starring #TianXiwei and #WeiDaxun, is reportedly tentatively scheduled to premiere in Q2 2027! 🎬\n\nFans are eagerly waiting to see this exciting duo share the screen in the highly anticipated series. ❤️\n\n📅 Expected Release: April–June 2027 (Q2).\n\nThe countdown to another promising C-drama begins! 🥰\n\n"
+          }
+        ]
+      },
+      {
+        "slug": "almostlovers-takes-another-step-toward-its-premiere",
+        "title": "🎉❤️ #AlmostLovers TAKES ANOTHER STEP TOWARD ITS PREMIERE!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-almostlovers-takes-another-step-toward-its-premiere-my5ge17z0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Exciting updates for fans of #ZhaoLusi and #PengGuanying! Their upcoming Youku drama #AlmostLovers has officially launched a new Douyin account and appeared in Youku’s Coming Soon section! 📺✨\n\n🍉 Rumored Premiere Date: January 8, 2027.\n\nAlthough the release date is still tentative, these latest updates have sparked fresh excitement among viewers eagerly waiting for the series.\n\nFans are looking forward to seeing Zhao Lusi and Peng Guanying share the screen in this highly anticipated production!\n\nAre you ready for #AlmostLovers? 🥰\n"
+          }
+        ]
+      },
+      {
+        "slug": "2026-radio-and-television-variety-report-most-influential-drama-series",
+        "title": "2026 RADIO AND TELEVISION VARIETY REPORT – MOST INFLUENTIAL DRAMA SERIES!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-2026-radio-and-television-variety-report-most-influential-drama-series-my5g43zj0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "The 2026 Radio and Television Variety Report has recognized several talented actresses and their dramas, celebrating their contributions and growing influence across different generations! \n\n🌸 90 Flowers\n\n- Yang Zi – Born To Be Alive and Family Business\n- Tan Songyun – Against The Current\n\n🌷 95 Flowers\n\n- Tian Xiwei – Born With Luck and Where The Mask Ends\n- Yang Chaoyue – Sunshine Through The Rain\n- Zhang Ruonan – Live Up To Your Youth\n\n🌟 00s Actresses\n\n- Liu Haocun – Leading Role\n\nCongratulations to all the actresses and their dedicated teams! 🎉 Their performances continue to captivate audiences and bring memorable stories to television. ❤️👏\n\n#YangZi #TanSongyun #TianXiwei #ZhangRuonan #LiuHaocun #ChineseDramas"
+          }
+        ]
+      },
+      {
+        "slug": "xiaomi-tv-announces-the-2026-top-10-artists-of-the-year",
+        "title": "🏆✨ XIAOMI TV ANNOUNCES THE 2026 TOP 10 ARTISTS OF THE YEAR!",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-xiaomi-tv-announces-the-2026-top-10-artists-of-the-year-my5g04rl0.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "Xiaomi TV has officially revealed its 2026 Artist of the Year winners, celebrating ten outstanding actors and actresses across five major categories. Here are all the winners and their recognized works!\n\n🏆 Winners by Category:\n\n1. Influential Actress / Actor of the Year\n   \n   - Yang Zi — Born to Be Alive, The Heir\n   - Xiao Zhan — Small Town Remedy\n\n2. Screen Domination of the Year\n   \n   - Tian Xiwei — Genius Girlfriend, Pursuit of Jade\n   - Huang Jingyu — The Punishment, Forging Justice\n\n3. Star Appeal of the Year\n   \n   - Xu Ruohan — The Lament of Autumn\n   - Zhang Linghe — Pursuit of Jade, Overdo\n\n4. Acting Talent of the Year\n   \n   - Ren Suxi — The Devil Between Us\n   - Wang Xiao — Born with Luck, The Devil Between Us\n\n5. Period/Costume Drama Star of the Year\n   \n   - Wang Churan — Overdo\n   - Cheng Yi — River of No Return\n\nCongratulations to all ten stars on their wonderful achievements! ❤️🎉\n\n#XiaomiTV #ArtistOfTheYear #YangZi #XiaoZhan #ZhangLinghe #CDrama"
+          }
+        ]
+      },
+      {
+        "slug": "9-upcoming-costume-romance-c-dramas-to-watch-in-2027-part-1",
+        "title": "9 UPCOMING COSTUME ROMANCE C-DRAMAS TO WATCH IN 2027! (PART 1)",
+        "date": "2026-12-27",
+        "category": "News",
+        "summary": "",
+        "related": [],
+        "image": "images/news-9-upcoming-costume-romance-c-dramas-to-watch-in-2027-part-1-my5fwyx00.jpg",
+        "gallery": [],
+        "bodyBlocks": [
+          {
+            "type": "paragraph",
+            "text": "\nChinese costume dramas are bringing an exciting mix of historical romance, court conspiracies, revenge, literary adaptations, and fantasy adventures to the anticipated 2027 lineup! From powerful royal figures to mysterious supernatural worlds, these nine upcoming productions feature promising storylines and highly anticipated lead pairings. Here’s a closer look! 🎬\n\n1. Dancing with the Tide (MGTV)\nStarring Tan Jianci and Lu Yuxiao, this historical romance is adapted from Why Not Cross the River Together. Two adversaries become allies as they navigate shifting loyalties, court politics, and challenges threatening their homeland. The drama is rumored to premiere in January 2027.\n\n2. Sea of No Return (Youku)\nLi Yunrui and Liu Xiening star in this adaptation of Jin Yin Cuo. An ambitious lord and an imperial princess become entangled in revenge and a century-old feud, gradually discovering devotion amid conflict.\n\n3. Empress Reborn (Tencent Video)\nMeng Ziyi and Wang Hedi lead this revenge-driven historical drama. A reborn heroine joins forces with a young marquis to confront conspiracies, settle past grievances, and restore order.\n\n4. Chasing Dreams (Tencent Video)\nStarring Zhang Jingyi and Chen Zheyuan, this fantasy romance follows Princess Ti Lan and General Tang Qian Zi as palace conspiracies and political turmoil challenge their relationship.\n\n5. The Road to Glory (Tencent Video)\nZhang Linghe and Lin Yun star as Xiao Li and Wen Yu. After helping a princess reclaim her throne, Xiao Li rises from humble beginnings to become the King of Wei.\n\n6. Love in Red Dust (iQIYI)\nWang Xingyue and Xu Ruohan headline this historical mystery-romance, featuring hidden identities, disguises, investigations, and complicated palace secrets.\n\n7. Fated Master and Disciple / Let's Fight (iQIYI, Tencent Video)\nJu Jingyi and Zhang Yunlong star in this fantasy romance about a hardworking disciple and her laid-back immortal master, whose clashes gradually develop into a strong partnership.\n\n8. Love in the Shell (iQIYI)\nEsther Yu and Hou Minghao lead this fantasy adaptation of Shen Xian Rou. A clam spirit and a demon hunter overcome their differences while investigating supernatural mysteries.\n\n9. The Palace Stewardess (Tencent Video)\nDing Yuxi and Song Zuer star in a story combining culinary craft, palace mysteries, romance, and political intrigue.\n\n✨ These nine titles are tentatively scheduled for 2027, making them exciting additions to the upcoming C-drama lineup. Which one are you most excited to watch? ❤️\n\n#CDrama #UpcomingCDrama #CostumeDrama #ChineseDrama2027 #CDramaUpdates #2027Dramas"
+          }
+        ]
+      },
       {
         "slug": "crash-2-complete-episode-1-12-ratings",
         "title": "📊 Crash 2 – Complete Episode 1–12 Ratings!",
@@ -2166,6 +2455,66 @@
     ],
     "ratings.json": [
       {
+        "slug": "gift-episode-8-smashes-its-own-ratings-record-with-a-new-series-high",
+        "title": "🔥🏆 Gift Episode 8 Smashes Its Own Ratings Record with a New Series High!",
+        "date": "2026-12-28",
+        "summary": "tvN’s hit drama achieved an impressive 8.1% nationwide and 8.1% in the Seoul metropolitan area on December 27, 2026, according to Nielsen Korea.\n\n📊 Nationwide: 8.1% (peak: 8.9%)\n📊 Seoul: 8.1% (peak: 9.1%)\n👥 Total Viewers: Approximately 1.984 million\n\nUp 2.1 percentage points from Episode 7, the drama ranked No. 1 across cable and general programming channels in its time slot! 🎉\n\n\n\n",
+        "episodes": [
+          {
+            "drama": "Gift",
+            "episode": "8",
+            "nationwide": "8.1",
+            "seoul": "8.1"
+          }
+        ],
+        "image": ""
+      },
+      {
+        "slug": "love-on-the-menu-episode-43-makes-a-strong-ratings-comeback",
+        "title": "🔥📈 Love on the Menu Episode 43 Makes a Strong Ratings Comeback!",
+        "date": "2026-12-28",
+        "summary": "KBS2’s weekend drama recorded 17.2% nationwide and 15.2% in the Seoul metropolitan area on December 27, 2026, according to Nielsen Korea.\n\n📊 Nationwide: 17.2% (1st in its time slot)\n📊 Seoul: 15.2% (1st in its time slot)\n\nRatings climbed 1.5 percentage points nationwide and 0.6 points in Seoul compared to Episode 42. The drama is now approaching its series high of 18.1%! 🏆\n\n",
+        "episodes": [
+          {
+            "drama": "Love On The Menu",
+            "episode": "43",
+            "nationwide": "17.2",
+            "seoul": "15.2"
+          }
+        ],
+        "image": "images/ratings-love-on-the-menu-episode-43-makes-a-strong-ratings-comeback-my6s8lho0.jpg"
+      },
+      {
+        "slug": "on-your-ground-episode-2-sees-a-ratings-decline",
+        "title": "📉 On Your Ground Episode 2 Sees a Ratings Decline!",
+        "date": "2026-12-27",
+        "summary": "MBC’s new drama recorded 1.1% nationwide on December 26, 2026, according to Nielsen Korea. Seoul metropolitan ratings were not reported.\n\n📊 Nationwide : 1.1% (47th overall)\n📊 Seoul: Not reported\n\nViewership dropped 0.5 percentage points from the premiere’s 1.6% nationwide rating. The episode also faced strong competition from SBS’s Good Partner 2 in the Saturday night time slot.\n\n",
+        "episodes": [
+          {
+            "drama": "On Your Ground",
+            "episode": "2",
+            "nationwide": "1.1%",
+            "seoul": "N/A"
+          }
+        ],
+        "image": "images/ratings-on-your-ground-episode-2-sees-a-ratings-decline-my5d8c1h0.jpg"
+      },
+      {
+        "slug": "sacred-jewel-episode-7-delivers-strong-saturday-ratings",
+        "title": "🔥📊 Sacred Jewel Episode 7 Delivers Strong Saturday Ratings!",
+        "date": "2026-12-27",
+        "summary": "🔥📊 Sacred Jewel Episode 7 Delivers Strong Saturday Ratings!\n\nJTBC’s weekend drama recorded 5.6% nationwide and 5.3% in the Seoul metropolitan area on December 26, 2026, according to Nielsen Korea.\n\n📈 Nationwide : 5.6%\n📈 Seoul : 5.3%\n🔥 Peak Rating : 6.9%\n\nThe latest episode matched Episode 6’s nationwide rating and marked a strong Saturday comeback, coming just shy of the drama’s all-time nationwide high of 5.7%! \n",
+        "episodes": [
+          {
+            "drama": "Sacred Jewel",
+            "episode": "7",
+            "nationwide": "5.6",
+            "seoul": "5.3"
+          }
+        ],
+        "image": "images/ratings-sacred-jewel-episode-7-delivers-strong-saturday-ratings-my5b5z7e0.jpg"
+      },
+      {
         "slug": "loveonthemenu-records-a-ratings-dip-with-episode-42",
         "title": "📊🔥 #LoveOnTheMenu Records a Ratings Dip with Episode 42!",
         "date": "2026-12-27",
@@ -2365,30 +2714,7 @@
       "titles": [],
       "people": [],
       "ratings": [],
-      "news": [
-        {
-          "slug": "ffdghjjk-kvfyujh",
-          "title": "Ffdghjjk kvfyujh ",
-          "date": "2026-12-26",
-          "category": "News",
-          "summary": "",
-          "related": [],
-          "image": "images/news-new-news-my4ok06a1.jpg",
-          "gallery": [
-            "images/news-new-news-g-my4ojtu90.jpg"
-          ],
-          "bodyBlocks": [
-            {
-              "type": "paragraph",
-              "text": "Pass ho gaya test aage ki process karovjgfghhh"
-            },
-            {
-              "type": "subheading",
-              "text": "Chhhhgftyhhb\n"
-            }
-          ]
-        }
-      ]
+      "news": []
     }
   }
 }
