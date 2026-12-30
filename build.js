@@ -45,7 +45,7 @@ const row = (list, r) => `<div class="row">${list.map(t => card(t, r)).join('')}
 write('index.html', page({
   rel: 'index.html', title: 'Asian Dramas, Movies & News', desc: 'Discover Asian dramas and movies, upcoming Korean and Chinese releases, actor profiles, episode ratings and entertainment news on DramaUpdates.',
   schema: { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, potentialAction: { '@type': 'SearchAction', target: site.url + '/browse.html?q={q}', 'query-input': 'required name=q' } },
-  body: `<section class="sec"><div class="sec-head"><h2>Airing now</h2><a href="browse.html?status=Airing">See all</a></div>${row(airing, '')}</section>
+  body: `<h1 class="page-title">Asian Dramas, Movies &amp; News</h1>\n<section class="sec"><div class="sec-head"><h2>Airing now</h2><a href="browse.html?status=Airing">See all</a></div>${row(airing, '')}</section>
 ${ad()}
 <section class="sec"><div class="sec-head"><h2>Top rated</h2><a href="browse.html?sort=rating">See all</a></div>${row(topRated.slice(0, 8), '')}</section>
 <section class="split">
